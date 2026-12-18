@@ -85,6 +85,21 @@ body{background:radial-gradient(ellipse at 86% 0%,#201c1655 0%,transparent 42%),
 .order-product .order-subline{padding-left:9px;border-left:2px solid var(--line)}
 @media print{.production-breakdown th,.production-breakdown td{font-size:10px;padding:5px 3px}.production-breakdown .unknown-type,.production-breakdown .pending-qty,.production-breakdown .finished-qty{color:#111!important}.prod-unit-totals{display:flex;gap:10px}.prod-total-unit{font-weight:bold}}
 </style>
+<style>
+.prodcard .product-days{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.product-days h4{font-size:14px;margin:0 0 8px;font-weight:750}
+.product-days .production-breakdown{margin-top:0}
+.production-breakdown .date-heading th{padding:9px 5px;background:#23252a;text-align:left!important;font-size:12px;width:auto;line-height:1.45;color:var(--ink);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--line)}
+.prod-day-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px}
+.prod-day-label strong{font-size:13px}
+.prod-day-label small{font-size:11px;font-weight:500;color:var(--muted)}
+.prod-day-totals{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.prod-day-total{display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px;border-radius:6px;background:#34291a;border:1px solid #554327;color:#f0d2a3;font-size:12px;font-weight:750}
+.prod-day-table tbody+tbody .date-heading th{border-top:5px solid var(--surface)}
+.production-date-overview summary{cursor:pointer;font-weight:750;font-size:16px;padding:5px 0}
+.production-date-overview[open] summary{margin-bottom:12px}
+@media print{.production-breakdown .date-heading th{background:#eee!important;color:#111!important;border:1px solid #ccc}.prod-day-total{background:#fff!important;color:#111!important;border:1px solid #ccc}.prod-day-label small{color:#333!important}.product-days{break-inside:avoid}.production-date-overview{display:none!important}}
+</style>
 </head><body class="gf-locked">
 <section id="gfAuth" class="gf-auth"><div class="gf-auth-card"><div class="brand"><div class="mark">GF</div><div><div class="brandname">Gestione Feste</div><small>Archivio condiviso</small></div></div><h1>Accesso personale</h1><p class="muted">Accedi con il tuo account autorizzato per sincronizzare le prenotazioni su tutti i dispositivi.</p><form id="gfLogin"><div class="field"><label for="gfEmail">Email</label><input id="gfEmail" type="email" autocomplete="username" required placeholder="Email di accesso"></div><div class="field"><label for="gfPassword">Password</label><input id="gfPassword" type="password" autocomplete="current-password" required placeholder="Password"></div><button id="gfLoginBtn" class="btn primary" type="submit">Accedi</button><p id="gfAuthError" class="error" role="alert"></p></form></div></section>
 <header class="top"><div class="topin"><div class="brand"><div class="mark" aria-label="GF"><span>GF</span></div><div><div class="brandname">Gestione Feste</div><small>Gestionale ordini · Feste 2026/27</small></div></div><div class="top-actions"><span class="conn" id="conn"></span><button class="btn primary" id="newOrder">＋ Nuovo ordine</button></div></div></header>
@@ -174,12 +189,42 @@ function totalsHTML(t){
  const units=Object.entries(t.all).sort(([a],[b])=>a.localeCompare(b));
  return units.length?units.map(([u,n])=>`<span class="prod-total-unit">${fmt(n)} <small>${esc(UNITS[u])}</small></span>`).join(''):'<span class="muted">Nessun ordine</span>';
 }
+function breakdownRowsHTML(p,t,showVariant){
+ return t.breakdown.map(g=>`<tr><td>${showVariant?`<span class="variant-name ${!g.variant&&p.id==='cornulete'?'unknown-type':''}">${esc(typeLabel(p,g))}</span>`:''}<span class="variant-unit">${esc(UNITS[g.unit])}</span></td><td class="pending-qty">${g.todo?fmt(g.todo):'—'}</td><td class="finished-qty">${g.finished?fmt(g.finished):'—'}</td><td><strong>${fmt(g.all)}</strong></td></tr>`).join('');
+}
+function breakdownHeaderHTML(showVariant){return `<thead><tr><th>${showVariant?'Tipo / unità':'Unità'}</th><th>Prenotato</th><th>Finito</th><th>Totale</th></tr></thead>`;}
 function breakdownHTML(p,t){
  if(!t.breakdown.length)return '';
  let showVariant=p.id==='cornulete'||t.breakdown.some(g=>g.variant);
- return `<table class="production-breakdown"><thead><tr><th>${showVariant?'Tipo / unità':'Unità'}</th><th>Prenotato</th><th>Finito</th><th>Totale</th></tr></thead><tbody>${t.breakdown.map(g=>`<tr><td>${showVariant?`<span class="variant-name ${!g.variant&&p.id==='cornulete'?'unknown-type':''}">${esc(typeLabel(p,g))}</span>`:''}<span class="variant-unit">${esc(UNITS[g.unit])}</span></td><td class="pending-qty">${g.todo?fmt(g.todo):'—'}</td><td class="finished-qty">${g.finished?fmt(g.finished):'—'}</td><td><strong>${fmt(g.all)}</strong></td></tr>`).join('')}</tbody></table>`;
+ return `<table class="production-breakdown">${breakdownHeaderHTML(showVariant)}<tbody>${breakdownRowsHTML(p,t,showVariant)}</tbody></table>`;
 }
-function renderProducts(){let a=scoped().filter(o=>o.status!=='cancelled');return hero('Produzione','Quantità separate per tipo e unità di misura.')+`<section class="panel"><div class="panelhead"><div><h2>Riepilogo prodotti</h2><p class="muted">Kg e pezzi restano separati. "Da distinguere" indica ordini senza un tipo specificato.</p></div><div class="actions noprint"><button class="btn small" data-action="exportProd">Esporta CSV</button><button class="btn small" data-action="print">Stampa</button></div></div><div class="prodgrid">${PRODUCTS.map(p=>{let t=totalsFor(p,a);return `<article class="prodcard"><div class="prod-head"><h3>${esc(p.name)}</h3><small>${t.count} ${t.count===1?'ordine':'ordini'}</small></div><div class="prod-unit-totals">${totalsHTML(t)}</div>${breakdownHTML(p,t)}${t.count?`<button class="btn small noprint" style="margin-top:10px" data-action="productDetail" data-id="${p.id}">Vedi clienti</button>`:''}</article>`}).join('')}</div></section><section class="panel"><div class="panelhead"><div><h2>Dettaglio per data di ritiro</h2><p class="muted">Solo quantità delle prenotazioni non finite.</p></div></div>${productionDays(a)}</section>`;}
+function productDays(p,a){
+ const dates=new Map();
+ for(const o of a){
+  if(o.status==='cancelled'||!o.items.some(i=>i.product===p.id))continue;
+  const day=o.pickupDate||'';
+  if(!dates.has(day))dates.set(day,[]);
+  dates.get(day).push(o);
+ }
+ return [...dates.entries()].sort(([a],[b])=>(a||'9999').localeCompare(b||'9999')).map(([day,list])=>({day,...totalsFor(p,list)}));
+}
+function pickupDayLabel(day){
+ if(!day)return 'Data da concordare';
+ const d=new Date(day+'T12:00:00Z');
+ if(!Number.isFinite(d.getTime()))return datefmt(day);
+ const weekday=new Intl.DateTimeFormat('it-IT',{weekday:'long',timeZone:'UTC'}).format(d);
+ return weekday.charAt(0).toUpperCase()+weekday.slice(1)+' '+datefmt(day);
+}
+function dailyProductHTML(p,a){
+ const days=productDays(p,a);
+ if(!days.length)return '';
+ const showVariant=p.id==='cornulete'||days.some(t=>t.breakdown.some(g=>g.variant));
+ return `<section class="product-days"><h4>Per giorno di ritiro</h4><table class="production-breakdown prod-day-table">${breakdownHeaderHTML(showVariant)}${days.map(t=>`<tbody><tr class="date-heading"><th colspan="4" scope="rowgroup"><div class="prod-day-label"><strong>${esc(pickupDayLabel(t.day))}</strong><small>${t.count} ${t.count===1?'ordine':'ordini'}</small></div>${t.breakdown.length>1?`<div class="prod-day-totals">${Object.entries(t.all).sort(([a],[b])=>a.localeCompare(b)).map(([u,n])=>`<span class="prod-day-total">${fmt(n)} ${esc(UNITS[u])}</span>`).join('')}</div>`:''}</th></tr>${breakdownRowsHTML(p,t,showVariant)}</tbody>`).join('')}</table></section>`;
+}
+function renderProducts(){
+ let a=scoped().filter(o=>o.status!=='cancelled');
+ return hero('Produzione','Quantità totali e suddivise per giorno di ritiro.')+`<section class="panel"><div class="panelhead"><div><h2>Riepilogo prodotti</h2><p class="muted">Kg e pezzi restano separati. "Da distinguere" indica ordini senza un tipo specificato.</p></div><div class="actions noprint"><button class="btn small" data-action="exportProd">Esporta CSV</button><button class="btn small" data-action="print">Stampa</button></div></div><div class="prodgrid">${PRODUCTS.map(p=>{let t=totalsFor(p,a);return `<article class="prodcard"><div class="prod-head"><h3>${esc(p.name)}</h3><small>${t.count} ${t.count===1?'ordine':'ordini'}</small></div><div class="prod-unit-totals">${totalsHTML(t)}</div>${breakdownHTML(p,t)}${dailyProductHTML(p,a)}${t.count?`<button class="btn small noprint" style="margin-top:10px" data-action="productDetail" data-id="${p.id}">Vedi clienti</button>`:''}</article>`}).join('')}</div></section><details class="panel production-date-overview"><summary>Tutti i prodotti per giorno</summary><p class="muted" style="margin-bottom:10px">Solo quantità delle prenotazioni non finite.</p>${productionDays(a)}</details>`;
+}
 function productionDays(a){
  let pending=a.filter(o=>o.status==='new');if(!pending.length)return '<p class="muted">Nessuna prenotazione attiva.</p>';
  let groups={};sorted(pending).forEach(o=>{let k=o.pickupDate||'9999';(groups[k]??=[]).push(o)});
@@ -331,7 +376,7 @@ function exportProd(){
 async function importBackup(file){if(!file||busy)return;try{let data=JSON.parse(await file.text());if(data.format!=='sapori-rumeni-orders-v1'||!Array.isArray(data.orders))throw Error('Formato backup non riconosciuto.');let incoming=data.orders.map(validate);if(new Set(incoming.map(o=>o.id)).size!==incoming.length)throw Error('ID duplicati nel backup.');if(!confirm('Importare '+incoming.length+' ordini nel database? Gli ID già presenti verranno ignorati.'))return;busy=true;let count=await cloudImport(incoming,data.units);render();notify(count+' ordini importati');}catch(e){notify('Importazione non riuscita: '+e.message);}finally{busy=false;$('importFile').value='';}}
 function productDetail(id){
  let p=prod(id),a=sorted(scoped().filter(o=>o.status!=='cancelled'&&o.items.some(i=>i.product===id))),t=totalsFor(p,a);
- openModal(p.name,'Clienti e quantità prenotate',`<div class="prod-unit-totals">${totalsHTML(t)}</div>${breakdownHTML(p,t)}${a.length?a.map(o=>{let i=o.items.find(i=>i.product===id);return `<div class="viewline"><div><strong>#${orderCode(o)} · ${esc(o.name)}</strong><small>${o.phone?esc(o.phone)+' · ':''}${HOL[o.holiday]} · ${datefmt(o.pickupDate)} · ${STATUS[o.status]}</small><div class="order-subline">${itemLines(i).map(l=>orderLineHTML(l,l.variant||(id==='cornulete'?'Da distinguere':'Quantità'))).join('')}</div><button class="btn small noprint" style="margin-top:7px" data-action="edit" data-id="${esc(o.id)}">Modifica ordine</button></div></div>`}).join(''):'<p class="muted">Nessun ordine per questo prodotto.</p>'}`,`<button class="btn" data-action="close">Chiudi</button>`);
+ openModal(p.name,'Clienti e quantità prenotate',`<div class="prod-unit-totals">${totalsHTML(t)}</div>${breakdownHTML(p,t)}${dailyProductHTML(p,a)}${a.length?a.map(o=>{let i=o.items.find(i=>i.product===id);return `<div class="viewline"><div><strong>#${orderCode(o)} · ${esc(o.name)}</strong><small>${o.phone?esc(o.phone)+' · ':''}${HOL[o.holiday]} · ${datefmt(o.pickupDate)} · ${STATUS[o.status]}</small><div class="order-subline">${itemLines(i).map(l=>orderLineHTML(l,l.variant||(id==='cornulete'?'Da distinguere':'Quantità'))).join('')}</div><button class="btn small noprint" style="margin-top:7px" data-action="edit" data-id="${esc(o.id)}">Modifica ordine</button></div></div>`}).join(''):'<p class="muted">Nessun ordine per questo prodotto.</p>'}`,`<button class="btn" data-action="close">Chiudi</button>`);
 }
 
 function printOrder(o){$('printArea').innerHTML=`<h1>Gestione Feste</h1><p>Riepilogo ordine · ${orderCode(o)}</p><br>${detailHTML(o)}`;document.body.classList.add('printsingle');window.print();document.body.classList.remove('printsingle');}
