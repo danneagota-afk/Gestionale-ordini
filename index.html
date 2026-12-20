@@ -1,359 +1,433 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GF"><link rel="icon" type="image/png" sizes="192x192" href="./gf-icon-192.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><link rel="manifest" href="./manifest.webmanifest?v=3"><title>GF</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171a1e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GF"><link rel="icon" type="image/png" sizes="192x192" href="./gf-icon-192.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><link rel="manifest" href="./manifest.webmanifest?v=3"><title>GF · Gestione Feste</title>
 <style>
-:root{--bg:#f7f4ef;--surface:#fff;--ink:#30251e;--muted:#796b62;--line:#e7dfd5;--brand:#75492d;--brand2:#a36a42;--soft:#f4e9dc;--green:#31644e;--greenbg:#e7f2eb;--red:#a33f3f;--redbg:#f9e9e7;--amber:#91621f;--amberbg:#fbefd8;--shadow:0 6px 24px #4c34220b;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #c9955d;outline-offset:2px}h1,h2,h3,p{margin:0}a{color:inherit}.shell{max-width:1450px;margin:auto;padding:0 26px 40px}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.topin{max-width:1450px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 26px;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:45px;height:45px;display:grid;place-items:center;background:var(--brand);border-radius:13px;color:white;font:700 23px Georgia,serif;letter-spacing:-2px}.brandname{font:700 24px/1 Georgia,serif;color:var(--brand)}.brand small{color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase}.top-actions{display:flex;align-items:center;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 15px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);font-weight:650;text-decoration:none;white-space:nowrap}.btn:hover{background:#faf7f2}.primary{background:var(--brand);border-color:var(--brand);color:#fff}.primary:hover{background:#603a24}.danger{color:var(--red)}.small{min-height:35px;padding:7px 10px;font-size:13px}.nav{display:flex;gap:8px;overflow:auto;padding:18px 0 0}.nav button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:11px 15px;font-weight:650;white-space:nowrap}.nav button.active{color:var(--brand);border-color:var(--brand)}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:27px 0 19px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--brand2);margin-bottom:5px}h1{font-size:clamp(25px,4vw,36px);line-height:1.13;letter-spacing:-.035em}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:15px}.muted{color:var(--muted)}.hero p{margin-top:7px}.season{display:flex;gap:6px;flex-wrap:wrap;background:#ebe5db;padding:5px;border-radius:12px}.season button{background:transparent;border:0;border-radius:8px;padding:9px 13px;color:var(--muted);font-weight:700;white-space:nowrap}.season button.active{background:#fff;color:var(--brand);box-shadow:0 1px 5px #0001}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 0 20px}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:18px}.stat label{display:block;color:var(--muted);font-size:13px;font-weight:600}.stat strong{display:block;font-size:32px;line-height:1.2;letter-spacing:-.04em;margin:7px 0 3px}.stat small{color:var(--muted)}.stat.ready strong{color:var(--green)}.panel{padding:19px;margin-bottom:16px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}.panelhead p{font-size:13px;margin-top:3px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:15px}.filters .search{flex:1;min-width:190px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;min-height:43px;border:1px solid #dcd2c7;border-radius:9px;background:#fff;color:var(--ink);padding:9px 11px}.field textarea{resize:vertical;min-height:76px}.filters select{width:auto;max-width:100%}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#f8f6f2;font-weight:750;padding:12px 10px;white-space:nowrap}td{padding:13px 10px;border-bottom:1px solid #eee8e0;vertical-align:middle}tbody tr:last-child td{border-bottom:0}td .sub{display:block;font-size:12px;color:var(--muted);margin-top:3px}td .items{font-size:13px;max-width:300px;line-height:1.5}.pill{display:inline-flex;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--brand)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}.pill.gray{background:#efeeec;color:#6b625a}.actions{display:flex;gap:5px;flex-wrap:wrap}.iconbtn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--brand);font-weight:700;font-size:13px}.iconbtn:hover{background:var(--soft)}.empty{text-align:center;padding:42px 12px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}.empty .btn{margin-top:13px}.mobileorders{display:none}.prodgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.prodcard{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px;min-width:0}.prodcard h3{margin-bottom:8px}.prodcard .qty{font-size:24px;font-weight:750;color:var(--brand);letter-spacing:-.025em;overflow-wrap:anywhere}.prodcard .detail{font-size:12px;color:var(--muted);margin-top:7px}.prodcard .bar{height:5px;background:#eee7dd;border-radius:5px;margin-top:12px;overflow:hidden}.prodcard .bar i{display:block;height:100%;background:#79a58b}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:15px}.daygroup{margin-bottom:20px}.daytitle{font-weight:750;color:var(--brand);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:7px}.pickuprow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1ece5}.pickuprow:last-child{border:0}.pickuprow small{color:var(--muted)}.settingsrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.settingsrow:last-child{border:0}.settingsrow p{font-size:13px;margin-top:4px;color:var(--muted)}.note{background:#f8f1e7;border:1px solid #ebddca;color:#725335;border-radius:10px;padding:12px;font-size:13px}.statusdot{width:8px;height:8px;border-radius:100%;background:#b18a52;display:inline-block;margin-right:5px}.statusdot.online{background:#43815f}.conn{font-size:12px;color:var(--muted);white-space:nowrap}.modalback{position:fixed;inset:0;background:#21170f70;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(2px)}.modalback[hidden]{display:none}.modal{width:min(850px,100%);max-height:92dvh;background:#fff;border-radius:18px;display:flex;flex-direction:column;box-shadow:0 20px 70px #0003}.modalhead,.modalfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 21px;border-bottom:1px solid var(--line)}.modalhead h2{font-size:22px}.modalbody{padding:18px 21px;overflow:auto}.modalfoot{border-bottom:0;border-top:1px solid var(--line);flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.span2{grid-column:1/-1}.sectiontitle{font-size:15px;font-weight:750;margin:20px 0 10px;padding-top:14px;border-top:1px solid var(--line)}.productchoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choose{border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0}.choose.on{border-color:#b78c65;background:#fdfaf6}.choose label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:650;cursor:pointer}.choose input[type=checkbox]{accent-color:var(--brand);width:19px;height:19px;flex-shrink:0}.choosefields{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.choosefields[hidden]{display:none}.choosefields input,.choosefields select{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;padding:7px;background:white}.choosefields .pnote{grid-column:1/-1;font-size:13px}.error{color:var(--red);font-size:13px;margin:10px 0}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:30;background:#35291f;color:#fff;padding:12px 18px;border-radius:11px;box-shadow:0 5px 25px #0002;max-width:90vw;text-align:center}.toast[hidden]{display:none}.ordercard{padding:14px 0;border-bottom:1px solid var(--line)}.ordercard:last-child{border:0}.ordercard .row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.ordercard .orderitems{font-size:14px;margin:9px 0;white-space:pre-line}.ordercard .actions{margin-top:10px}.ordercard .actions button,.ordercard .actions a{flex:1;text-align:center;text-decoration:none}.viewlines{border-top:1px solid var(--line);margin-top:12px}.viewline{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:12px}.viewline small{display:block;color:var(--muted)}.viewline b{white-space:nowrap}.hidden{display:none!important}.printonly{display:none}@media(max-width:850px){.prodgrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start;flex-direction:column}.twocol{grid-template-columns:1fr}.conn{display:none}.shell{padding:0 16px 30px}.topin{padding:12px 16px}.nav{padding-top:10px}.nav button{padding:10px 11px}.stat{padding:13px}.stat strong{font-size:27px}.tablewrap.order-table{display:none}.mobileorders{display:block}.panel{padding:14px}.top-actions .btn{padding:10px 12px}}@media(max-width:430px){.brandname{font-size:20px}.mark{width:39px;height:39px}.brand small{font-size:9px}.brand{gap:7px}.top-actions .btn{font-size:13px}.season{width:100%}.season button{flex:1;font-size:13px;padding:9px 7px}.modalback{padding:0;align-items:stretch}.modal{max-height:100dvh;border-radius:0;width:100%}.modalbody,.modalhead,.modalfoot{padding:13px}.formgrid{gap:10px}.productchoices{grid-template-columns:1fr}.prodgrid{gap:8px}.prodcard{padding:12px}.prodcard .qty{font-size:21px}.filters select{flex:1;min-width:110px}.stat small{font-size:11px}.nav{gap:2px}.nav button{font-size:13px}.pickuprow{align-items:flex-start}}@media print{body{background:#fff;color:#000;font-size:11px}.top,.nav,.season,.filters,.btn,.actions,.iconbtn,.modalback,.toast,.conn,.noprint{display:none!important}.shell{max-width:none;padding:0}.hero{margin:0 0 14px}.panel,.stat,.prodcard{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.stats{grid-template-columns:repeat(4,1fr)}.prodgrid{grid-template-columns:repeat(3,1fr)}.tablewrap.order-table{display:block}.mobileorders{display:none}.printonly{display:block}.pill{border:1px solid #ccc;color:#000!important;background:#fff!important}th,td{padding:7px 5px}.panel{margin-bottom:10px}.printsingle #app,.printsingle .top{display:none!important}.printsingle #printArea{display:block!important;padding:20px}.printsingle #printArea h1{font-size:24px}@page{margin:12mm}}
-
-@media screen {
-:root{color-scheme:dark;--bg:#101114;--surface:#191b20;--ink:#f4f4f5;--muted:#a1a5af;--line:#30333c;--brand:#e3b978;--brand2:#e3b978;--soft:#30281e;--green:#73e0a6;--greenbg:#17392c;--red:#ff9393;--redbg:#422328;--amber:#f6cb75;--amberbg:#40321b;--shadow:0 6px 24px #0002;--radius:14px}
-body{font-size:15px}.shell,.topin{max-width:1600px}.top{background:#15171b}.brandname{font:750 22px/1.1 system-ui,sans-serif;color:var(--ink);letter-spacing:-.03em}.mark{background:#e3b978;color:#17130d;font:800 19px system-ui;letter-spacing:-.06em}.brand small{font-size:10px}.btn,.iconbtn{background:#23262e;color:var(--ink);border-color:#373b45}.btn:hover,.iconbtn:hover{background:#343845}.primary{background:#e3b978;border-color:#e3b978;color:#20190f}.primary:hover{background:#f1ce97}.danger{color:var(--red)}.nav{border-bottom:1px solid var(--line);gap:10px}.nav button{padding:14px 18px}.nav button.active{color:var(--brand)}.hero{margin:28px 0 22px}.season{background:#1a1d23;border:1px solid var(--line)}.season button.active{background:#35302a;color:#f1ca8c}.panel{padding:20px}.field input,.field select,.field textarea,.filters input,.filters select,.choosefields input,.choosefields select{background:#111318;color:var(--ink);border-color:#3a3e48}.field input::placeholder,.filters input::placeholder,textarea::placeholder{color:#858995}.filters{gap:10px}.filters input,.filters select{min-height:44px}th{background:#121419;color:#a6aab3}td{border-bottom-color:var(--line);padding:16px 12px}.order-row:hover{background:#20232b}.order-row td:first-child{border-left:3px solid var(--stage,#64748b)}.customer{font-size:16px}.pill.gray,.state-select.gray{background:#2b303a;color:#c5cfdf}.pill.blue,.state-select.blue{background:#19334b;color:#9aceff}.pill.green,.state-select.green{background:var(--greenbg);color:var(--green)}.pill.amber,.state-select.amber{background:var(--amberbg);color:var(--amber)}.pill.red,.state-select.red{background:var(--redbg);color:var(--red)}.prodcard,.modal{background:var(--surface)}.prodcard .bar{background:#333741}.pickuprow{border-color:var(--line)}.note{background:#29231a;border-color:#53402a;color:#f0d2a3}.modalback{background:#000b}.modal{border:1px solid #3a3e48}.choose{background:#14161a}.choose.on{border-color:#c49c64;background:#2c251b}.choose input[type=checkbox]{accent-color:#e3b978}.toast{background:#e3b978;color:#20190f}.empty{padding:55px 12px}.ordercard{background:#14161a;border:1px solid var(--line);border-left:4px solid var(--stage,#64748b);border-radius:12px;padding:14px;margin-bottom:10px}.ordercard:last-child{border-bottom:1px solid var(--line)}
+:root {
+  color-scheme:dark; --bg:#101214; --surface:#171a1e; --surface-raised:#1e2227; --input:#101316;
+  --ink:#f3f5f7; --muted:#a9b0ba; --line:#363d45; --line-soft:#282e35;
+  --brand:#f1ce91; --brand-dark:#261c0e; --green:#9ae3b5; --amber:#f6cb90; --red:#ff9b9b;
+  --radius:12px; --top-height:72px; --nav-width:208px; --pad:24px;
 }
-.workflow{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stage,.order-row,.ordercard{--stage:#a1a5af}.new{--stage:#6db9ff}.preparing{--stage:#f1bd61}.ready,.finished{--stage:#67d99a}.picked{--stage:#a8b8d1}.cancelled{--stage:#f47f83}.stage{position:relative;text-align:left;color:var(--ink);min-width:0;padding:16px 13px;border-top:3px solid var(--stage)}.stage strong{color:var(--stage);font-size:31px}.stage small{display:block;font-size:11px}.stage label{display:flex;align-items:center;gap:7px;line-height:1.3;font-size:12px;color:var(--ink);cursor:pointer}.stage-dot{width:8px;height:8px;flex-shrink:0;border-radius:50%;background:var(--stage)}.stage.selected{outline:2px solid var(--stage);outline-offset:-2px}.stage:hover{filter:brightness(1.16)}.statuscontrol{min-width:156px;display:flex;flex-direction:column;gap:4px}.statuscontrol small{font-size:11px}.state-select{width:100%;border:1px solid currentColor;border-radius:8px;padding:9px 7px;font:700 13px system-ui;cursor:pointer;min-height:40px}.state-select option{background:#191b20;color:#f4f4f5}.actions .quick{border-color:currentColor}.quick.amber{color:var(--amber)}.quick.green{color:var(--green)}.quick.gray{color:var(--muted)}.quick.blue{color:#9aceff}.ordercard .row{align-items:flex-start}.ordercard .statuscontrol{min-width:0;width:46%;flex-shrink:0}.ordercard .state-select{font-size:12px}.ordercard .actions{gap:7px}.ordercard .actions button{white-space:normal}.tablewrap.order-table table{min-width:850px}.order-row .actions{min-width:130px}.ordercard .row>div:first-child{overflow-wrap:anywhere;min-width:0}.pickuprow .statuscontrol{margin-bottom:7px}
-@media(max-width:1100px){.workflow{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.workflow{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stage{padding:12px}.stage strong{font-size:26px}.nav button{padding:12px 10px}.panel{padding:12px}.brandname{font-size:19px}.top-actions .btn{padding:10px}.hero h1{font-size:29px}.filters .search{flex-basis:100%}.filters select{max-width:100%;flex:1}.ordercard .statuscontrol{width:48%}}@media print{.workflow{display:none!important}.state-select,.statuscontrol small{display:none!important}.statuscontrol{min-width:0}.order-table table{min-width:0!important}}
-.unit-tag{margin-left:auto;color:var(--muted);font-size:12px;font-weight:650}.fixed-unit{display:flex;align-items:center;color:var(--muted);font-weight:700;padding:7px}.choosefields{grid-template-columns:minmax(0,1fr) auto}.unit-setting{width:140px}.catalog-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}.filters .search{width:100%;min-width:0}.filters input[type=search]::-webkit-search-cancel-button{cursor:pointer}
-
-@media screen {
-:root{--bg:#0b0c0e;--surface:#141619;--ink:#f4f4f5;--muted:#a6a9b0;--line:#282b31;--brand:#e8c58a;--brand2:#d5b17b;--soft:#2c241a;--green:#80e1ad;--greenbg:#142d23;--shadow:0 12px 32px #0003;--radius:18px}
-body{background:radial-gradient(ellipse at 86% 0%,#201c1655 0%,transparent 42%),var(--bg);font-size:15px;min-height:100vh}.shell,.topin{max-width:1380px}.top{background:#101113f5;backdrop-filter:blur(16px);border-bottom-color:#2b2926}.topin{padding-top:18px;padding-bottom:18px}.brand{gap:13px}.mark{width:53px;height:53px;border-radius:16px;background:linear-gradient(145deg,#27231d,#141414 75%);border:1px solid #9c8052;color:#f5d69f;box-shadow:inset 0 0 0 3px #151515,0 5px 16px #0005;font:600 25px/1 Georgia,serif;letter-spacing:-.08em;position:relative}.mark:after{content:'';position:absolute;bottom:8px;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,#cbaa75,transparent)}.mark span{transform:translateY(-2px)}.brandname{font-size:23px;font-weight:760;letter-spacing:-.045em}.brand small{font-size:10px;letter-spacing:.13em;color:#a6a099}.primary{background:#e8c58a;border-color:#e8c58a;color:#16130e;box-shadow:0 3px 12px #d5b17b16}.primary:hover{background:#f4d7a4}.btn,.iconbtn{border-radius:11px}.conn{font-size:11px}.nav{gap:8px;padding:18px 0 0}.nav button{padding:13px 15px;border-radius:9px 9px 0 0;border-bottom-width:2px}.nav button.active{background:linear-gradient(0deg,#c7a46c14,transparent);color:#e8c58a}.nav button:hover{color:var(--ink)}.hero{margin:34px 0 24px}.eyebrow{letter-spacing:.17em;font-size:10px;margin-bottom:9px}.hero h1{font-size:clamp(30px,4vw,40px);font-weight:760}.hero p{font-size:14px}.season{background:#111316;border-radius:13px;padding:4px}.season button{padding:10px 15px}.season button.active{background:#2b251c;color:#f2d3a0}.workflow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:23px}.stage{padding:19px 21px;border-top:1px solid var(--line);border-radius:16px;box-shadow:none;background:linear-gradient(125deg,#1b1d21,#131518);min-height:116px}.stage.all{--stage:#dedfe2}.stage.new,.order-row.new,.ordercard.new{--stage:#e8c58a}.stage.finished,.order-row.finished,.ordercard.finished{--stage:#80e1ad}.stage strong{font-size:38px;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:8px 0 4px}.stage label{font-size:13px;font-weight:700}.stage small{font-size:12px}.stage.selected{outline:1px solid var(--stage);outline-offset:-1px;background:linear-gradient(125deg,#29251e,#151619)}.stage-dot{width:7px;height:7px}.panel{padding:23px;border-radius:18px;box-shadow:0 8px 28px #0002}.panelhead h2{font-size:20px}.filters{margin:18px 0}.filters .search{padding-left:42px;min-height:48px;background:#0d0f12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23979ca6' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E") no-repeat 14px center;border-color:#303238;border-radius:12px}th{background:#101215;padding:13px 14px;font-size:10px;letter-spacing:.1em}td{padding:18px 14px}.order-row:hover{background:#1b1e22}.order-row td:first-child{border-left:2px solid var(--stage)}.customer{font-size:16px}.items{line-height:1.75!important}.order-row .actions{min-width:0}.iconbtn{background:#1c1e23;color:#d8d9dd;font-weight:600}.statuscontrol{min-width:205px}.state-switch{display:flex;gap:4px;padding:4px;background:#0e1012;border:1px solid #2b2e34;border-radius:11px}.state-option{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;background:transparent;color:#9da1aa;border:1px solid transparent;border-radius:7px;padding:8px 9px;min-height:36px;font-size:12px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s}.state-option:hover{background:#24272c;color:white}.state-option.new.chosen{color:#f2d39d;background:#3a2e1d;border-color:#7b6139}.state-option.finished.chosen{color:#9aefbd;background:#17382a;border-color:#376b50}.state-symbol{font-size:14px;line-height:1}.pill.blue{background:#392c1b;color:#f0d19a}.empty{padding:62px 12px 66px}.empty:before{content:'＋';display:grid;place-items:center;margin:0 auto 17px;width:50px;height:50px;border-radius:16px;background:#211e19;border:1px solid #493c2a;color:#e8c58a;font-size:26px;font-weight:400}.empty strong{font-size:18px}.modal{border-radius:22px;background:#15171a}.modalhead,.modalfoot{padding:19px 24px}.modalbody{padding:20px 24px}.field input,.field select,.field textarea,.choosefields input{background:#0e1013;border-color:#34363d;border-radius:10px}.choose{background:#101215;border-radius:12px;padding:13px}.choose.on{background:#252017;border-color:#8f7447}.prodcard{background:#101215;border-radius:14px;padding:17px}.ordercard{background:#101215;border-radius:14px}.ordercard .statuscontrol{min-width:0;width:auto}.ordercard .row{align-items:flex-start}.ordercard .state-option{padding:7px 8px}.pickuprow .statuscontrol{min-width:205px}.pickuprow .actions{justify-content:flex-end}
-@media(max-width:850px){.shell,.topin{padding-left:15px;padding-right:15px}.hero{margin:26px 0 18px}.stage{padding:15px 13px;min-height:102px}.stage strong{font-size:31px}.panel{padding:15px}.workflow{gap:8px}.ordercard .row{flex-wrap:wrap;gap:10px}.ordercard .statuscontrol{width:100%}.ordercard .state-option{min-height:40px}.ordercard .actions{margin-top:13px}.mark{width:46px;height:46px;font-size:23px}.brandname{font-size:20px}.modalhead,.modalfoot,.modalbody{padding:15px}.pickuprow .statuscontrol{min-width:0}.pickuprow{flex-wrap:wrap}.pickuprow>div:last-child{width:100%}}
-@media(max-width:430px){.topin{padding-top:12px;padding-bottom:12px}.brandname{font-size:18px}.brand small{font-size:8px}.mark{width:40px;height:40px;border-radius:12px;font-size:21px}.mark:after{bottom:6px;left:11px;right:11px}.brand{gap:8px}.top-actions .btn{font-size:12px;padding:9px}.workflow{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{padding:12px 9px;min-height:94px}.stage label{font-size:11px;gap:4px}.stage small{font-size:10px}.stage strong{font-size:29px}.nav button{padding:12px 10px}.hero h1{font-size:31px}.panel{padding:13px}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:disabled,select:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,3vw,34px);line-height:1.13;font-weight:780;letter-spacing:-.03em}
+h2{font-size:20px;line-height:1.3;font-weight:750}
+h3{font-size:16px;line-height:1.4;font-weight:730}
+small,.muted,.sub-label,.page-sub{color:var(--muted)}
+small{font-size:12px}
+.tabnum,.quantity-value,.order-code,.status-tab b,.order-product-name b,.order-money{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.015em}
+.printonly{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:42px;padding:9px 13px;border:1px solid #414a55;border-radius:9px;background:#242a30;font-weight:700;font-size:14px;line-height:1.25;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+.btn:hover{background:#303841;text-decoration:none}
+.btn.primary{background:var(--brand);color:var(--brand-dark);border-color:#f1ce91;font-weight:800}
+.btn.primary:hover{background:#ffdfaa}
+.btn.complete{background:#1b3d2c;color:#b5edc7;border-color:#416b50;font-weight:800}
+.btn.complete:hover{background:#28533b}
+.btn.subtle{background:transparent;color:var(--ink);border-color:#414a55}
+.btn.danger{color:var(--red)}
+.btn.small{min-height:38px;padding:7px 10px;font-size:13px}
+.text-btn{background:transparent;border:none;color:var(--brand);padding:4px 0;min-height:32px;font-size:13px;line-height:1.35;font-weight:730;text-align:left;overflow-wrap:anywhere}
+.text-btn:hover{text-decoration:underline}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mark{display:grid;place-items:center;flex:none;width:44px;height:44px;background:#1f2429;border:1px solid #9c8052;border-radius:10px;font:700 23px/1 Georgia,serif;color:#f1ce91}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.brandname{font-size:19px;font-weight:790;letter-spacing:-.025em;white-space:nowrap;line-height:1.25}
+.brand small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.top{position:sticky;top:0;z-index:20;background:#171a1e;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--top-height);padding:10px var(--pad)}
+.top-actions{display:flex;align-items:center;gap:16px;flex:none}
+.conn{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.statusdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c99056;flex:none}
+.statusdot.online{background:#83d9a1}
+.shell{display:grid;grid-template-columns:var(--nav-width) minmax(0,1fr);max-width:1800px;margin:auto;min-width:0}
+.nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:var(--gf-top-height,var(--top-height));align-self:start;min-height:calc(100vh - var(--top-height));padding:20px 12px;border-right:1px solid var(--line-soft);background:var(--bg)}
+.nav button{position:relative;display:flex;align-items:center;gap:11px;text-align:left;min-height:46px;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:none;color:#b9c0c9;font-weight:650;font-size:14px;white-space:nowrap}
+.nav button:hover{background:#1c2126;color:#fff}
+.nav button.active{background:#2c271f;border-color:#554832;color:#f7d8a2;font-weight:770}
+.nav .nav-icon{font-size:17px;width:19px;flex:none;text-align:center}
+.nav button.active:before{content:"";position:absolute;left:2px;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--brand)}
+.nav .nav-secondary{margin-top:20px}
+#content{padding:26px var(--pad) 48px;min-width:0;max-width:1550px;width:100%;margin:auto}
+.page-head,.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-head>div:first-child,.hero>div:first-child{min-width:0}
+.page-sub,.hero p{font-size:14px;margin-top:5px}
+.eyebrow{display:none}
+.filter-panel,.panel,.orders-surface,.production-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);min-width:0}
+.filter-panel{padding:16px;margin-bottom:18px}
+.filters-row{display:grid;grid-template-columns:minmax(210px,1.35fr) minmax(200px,1fr) minmax(160px,.8fr);gap:12px}
+.field{display:flex;flex-direction:column;min-width:0;gap:5px}
+.field label,label{color:#c6cbd3;font-size:13px;font-weight:650}
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+  width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid #48505a;background:var(--input);color:var(--ink);border-radius:8px;padding:9px 11px;font-size:16px;line-height:1.3;outline:none;
 }
-@media print{.state-switch{display:none!important}}
-
-.order-number{display:inline-block;color:#e8c58a;font-size:12px;font-weight:750;letter-spacing:.045em;font-variant-numeric:tabular-nums;margin-top:3px}.order-row .order-number{display:block}.danger{color:#f49a9a!important}.mobileorders .ordercard{padding:14px 12px;margin:9px 0;border:1px solid var(--line);border-left:3px solid var(--stage,#b99a66)}.mobileorders .ordercard.finished{border-left-color:#80e1ad}.modalbody{overscroll-behavior:contain}.toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}@media(max-width:850px){.field input,.field select,.field textarea,.choosefields input,.filters input{font-size:16px}.modalfoot{padding-bottom:max(15px,env(safe-area-inset-bottom))}.top{padding-top:env(safe-area-inset-top,0px)}.shell{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}}
-
-@media screen{.choose[data-choice="vitrina"].on{grid-column:1/-1}.choosefields{grid-template-columns:minmax(0,1fr) auto;align-items:center}.choosefields .pnote{grid-column:1/-1}.choosefields .qty-caption,.choosefields .note-caption{grid-column:1/-1;font-size:12px;font-weight:650;color:var(--muted);margin:2px 0 -3px}.choosefields textarea.pnote{width:100%;min-height:54px;resize:vertical;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#0e1013;color:var(--ink);font:inherit;font-size:14px}.choosefields .vitrine-box{grid-column:1/-1;padding:13px;border:1px solid #49402f;border-radius:12px;background:#141518;margin:3px 0}.vitrine-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}.vitrine-title strong{font-size:14px}.vitrine-count{font-size:12px;font-weight:700;color:#e8c58a;background:#34291a;border-radius:20px;padding:4px 9px}.vitrine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vitrine-grid .variant-field{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1c1e22;border:1px solid #34363c;border-radius:10px;padding:8px 10px;font-weight:600;cursor:default}.variant-field input{width:76px;max-width:45%;text-align:center;min-height:39px;background:#101114;color:var(--ink);font-size:16px}.vitrine-hint{font-size:12px;color:var(--muted);margin:10px 0 0}.choosefields .qty-caption{margin-top:5px}.variant-summary{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--muted)}.variant-summary b{color:var(--ink)}.choosefields [readonly]{opacity:.85;border-color:#78613c}.choose[data-choice="vitrina"] .unit-tag{display:none}.choose[data-choice="vitrina"]:not(.on) .unit-tag{display:inline}.choosefields .fixed-unit{min-width:28px;text-align:center}.choosefields input[data-qty]{font-size:16px}.choosefields textarea.pnote::placeholder{color:var(--muted)}@media(max-width:480px){.vitrine-box{padding:10px!important}.vitrine-grid{grid-template-columns:1fr}.variant-field input{width:85px}.vitrine-title{gap:5px}}}
-.vitrine-mode{grid-column:1/-1;display:grid;gap:6px;margin:2px 0 7px}.vitrine-mode label{font-size:12px!important;color:var(--muted);font-weight:650}.vitrine-mode select{width:100%;min-height:44px;background:#101114;color:var(--ink);border:1px solid #49402f;border-radius:9px;padding:8px 11px;font-size:16px}.choose[data-choice="vitrina"] .vitrine-box{margin-top:8px}.choose[data-choice="vitrina"] .qty-caption{margin-top:0}.choose[data-choice="vitrina"] .vitrine-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.choose[data-choice="vitrina"] .vitrine-grid{grid-template-columns:1fr}}
-
-.gf-locked .top,.gf-locked #app,.gf-locked #modalBack,.gf-locked #printArea{display:none!important}.gf-auth{min-height:100dvh;display:grid;place-items:center;padding:24px;background:#0b0c0e;color:#f4f4f5}.gf-auth[hidden]{display:none}.gf-auth-card{width:min(420px,100%);background:#181a1e;border:1px solid #34363c;border-radius:22px;padding:26px;box-shadow:0 24px 70px #0005}.gf-auth-card .brand{margin-bottom:26px}.gf-auth-card h1{font-size:27px;margin-bottom:8px}.gf-auth-card form{display:grid;gap:14px;margin-top:24px}.gf-auth-card .field input{background:#101215;color:#f4f4f5;border:1px solid #41434a;padding:12px;border-radius:9px}.gf-auth-card .btn{width:100%;margin-top:5px}.gf-auth-card .muted{color:#a7a9b0}.gf-auth-card .error{color:#ffb1b1;min-height:18px}.gf-auth-card .mark{background:#e8c58a;color:#111;letter-spacing:-1px}.gf-auth-card .brandname{color:#e8c58a}.gf-sync-state{white-space:normal}.gf-migration{margin-top:15px}.gf-auth-card .primary{background:#e8c58a;color:#17130d;border-color:#e8c58a}.gf-auth-card .primary:disabled{opacity:.6}
-
-/* Home v8 · one compact filter panel and one action row per order. */
-.gf-home-title{margin:18px 0 12px}
-.gf-home-filters{padding:14px!important;margin-bottom:16px;display:grid;gap:12px}
-.gf-filter-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
-.gf-filter-fields label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:6px}
-.gf-filter-fields select{width:100%;height:50px;color:var(--ink);font-size:16px;font-weight:700;background:#101114;border:1px solid #44474d;border-radius:11px;padding:0 12px}
-.gf-filter-fields select:focus{border-color:#d6ad70;outline:2px solid #d6ad7022}
-.gf-home-status{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0}
-.gf-home-status button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:9px 10px}
-.gf-home-status button span{font-size:13px;line-height:1.2;color:var(--ink);font-weight:750}
-.gf-home-status button b{font-size:17px;margin:0;line-height:1;color:#e8c58a}
-.gf-home-status button.finished b{color:#84d6a5}
-.gf-home-status button.review b{color:#f4bd7c}
-.gf-home-status button.review.active{border-color:#e6ad68;background:#38291b}
-.gf-results-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
-.gf-results-heading h2{font-size:18px;line-height:1.25;margin:0 0 3px}
-.gf-results-heading .muted{font-size:13px}
-.gf-clear-filters{background:none;border:0;color:#e8c58a;font-size:13px;font-weight:700;min-height:44px;padding:7px 0 7px 10px;white-space:nowrap}
-.gf-clear-filters[hidden]{display:none}
-.gf-order-list{padding:0}
-.gf-order-card{grid-template-columns:minmax(178px,.9fr) minmax(250px,1.7fr) minmax(180px,.85fr);grid-template-areas:"person products pickup" "person products actions";scroll-margin-top:calc(var(--gf-top-height,76px) + 10px)}
-.gf-order-actions{grid-template-columns:1fr 1fr;gap:6px}
-.gf-order-actions button:last-child{grid-column:1/-1}
-.gf-pickup-box .pickup-label{font-size:11px;margin:0}
-.gf-pickup-box .pickup-meta{font-size:14px;color:#e9c78e;font-weight:700}
-.gf-order-person .order-created{display:block;font-size:11px}
-.gf-idline{margin-bottom:6px}
-.gf-order-card .order-line{padding:5px 0}
-.gf-order-card .order-product{padding:3px 0}
-@media(max-width:850px){
- .gf-order-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"person pickup" "products products" "actions actions";gap:10px}
- .gf-order-actions{grid-template-columns:1fr 1fr 1.25fr}
- .gf-order-actions button:last-child{grid-column:auto}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+input::placeholder,textarea::placeholder{color:#8e99a5;opacity:1}
+input[type=checkbox],input[type=radio]{accent-color:var(--brand);height:19px;width:19px;margin:0;flex:none}
+textarea{resize:vertical;min-height:66px;display:block}
+.search-wrap{display:flex;align-items:center;background:var(--input);border:1px solid #48505a;border-radius:8px;min-width:0}
+.search-wrap:focus-within{border-color:var(--brand)}
+.search-wrap input{border:0!important;outline:0!important;background:transparent;flex:1}
+.search-wrap input::-webkit-search-cancel-button{appearance:none}
+.search-wrap button{font-size:22px;border:none;background:none;min-width:36px;color:var(--muted)}
+.quick-dates{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 15px}
+.quick-btn{background:#20252a;border:1px solid #3c4650;border-radius:7px;color:#cdd3da;padding:6px 11px;min-height:35px;font-size:12px;font-weight:700}
+.quick-btn.selected{color:var(--brand);background:#30271b;border-color:#8f7449}
+.quick-btn.warn{color:#ffd69e}
+.status-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.status-tab{position:relative;text-align:left;border:1px solid #39424b;background:#20252a;border-radius:9px;padding:10px 12px;display:flex;gap:7px;align-items:center;justify-content:space-between;min-width:0;min-height:56px}
+.status-tab span{font-size:13px;color:#d0d5db;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.status-tab b{font-size:clamp(22px,2.4vw,27px);line-height:1.1;color:#f1f3f5;font-weight:800;flex:none}
+.status-tab.new b{color:#f1ce91}
+.status-tab.finished b{color:#9ae3b5}
+.status-tab.review b{color:#f8bf79}
+.status-tab.active{background:#33291d;border-color:#c8a86d;box-shadow:inset 0 0 0 1px #c8a86d44}
+.status-tab.finished.active{background:#1d372a;border-color:#6fb38b}
+.status-tab.review.active{background:#3a2a19;border-color:#d4a467}
+.results-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px}
+.results-heading h2{font-size:17px}
+.results-heading p{font-size:13px;color:var(--muted);margin-top:3px}
+.results-heading .text-btn{white-space:nowrap;text-align:right}
+.list-header,.order-row{display:grid;grid-template-columns:minmax(160px,1.15fr) minmax(96px,.67fr) minmax(200px,1.65fr) minmax(130px,.85fr);gap:17px;align-items:start;min-width:0}
+.list-header{padding:10px 16px;background:#20252a;color:#c1c8d0;font-size:12px;font-weight:700;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.order-row{padding:15px 16px;border-bottom:1px solid var(--line-soft);scroll-margin-top:calc(var(--gf-top-height,var(--top-height)) + 15px);border-left:3px solid transparent}
+.order-row:last-child{border-bottom:0}
+.order-row:hover{background:#1c2024}
+.order-row.just-saved{background:#302a20;border-left-color:#f1ce91}
+.order-row[aria-busy=true]{opacity:.75}
+.order-row.finished{background:#151b18}
+.order-row>div{min-width:0}
+.client-cell{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.order-code{font-size:13px;color:#e5c894;font-weight:800;letter-spacing:.02em}
+.client-link{font-size:17px;font-weight:780;text-align:left;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink);padding:0;min-width:0;max-width:100%;line-height:1.3;overflow-wrap:anywhere;white-space:normal}
+.client-link:hover{color:var(--brand);border-color:var(--brand)}
+.phone-link{font-size:13px;color:#d0d5dc;overflow-wrap:anywhere}
+.order-created{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.pickup-cell{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.pickup-cell strong{font-size:21px;line-height:1.18;font-weight:780}
+.pickup-cell small{font-size:12px;color:#c1c8d1;overflow-wrap:anywhere}
+.pickup-cell.uncertain strong{font-size:14px;color:#ffca8d}
+.mobile-label{display:none}
+.products-cell{display:grid;gap:5px}
+.order-product{min-width:0}
+.order-product+.order-product{padding-top:5px;border-top:1px solid var(--line-soft)}
+.order-line{min-width:0;padding:2px 0}
+.order-product-name{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;min-width:0}
+.order-product-name span{font-size:14px;color:#edf0f3;font-weight:650;overflow-wrap:anywhere}
+.order-product-name b{font-size:17px;color:#f0d09a;font-weight:800;text-align:right;white-space:nowrap;line-height:1.35}
+.order-product-heading{display:block;font-weight:760;color:#f1f3f5;font-size:14px;margin:3px 0}
+.order-subline{padding-left:9px;border-left:2px solid #424b52}
+.order-subline .order-product-name span{font-size:13px;color:#c7cdd5}
+.product-note,.order-note{font-size:13px;line-height:1.45;color:#e8c99a;background:#2c251b;border-left:2px solid #a88b55;padding:6px 8px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.action-cell{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.status-badge,.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;font-size:12px;line-height:1.2;font-weight:750;white-space:nowrap;border:1px solid #695335;background:#322719;color:#efc98f}
+.status-badge:before{content:"";width:6px;height:6px;background:#edc58b;border-radius:50%}
+.status-badge.done,.pill.green{border-color:#38674b;background:#1c3526;color:#a6e3ba}
+.status-badge.done:before{background:#91d8ac}
+.row-actions{display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+.row-actions .btn{min-height:37px;padding:7px 8px;font-size:13px}
+.order-money{font-size:14px;font-weight:730}
+.order-money small{display:block}
+.gf-open-checks{border:1px solid #806037;background:#30261a;border-radius:7px;padding:7px 8px;margin:4px 0}
+.gf-open-checks h4{font-size:12px;color:#ffd69b;font-weight:760;margin-bottom:3px}
+.gf-open-checks-row{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:3px 0;font-size:13px;overflow-wrap:anywhere}
+.gf-open-checks-row span{min-width:0}
+.gf-open-checks-row button{background:#49371f;border:1px solid #87683e;color:#ffe1b3;border-radius:6px;min-height:33px;padding:5px 9px;font-size:12px;font-weight:760;white-space:nowrap}
+.gf-review-mini{font-size:12px;color:#ffd099;margin-top:7px;overflow-wrap:anywhere}
+.list-day{background:#24292f;border-bottom:1px solid #39424b;padding:9px 16px;color:#e4e9ec;font-size:13px;font-weight:770}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-top:1px solid var(--line-soft);color:#c3cbd3;font-size:13px}
+.pagination>div{display:flex;align-items:center;gap:9px}
+.empty{padding:32px 16px;text-align:center;display:grid;justify-items:center;gap:14px;color:var(--muted)}
+.empty strong{color:var(--ink);font-size:16px}
+.sync-warning,.notice{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #78593b;background:#30251a;color:#f5d2a4;padding:11px 13px;border-radius:9px;font-size:13px;margin:0 0 14px;overflow-wrap:anywhere}
+.production-filters{display:grid;grid-template-columns:minmax(180px,1fr) minmax(120px,.65fr) minmax(210px,1fr);gap:12px}
+.segmented,.season{display:flex;gap:5px;flex-wrap:wrap}
+.segmented{background:#101316;border:1px solid #48505a;border-radius:8px;padding:3px;flex-wrap:nowrap;min-height:44px}
+.segmented button,.season button{flex:1;min-width:0;border:1px solid transparent;background:transparent;color:#c2c9d2;font-size:13px;font-weight:700;border-radius:6px;padding:6px 10px;line-height:1.2}
+.segmented button.active,.season button.active{background:#31291c;color:#f5d6a1;border-color:#816a44}
+.production-content{display:grid;gap:14px}
+.production-card{padding:16px}
+.production-day-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.production-day-heading h2{font-size:19px;overflow-wrap:anywhere}
+.production-day-heading>span{font-size:13px;color:var(--muted);white-space:nowrap}
+.uncertain-day{border-color:#80603b}
+.production-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:10px}
+.production-row{padding:12px;background:#20252a;border:1px solid var(--line);border-radius:9px;min-width:0}
+.prod-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;min-width:0}
+.prod-row-head h2,.prod-row-head h3{min-width:0;overflow-wrap:anywhere;font-size:16px}
+.prod-row-head .text-btn{white-space:nowrap;min-height:30px}
+.prod-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.qty-status{display:grid;gap:4px;align-content:start;background:#15191c;border:1px solid #313940;border-radius:7px;padding:9px;min-width:0}
+.qty-status .sub-label{font-size:11px;font-weight:700;line-height:1.25}
+.qty-values{display:flex;flex-direction:column;gap:3px;min-width:0}
+.quantity-value{display:block;font-size:12px;color:#cbd2d8;line-height:1.2;overflow-wrap:anywhere}
+.quantity-value b{font-size:clamp(17px,2vw,24px);font-weight:810;color:#f0f3f5;letter-spacing:-.02em}
+.qty-status.pending .quantity-value b{color:#f1ce91}
+.qty-status.completed .quantity-value b{color:#9ae3b5}
+.quantity-value small{font-size:12px;white-space:nowrap;color:inherit}
+.no-qty{color:#94a0ac;font-size:18px;font-weight:600}
+.production-breakdown{border-collapse:collapse;width:100%;table-layout:fixed;margin:10px 0 0;font-size:13px}
+.production-breakdown th,.production-breakdown td{vertical-align:top;text-align:right;padding:8px 4px;border-bottom:1px solid #39424b;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.production-breakdown th{color:#b4bdc6;font-weight:650;font-size:11px}
+.production-breakdown th:first-child,.production-breakdown td:first-child{text-align:left;width:39%}
+.production-breakdown td:nth-child(2){color:var(--brand);font-weight:750}
+.production-breakdown td:nth-child(3){color:var(--green)}
+.variant-name,.variant-unit{display:block;overflow-wrap:anywhere}
+.variant-unit{font-size:11px;color:var(--muted)}
+.unknown-type{color:#ffcb90}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prod-date-block{border-top:1px solid var(--line);padding:11px 0}
+.prod-overall{margin-top:8px;padding:10px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.prod-overall .qty-values{text-align:right}
+.panel{padding:18px;margin-bottom:16px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.panelhead p{font-size:13px;margin-top:4px}
+.settingsrow{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line-soft);padding:13px 0;min-width:0}
+.settingsrow:last-child{border-bottom:0}
+.settingsrow>div{min-width:0}
+.settingsrow p{font-size:13px;color:var(--muted);overflow-wrap:anywhere;padding-top:3px}
+.settingsrow h3{font-size:15px}
+.unit-setting{width:125px;flex:none}
+.catalog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px;flex-wrap:wrap}
+.note{padding:11px;background:#252a30;color:var(--muted);border-radius:7px;font-size:12px;margin-top:14px}
+.modalback{position:fixed;inset:0;background:#000b;z-index:50;padding:20px;display:grid;place-items:center}
+.modal{background:var(--surface);border:1px solid #414a55;border-radius:14px;box-shadow:0 20px 65px #0008;width:min(940px,100%);height:auto;max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden}
+.modalhead,.modalfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 20px;background:#1d2227;flex:none}
+.modalhead{border-bottom:1px solid var(--line);min-height:69px}
+.modalhead h2{font-size:22px}
+.modalhead p:empty{display:none}
+.modalfoot{border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
+.modalfoot .actions{margin-right:auto;min-width:0}
+.modalfoot .save-summary{margin-right:auto;color:#cbd1d7;font-weight:700;font-size:13px}
+.modalbody{overflow:auto;overscroll-behavior:contain;padding:20px;min-height:0}
+.form-section{padding:0 0 18px;margin:0 0 17px;border-bottom:1px solid var(--line)}
+.form-section h3{font-size:17px;margin-bottom:12px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.section-head .muted{font-size:12px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.formgrid.pickup-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.span2{grid-column:1/-1}
+.gf-date-choice{display:flex;gap:8px;flex-wrap:wrap}
+.gf-date-choice label{display:flex;align-items:center;gap:7px;min-height:42px;border:1px solid #46515b;border-radius:8px;padding:7px 11px;background:#20252a;font-size:13px;flex:1}
+.gf-date-choice label:has(input:checked){background:#30271b;border-color:#c69f66;color:var(--brand)}
+.gf-date-choice label.confirm-choice:has(input:checked){background:#1d372a;border-color:#598b6b;color:var(--green)}
+#dateReviewHint{font-size:12px;line-height:1.35}
+.productchoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.choose{border:1px solid #424b55;border-radius:9px;background:#1b2025;min-width:0;overflow:hidden}
+.choose.on{border-color:#a78a58;background:#242119}
+.choose>label{padding:11px 12px;display:flex;gap:8px;align-items:center;min-height:48px;color:var(--ink);font-size:14px;font-weight:740;cursor:pointer;overflow-wrap:anywhere}
+.unit-tag{margin-left:auto;color:var(--muted);font-weight:650;font-size:12px;white-space:nowrap}
+.choosefields{border-top:1px solid #665437;display:grid;padding:10px;gap:8px}
+.product-lines{display:grid;gap:9px}
+.line-editor{display:grid;gap:8px;border:1px solid #4e4636;background:#171a1e;padding:10px;border-radius:8px;min-width:0}
+.line-qty{display:grid;grid-template-columns:minmax(80px,1fr) minmax(67px,.8fr) auto;gap:8px;align-items:end}
+.line-qty .field{min-width:0}
+.line-qty .field input{font-size:19px;font-weight:730}
+.line-qty label{font-size:11px}
+.line-remove{background:#30262a;color:var(--red);border:1px solid #63454b;border-radius:7px;width:33px;height:41px;font-size:22px}
+.line-extras{display:grid;gap:7px}
+.line-extras summary{color:#cbd1d8;cursor:pointer;font-size:12px;font-weight:650;padding:4px 0;min-height:28px}
+.line-extras input,.line-extras textarea{margin-top:7px;font-size:15px}
+.line-extras[open] summary{color:var(--brand)}
+.add-line,.line-add,.choosefields>.btn{width:100%;min-height:40px}
+.gf-review-editor{border:1px solid #5e513b;border-radius:8px;padding:10px;margin-top:10px;background:#242119}
+.gf-review-editor summary{cursor:pointer;font-weight:750;font-size:14px;color:#eed0a2;min-height:28px}
+.review-count{float:right;color:var(--brand);font-variant-numeric:tabular-nums}
+.gf-review-suggestions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.gf-review-suggestion{border:1px solid #6e5f48;border-radius:7px;background:#282722;padding:7px 10px;font-size:12px;min-height:36px;color:#e4d6c1;font-weight:650}
+.gf-review-suggestion.active{background:#47351e;border-color:#c19a5e;color:#ffda9d}
+.gf-review-custom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px}
+.gf-review-list{display:grid;gap:5px;margin-top:8px}
+.gf-review-tag{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f2d8b2;font-size:13px;padding:5px 8px;border:1px solid #65543c;background:#34291a;border-radius:5px;overflow-wrap:anywhere}
+.gf-review-tag button{background:none;border:0;color:#e8c58a;font-size:18px;min-width:30px;min-height:30px}
+.error,.gf-review-error{color:#ffb1b1;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.detail-head{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:17px}
+.detail-head>div{display:grid;justify-items:start;align-content:start;min-width:0;gap:4px}
+.detail-head h2{font-size:25px;overflow-wrap:anywhere}
+.detail-date{font-size:19px;font-weight:750;overflow-wrap:anywhere}
+.detail-date.uncertain{color:#ffc991}
+.detail-items{padding:13px;border:1px solid var(--line);border-radius:10px;background:#1d2227;margin-bottom:13px}
+.detail-items h3{margin-bottom:9px}
+.detail-items .order-product{padding:8px 0}
+.detail-items .order-product-name span{font-size:16px}
+.detail-items .order-product-name b{font-size:20px}
+.detail-money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:13px}
+.detail-money span{background:#20252a;border:1px solid var(--line);padding:10px;border-radius:7px;display:grid;color:var(--muted);font-size:12px}
+.detail-money b{color:var(--ink);font-size:17px;overflow-wrap:anywhere}
+.product-clients{margin-top:12px}
+.viewline{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:5px;overflow-wrap:anywhere}
+.viewline>.btn{justify-self:start}
+.viewline small{color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;background:#e8eedf;color:#17221a;font-weight:720;border:1px solid #9bb19b;padding:12px 17px;border-radius:9px;box-shadow:0 4px 20px #0006;max-width:min(90vw,540px);width:max-content;overflow-wrap:anywhere}
+.gf-locked .top,.gf-locked #app,.gf-locked #modalBack,.gf-locked #printArea{display:none!important}
+.gf-auth{min-height:100dvh;display:grid;place-items:center;padding:20px}
+.gf-auth-card{width:min(410px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.gf-auth-card .brand{margin-bottom:24px}
+.gf-auth-card h1{font-size:26px;margin:0 0 7px}
+.gf-auth-card form{display:grid;gap:13px;margin-top:18px}
+/* Desktop navigation is permanent; on smaller screens, a five-item bottom bar. */
+@media(max-width:1180px){
+ :root{--nav-width:176px;--pad:18px}
+ .nav button{font-size:13px;padding:10px 9px}
+ .filters-row{grid-template-columns:minmax(180px,1.1fr) minmax(175px,1fr) minmax(140px,.8fr)}
+ .list-header,.order-row{grid-template-columns:minmax(130px,1fr) minmax(85px,.65fr) minmax(170px,1.5fr) minmax(105px,.75fr);gap:12px}
 }
-@media(max-width:600px){
- .gf-home-title{margin:14px 0 10px}
- .gf-home-filters{padding:11px!important;gap:10px;margin-bottom:14px}
- .gf-filter-fields{grid-template-columns:1fr;gap:9px}
- .gf-filter-fields label{font-size:12px;margin-bottom:4px}
- .gf-home-status{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .gf-home-status button{min-height:43px;padding:8px 10px}
- .gf-home-status button span{font-size:13px}
- .gf-home-status button b{font-size:17px}
- .gf-order-card{grid-template-columns:1fr;grid-template-areas:"person" "pickup" "products" "actions";padding:12px;gap:9px}
- .gf-pickup-box:not(.date-pending){display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;padding:8px 10px}
- .gf-pickup-box:not(.date-pending) .pickup-label{margin:0}
- .gf-pickup-box:not(.date-pending) .pickup-date{font-size:16px;flex:1}
- .gf-pickup-box:not(.date-pending) .pickup-meta{margin:0;white-space:nowrap}
- .gf-order-actions{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.2fr)}
- .gf-order-actions button{min-height:44px;padding:7px 4px;font-size:13px}
- .gf-client-name{font-size:22px}
- .gf-order-person .gf-client-phone{min-height:28px}
- .gf-order-card .products-label{font-size:11px}
- .gf-order-card .order-product-name b{font-size:18px}
+@media(max-width:920px){
+ :root{--pad:16px;--top-height:66px}
+ .shell{display:block}
+ #content{padding:16px var(--pad) calc(96px + env(safe-area-inset-bottom,0px))}
+ .nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:25;min-height:0;flex-direction:row;align-items:stretch;justify-content:space-around;gap:2px;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid #3b444e;background:#171a1e}
+ .nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:1px;text-align:center;font-size:11px;padding:6px 2px;min-height:52px;white-space:nowrap}
+ .nav button .nav-icon{font-size:17px;width:auto;line-height:1.2}
+ .nav button.active:before{display:none}
+ .nav .nav-secondary{margin-top:0}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+@media(max-width:720px){
+ :root{--pad:12px;--top-height:63px}
+ .topin{padding:9px 10px}
+ .top-actions{gap:7px}
+ .conn{font-size:0;gap:0}
+ .conn .statusdot{width:8px;height:8px}
+ .brand{gap:8px}
+ .brandname{font-size:17px}
+ .brand small{font-size:10px}
+ .mark{width:38px;height:38px;font-size:21px;border-radius:9px}
+ .top-actions .btn{font-size:12px;min-height:39px;padding:8px}
+ .page-head,.hero{margin-bottom:13px;gap:9px}
+ .page-sub{font-size:12px}
+ .page-head h1{font-size:27px}
+ .page-head .btn.small{min-height:36px}
+ .filter-panel{padding:11px;margin-bottom:13px}
+ .filters-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .search-field{grid-column:1/-1}
+ .field label{font-size:12px}
+ .status-tabs{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .status-tab{min-height:49px;padding:8px 10px}
+ .status-tab span{font-size:13px}
+ .status-tab b{font-size:24px}
+ .quick-dates{margin:9px 0 11px}
+ .quick-btn{padding:6px 8px}
+ .results-heading{padding:12px}
+ .list-header{display:none}
+ .order-list{display:grid;gap:8px;padding:0 0 8px}
+ .orders-surface{border:0;background:transparent}
+ .order-row,.order-row.finished{grid-template-columns:minmax(0,1fr) minmax(115px,.66fr);grid-template-areas:"client pickup" "products products" "actions actions";padding:12px;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+ .order-row.finished{border-color:#3a5545}
+ .order-row:last-child{border-bottom:1px solid var(--line)}
+ .client-cell{grid-area:client;gap:4px}
+ .pickup-cell{grid-area:pickup;padding-left:9px;border-left:1px solid var(--line)}
+ .pickup-cell strong{font-size:21px}
+ .pickup-cell.uncertain strong{font-size:14px}
+ .pickup-cell small{font-size:11px}
+ .mobile-label{display:block;font-size:10px;color:var(--muted);font-weight:700}
+ .order-created{font-size:10px}
+ .client-link{font-size:19px}
+ .products-cell{grid-area:products;border-top:1px solid var(--line-soft);padding-top:8px}
+ .order-product-name span{font-size:15px}
+ .order-product-name b{font-size:19px}
+ .action-cell{grid-area:actions;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:8px;gap:8px}
+ .row-actions{display:flex;gap:6px;width:auto;flex:1;justify-content:flex-end}
+ .row-actions .btn{min-height:42px;padding:8px;font-size:13px;flex:0 1 auto}
+ .order-money{flex:1;text-align:right}
+ .order-money small{font-size:11px}
+ .list-day{border-radius:6px;padding:8px 10px}
+ .pagination{padding:9px 0;flex-wrap:wrap}
+ .production-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .production-filters>.field:last-child{grid-column:1/-1}
+ .production-rows,.product-grid{grid-template-columns:1fr}
+ .production-card{padding:12px}
+ .prod-row-head h2,.prod-row-head h3{font-size:16px}
+ .production-row{padding:10px}
+ .quantity-value b{font-size:21px}
+ .settingsrow{align-items:flex-start;flex-wrap:wrap}
+ .settingsrow>div:first-child{flex:1 1 190px}
+ .settingsrow .actions{flex-wrap:wrap}
+ .unit-setting{flex:0 0 110px}
+ .panel{padding:13px}
+ .modalback{padding:0;place-items:stretch}
+ .modal{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .modalhead{padding:calc(11px + env(safe-area-inset-top,0px)) 13px 11px;min-height:61px}
+ .modalhead h2{font-size:20px}
+ .modalbody{padding:13px}
+ .modalfoot{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:7px}
+ .modalfoot .save-summary{display:none}
+ .modalfoot .btn.primary{flex:1}
+ .modalfoot>.btn{min-height:46px}
+ .form-section{padding-bottom:14px;margin-bottom:14px}
+ .form-section h3{margin-bottom:9px}
+ .formgrid.pickup-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pickup-form>.field:first-child{grid-column:1/-1}
+ .productchoices{grid-template-columns:1fr}
+ .choose>label{font-size:15px;min-height:47px}
+ .detail-head{grid-template-columns:1fr}
+ .detail-items{padding:10px}
+}
+@media(max-width:370px){
+ :root{--pad:9px}
+ .brand small{display:none}.brandname{font-size:15px}.mark{width:34px;height:34px}
+ .top-actions .btn{font-size:11px;padding:7px 8px}
+ .nav button{font-size:10px}
+ .filter-panel{padding:9px}
+ .status-tab b{font-size:22px}
+ .status-tab span{font-size:12px}
+ .order-row,.order-row.finished{grid-template-columns:minmax(0,1fr) minmax(99px,.6fr);padding:10px}
+ .order-product-name b{font-size:17px}
+ .row-actions .btn{font-size:12px;padding:7px}
+ .qty-status{padding:6px}
+ .qty-status .sub-label{font-size:10px}
+ .quantity-value b{font-size:18px}
+ .formgrid:not(.pickup-form){grid-template-columns:1fr}
+ .line-qty{gap:6px}
+ .line-editor{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
- .gf-home-filters,.gf-order-actions{display:none!important}
- .gf-order-card{grid-template-columns:1fr 1.6fr 1fr;grid-template-areas:"person products pickup"}
+ :root{color-scheme:light;--bg:white;--surface:white;--surface-raised:white;--ink:#111;--muted:#444;--line:#aaa;--line-soft:#bbb;--brand:#333;--green:#164b2a}
+ body{background:white;color:#111;font-size:10pt}
+ .top,.nav,.noprint,.modalback,.toast,.gf-auth,.filter-panel{display:none!important}
+ .shell{display:block;max-width:none}.printonly{display:block}#content{padding:0}
+ body.printsingle #app{display:none!important}body:not(.printsingle) #printArea{display:none!important}
+ .order-row,.order-row.finished{display:grid;grid-template-columns:1fr .65fr 1.4fr .6fr;gap:6px;background:white!important;color:#111;border:1px solid #aaa;padding:7px;margin:0 0 5px;break-inside:avoid}
+ .order-row>*{grid-area:auto!important}
+ .order-list{display:block}.list-header{display:none}
+ .order-row *,.production-card *,.detail-items *,.order-note,.detail-head *{color:#111!important}
+ .order-product-name b,.quantity-value b{font-size:12pt}.order-note,.product-note,.gf-open-checks,.status-badge,.qty-status,.production-row,.production-card,.detail-items{background:white!important;border-color:#aaa!important}
+ .production-card,.production-row,.prod-date-block{break-inside:avoid}
+ .production-rows,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-head{margin-bottom:10px}
+ .list-day{background:white;color:#111;border:1px solid #aaa}
 }
-</style><style>
-@media screen{
-.choose[data-choice="vitrina"].on{grid-column:auto}
-.choosefields{grid-template-columns:minmax(0,1fr) minmax(75px,95px);gap:8px 9px;align-items:center}
-.choosefields .qty-caption,.choosefields .note-caption{margin:4px 0 0}
-.choosefields input[data-qty],.choosefields select[data-unit]{height:44px;min-height:44px;border-radius:9px;font-size:16px;padding:8px 10px;background:#101114;color:var(--ink);border:1px solid #3a3e48}
-.choosefields select[data-unit]{border-color:#9c7948;font-weight:750;color:#efc78a;cursor:pointer}
-.choosefields textarea.pnote{min-height:62px;font-size:16px;border-color:#49402f}
-.choose.on .unit-tag{display:none}
+.client-arrow{color:var(--brand);font-weight:750;margin-left:2px}
+.add-line{display:inline-flex;justify-content:center;align-items:center;background:#282c31;color:#f2d4a0;border:1px solid #66553c;border-radius:7px;min-height:40px;font-size:13px;font-weight:700}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.legacy-tools{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
+.legacy-tools summary{cursor:pointer;font-weight:730;color:var(--muted)}
+.legacy-tools p{margin:9px 0}
+@media(max-width:1100px){.settings-grid{grid-template-columns:1fr}}
+@media(max-width:370px){.status-tab b{font-size:20px}.quantity-value b{font-size:17px}}
+/* The date is the main filter on a phone: do not squeeze the selected day into half a row. */
+@media(max-width:720px){
+ .filters-row,.production-filters{grid-template-columns:1fr}
+ .date-filter{grid-row:1}
+ .sort-field{grid-column:1/-1}
+ .production-filters>.field:last-child{grid-column:1/-1}
+ .page-head .page-sub{max-width:38ch}
 }
-.order-product{padding:5px 0;min-width:0}
-.order-product+.order-product{border-top:1px solid var(--line)}
-.order-product-name{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.order-product-name b{white-space:nowrap;flex-shrink:0}
-.ordercard .orderitems{white-space:normal}
-.product-note{display:block;font-size:13px;font-weight:600;line-height:1.45;margin:5px 0 2px;padding:7px 9px;border-left:3px solid #d5ad72;background:#2c251b;color:#f0d2a3;border-radius:0 6px 6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.viewline>div{min-width:0;flex:1}
-@media print{.product-note{background:#fff!important;color:#111!important;border-color:#777!important}.order-product+.order-product{border-color:#ccc}}
-</style>
-<style>
-@media screen{
-.choose.on{grid-column:1/-1}
-.productchoices{align-items:start}
-.choosefields{display:block}
-.choosefields[hidden]{display:none}
-.product-lines{display:grid;gap:10px}
-.line-editor{display:grid;gap:8px;min-width:0;background:#17171a;border:1px solid #49402f;border-radius:11px;padding:11px}
-.line-editor .line-variant{display:flex;align-items:center;gap:7px;min-width:0}
-.line-editor .line-variant input,.line-editor .line-variant select{flex:1;min-width:0;background:#101114;color:var(--ink);border:1px solid #3a3e48;border-radius:9px;min-height:44px;font-size:16px;padding:8px 10px}
-.line-qty{display:grid;grid-template-columns:minmax(0,1fr) 86px;gap:7px}
-.line-editor .line-note{font-size:13px;font-weight:650;color:var(--muted);margin:2px 0 -3px}
-.line-editor textarea.pnote{min-height:50px;resize:vertical;font-size:16px}
-.line-remove{flex-shrink:0;width:38px;min-height:42px;padding:5px;border:1px solid #3a3e48;border-radius:9px;background:#23262e;color:#ee9999;font-size:20px;line-height:1}
-.line-remove[hidden]{display:none}
-.add-line{display:block;width:100%;margin-top:9px;border:1px dashed #9c7948;border-radius:9px;background:transparent;color:#efc78a;font-weight:700;min-height:42px;cursor:pointer}
-.prodgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));align-items:start}
-.prodcard{padding:15px}
-.prodcard .prod-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.prod-head small{color:var(--muted);font-size:12px;white-space:nowrap}
-.prod-unit-totals{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
-.prod-total-unit{display:flex;align-items:baseline;gap:5px;color:var(--brand);background:#29231a;border:1px solid #50402b;padding:6px 10px;border-radius:9px;font-size:21px;font-weight:750}
-.prod-total-unit small{font-size:13px;font-weight:650}
-}
-.production-breakdown{width:100%;table-layout:fixed;font-size:13px}
-.production-breakdown th,.production-breakdown td{padding:8px 4px;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
-.production-breakdown th:first-child,.production-breakdown td:first-child{width:40%;text-align:left}
-.production-breakdown th:not(:first-child),.production-breakdown td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.production-breakdown th{font-size:10px;letter-spacing:0}
-.production-breakdown .variant-name{display:block;font-weight:650}
-.production-breakdown .variant-unit{font-size:12px;color:var(--muted)}
-.production-breakdown .unknown-type{color:#e8bc78}
-.production-breakdown .pending-qty{color:var(--brand);font-weight:750}
-.production-breakdown .finished-qty{color:var(--green)}
-.order-line{padding:4px 0}
-.order-line+.order-line{border-top:1px solid var(--line)}
-.order-line .order-product-name>span{min-width:0;overflow-wrap:anywhere}
-.order-product-heading{font-weight:750;display:block;margin:3px 0}
-.order-product .order-subline{padding-left:9px;border-left:2px solid var(--line)}
-@media print{.production-breakdown th,.production-breakdown td{font-size:10px;padding:5px 3px}.production-breakdown .unknown-type,.production-breakdown .pending-qty,.production-breakdown .finished-qty{color:#111!important}.prod-unit-totals{display:flex;gap:10px}.prod-total-unit{font-weight:bold}}
-</style>
-<style>
-.prodcard .product-days{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
-.product-days h4{font-size:14px;margin:0 0 8px;font-weight:750}
-.product-days .production-breakdown{margin-top:0}
-.production-breakdown .date-heading th{padding:9px 5px;background:#23252a;text-align:left!important;font-size:12px;width:auto;line-height:1.45;color:var(--ink);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--line)}
-.prod-day-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px}
-.prod-day-label strong{font-size:13px}
-.prod-day-label small{font-size:11px;font-weight:500;color:var(--muted)}
-.prod-day-totals{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.prod-day-total{display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px;border-radius:6px;background:#34291a;border:1px solid #554327;color:#f0d2a3;font-size:12px;font-weight:750}
-.prod-day-table tbody+tbody .date-heading th{border-top:5px solid var(--surface)}
-.production-date-overview summary{cursor:pointer;font-weight:750;font-size:16px;padding:5px 0}
-.production-date-overview[open] summary{margin-bottom:12px}
-@media print{.production-breakdown .date-heading th{background:#eee!important;color:#111!important;border:1px solid #ccc}.prod-day-total{background:#fff!important;color:#111!important;border:1px solid #ccc}.prod-day-label small{color:#333!important}.product-days{break-inside:avoid}.production-date-overview{display:none!important}}
-</style>
-<style>
-.production-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--line);border-radius:11px;background:#111318;margin:0 0 16px;max-width:440px}
-.production-switch button{min-height:44px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:15px;font-weight:750}
-.production-switch button.active{background:#e3b978;color:#21190e}
-.prodcard .product-days{margin:0 0 15px;padding:0;border-top:0}
-.production-dates{display:grid;gap:10px}
-.production-day{background:#191a1d;border:1px solid #3c3933;border-radius:10px;overflow:hidden}
-.production-day-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 8px;padding:10px 11px;background:#29231a;border-bottom:1px solid #51402a}
-.production-day-head strong{font-size:15px;font-weight:800;color:#efc78a}
-.production-day-head small{font-size:12px;color:var(--muted);white-space:nowrap}
-.production-day-body{padding:10px 11px}
-.production-day-body .production-breakdown{margin-top:7px}
-.qty-status{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline}
-.qty-status+.qty-status{border-top:1px solid var(--line);margin-top:7px;padding-top:7px}
-.qty-status>span:first-child{font-size:13px;font-weight:650;color:var(--muted)}
-.qty-status .qty-values{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:3px 9px;text-align:right}
-.qty-values b{font-size:17px;white-space:nowrap;line-height:1.35}
-.qty-status.pending .qty-values b{color:#efc78a;font-size:20px}
-.qty-status.completed .qty-values b{color:var(--green)}
-.prod-overall{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
-.prod-overall h4{font-size:13px;color:var(--muted);margin:0 0 8px}
-.prod-overall .prod-unit-totals{margin:0 0 8px}
-.prodcard .prod-head{margin-bottom:10px}
-.date-plan{border:1px solid var(--line);border-radius:12px;margin:0 0 16px;overflow:hidden;background:var(--surface)}
-.date-plan>.production-day-head{padding:14px 15px}
-.date-plan>.production-day-head strong{font-size:18px}
-.date-plan-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;padding:12px}
-.date-plan-list .prodcard{background:#15171a;border:1px solid var(--line)}
-.order-created{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
-@media print{.production-switch{display:none!important}.production-day-head{background:#f4f4f4!important;border-color:#aaa!important}.production-day-head strong,.qty-status.pending .qty-values b,.qty-status.completed .qty-values b{color:#111!important}.production-day,.date-plan,.date-plan-list .prodcard{background:#fff!important;border-color:#999!important}.production-day{break-inside:avoid}.production-dates{display:block}.production-day{margin-bottom:7px}}
-</style>
-<style>
-/* Home: one chronological, responsive list; no duplicate desktop/mobile rendering. */
-.gf-home-title{margin:24px 0 16px}
-.gf-home-title h1{font-size:clamp(29px,4vw,36px);line-height:1.15}
-.gf-home-title .muted{margin-top:5px;font-size:14px}
-.gf-home-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
-.gf-home-status button{background:#17191d;color:var(--ink);border:1px solid #34363c;border-radius:12px;padding:12px 9px;text-align:left;min-width:0;min-height:84px;position:relative}
-.gf-home-status button.active{border-color:#e3b978;background:#2b2419;box-shadow:inset 0 0 0 1px #e3b97855}
-.gf-home-status button.finished.active{border-color:#68ba8d;background:#172820;box-shadow:inset 0 0 0 1px #68ba8d44}
-.gf-home-status button span{display:block;font-size:14px;font-weight:650;color:var(--muted)}
-.gf-home-status button b{display:block;font-size:29px;font-weight:800;line-height:1.1;margin-top:6px;color:var(--ink);font-variant-numeric:tabular-nums}
-.gf-home-status button.new b{color:#e8c58a}
-.gf-home-status button.finished b{color:#84d6a5}
-.gf-order-panel{padding:0!important;overflow:visible}
-.gf-order-toolbar{position:sticky;top:var(--gf-top-height,76px);z-index:3;display:grid;gap:8px;padding:14px 16px;background:var(--surface);border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
-.gf-order-search{display:flex;align-items:center;gap:10px;background:#101114;border:1px solid #44474d;border-radius:11px;padding:0 12px;color:var(--muted)}
-.gf-order-search:focus-within{border-color:#d6ad70;box-shadow:0 0 0 2px #d6ad7022}
-.gf-order-search svg{flex-shrink:0}
-.gf-order-search input{border:0!important;outline:0!important;box-shadow:none!important;background:transparent;color:var(--ink);font-size:16px;flex:1;min-width:0;height:50px;padding:0}
-.gf-order-search input::-webkit-search-cancel-button{display:none}
-.gf-search-clear{background:none;border:0;color:var(--muted);min-width:35px;height:40px;font-size:24px}
-.gf-search-clear[hidden]{display:none}
-.gf-order-toolbar-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.gf-order-toolbar-line .muted{font-size:13px}
-.gf-sync-warning{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #8a6536;background:#302519;color:#f0d2a3;border-radius:9px;font-size:13px}
-.gf-sync-warning[hidden]{display:none}
-.gf-order-list{padding:2px 14px 14px}
-.gf-order-day{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 9px;padding:0 2px;color:var(--muted);font-size:12px;font-weight:750}
-.gf-order-day time{font-size:13px;color:var(--ink);font-weight:750}
-.gf-order-card{display:grid;grid-template-columns:minmax(178px,.9fr) minmax(250px,1.7fr) minmax(180px,.85fr);grid-template-areas:"person products pickup" "person products actions";align-items:start;gap:12px 18px;padding:16px;margin:0 0 11px;background:#17191d;border:1px solid #363940;border-left:4px solid #c9a36b;border-radius:12px;scroll-margin-top:calc(var(--gf-top-height,76px) + 115px);transition:border-color .15s,background .15s;min-width:0}
-.gf-order-card.finished{border-left-color:#6ebd94}
-.gf-order-card.just-saved{border-color:#e8c58a;box-shadow:0 0 0 2px #e8c58a40}
-.gf-order-person{grid-area:person;min-width:0}
-.gf-idline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:7px}
-.gf-order-code{font-variant-numeric:tabular-nums;font-size:17px;font-weight:850;letter-spacing:.025em;color:#e8c58a;white-space:nowrap}
-.gf-state{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:7px;font-size:12px;font-weight:750;color:#efd0a0;background:#35291d;border:1px solid #59462d;white-space:nowrap}
-.gf-state.finished{color:#a1e2bb;background:#1a3024;border-color:#325640}
-.gf-client-name{font-size:clamp(19px,2.1vw,22px);font-weight:800;line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.02em;color:var(--ink)}
-.gf-client-phone{display:inline-flex;align-items:center;min-height:34px;font-size:15px;color:#d4d7de;text-decoration:none;overflow-wrap:anywhere}
-.gf-client-phone:hover{text-decoration:underline}
-.gf-order-person .order-created{font-size:12px;line-height:1.4;margin-top:3px}
-.gf-details-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;padding:8px 0;color:#e8c58a;background:none;border:0;font-size:14px;font-weight:700;min-height:40px}
-.gf-pickup-box{grid-area:pickup;padding:11px 12px;border-radius:10px;background:#202228;border:1px solid #35373e;min-width:0}
-.gf-pickup-box .pickup-label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:4px}
-.gf-pickup-box .pickup-date{display:block;font-size:18px;color:var(--ink);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
-.gf-pickup-box .pickup-meta{display:block;color:#bec1c8;font-size:13px;margin-top:4px;line-height:1.4}
-.gf-order-products{grid-area:products;min-width:0}
-.gf-order-products .products-label{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
-.gf-order-card .order-product{padding:4px 0}
-.gf-order-card .order-line{padding:6px 0}
-.gf-order-card .order-product-name{gap:10px;align-items:baseline}
-.gf-order-card .order-product-name span{font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
-.gf-order-card .order-product-name b{font-size:18px;font-weight:800;color:#efc78a;white-space:nowrap;font-variant-numeric:tabular-nums}
-.gf-order-card .order-product-heading{font-size:15px;font-weight:800;margin:3px 0}
-.gf-order-card .order-subline{padding-left:10px}
-.gf-order-card .order-subline .order-product-name span{font-size:15px}
-.gf-order-card .product-note{font-size:14px;font-weight:600;padding:7px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
-.gf-general-note{margin-top:9px;border:1px solid #57432c;background:#29231a;border-radius:9px;padding:8px 10px;color:#f0d2a3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.4}
-.gf-general-note strong{display:block;font-size:12px;color:#dcb67d;margin-bottom:3px}
-.gf-order-actions{grid-area:actions;display:grid;grid-template-columns:1fr;gap:7px}
-.gf-order-actions button{height:auto;min-height:44px;font-size:14px;white-space:normal;width:100%;padding:9px 8px;line-height:1.3}
-.gf-order-actions .gf-finish{background:#283c30;color:#a6e5bb;border:1px solid #42694e;font-weight:800}
-.gf-order-actions .gf-finish:hover{background:#324e3c}
-.gf-order-actions .gf-reopen{color:#d5d9de;border-color:#4b5058;background:#27292f}
-.gf-order-card[aria-busy="true"]{opacity:.82}
-@media(min-width:1000px){.gf-order-card .gf-order-products{border-left:1px solid var(--line);padding-left:16px}}
-@media(max-width:850px){
- .gf-order-toolbar{padding:11px 11px 10px}
- .gf-order-list{padding:1px 9px 10px}
- .gf-order-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"person pickup" "products products" "actions actions";gap:12px;padding:13px 12px}
- .gf-order-card .gf-order-products{border-top:1px solid var(--line);padding-top:8px}
- .gf-order-actions{grid-template-columns:1fr 1.15fr}
-}
-@media(max-width:470px){
- .gf-home-status{gap:7px}
- .gf-home-status button{padding:11px 10px;min-height:80px}
- .gf-home-status button span{font-size:13px}
- .gf-home-status button b{font-size:27px}
- .gf-order-card{grid-template-columns:1fr;grid-template-areas:"person" "pickup" "products" "actions";padding:13px 12px;gap:10px}
- .gf-idline{margin:0 0 5px}
- .gf-client-name{font-size:22px}
- .gf-order-person{position:relative}
- .gf-details-link{min-height:32px;padding:5px 0}
- .gf-client-phone{min-height:29px}
- .gf-pickup-box{padding:9px 11px}
- .gf-pickup-box .pickup-date{font-size:19px}
- .gf-order-card .order-product-name span{font-size:16px}
- .gf-order-card .order-product-name b{font-size:19px}
- .gf-order-actions button{min-height:49px;font-size:15px}
- .gf-order-toolbar-line .muted{font-size:12px}
-}
-@media(max-width:340px){.gf-home-status button{padding:9px 6px}.gf-home-status button span{font-size:12px}.gf-order-card .order-product-name b{font-size:16px}.gf-order-actions button{font-size:13px}}
-@media print{
- .gf-home-status,.gf-order-toolbar,.gf-order-actions,.gf-details-link{display:none!important}
- .gf-order-list{padding:0}
- .gf-order-card{display:grid;grid-template-columns:1fr 1.6fr 1fr;grid-template-areas:"person products pickup";break-inside:avoid;background:#fff!important;color:#111!important;border:1px solid #999!important;padding:9px;margin:7px 0;gap:9px}
- .gf-order-card *{color:#111!important}
- .gf-pickup-box,.gf-state,.gf-general-note{background:#fff!important;border-color:#ccc!important}
- .gf-order-card .order-product-name span,.gf-order-card .order-product-name b{font-size:12px}
- .gf-order-day time{color:#111!important}
- .gf-order-card .product-note{background:#fff!important;border-color:#999!important}
-}
-</style>
-<style>
-/* Verification is independent of the Prenotato / Finito workflow. */
-.gf-date-review-banner{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:0 0 16px;border:1px solid #8e613b;border-radius:11px;background:#30251a;color:#f5d2a0;text-align:left;min-height:54px}
-.gf-date-review-banner .date-review-main{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:750}
-.gf-date-review-banner .date-review-count{display:grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:8px;background:#e6ad68;color:#231912;font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}
-.gf-date-review-banner .date-review-action{font-size:13px;font-weight:800;white-space:nowrap}
-.gf-date-review-banner.active{box-shadow:inset 0 0 0 1px #e6ad68;border-color:#e6ad68}
-.gf-pickup-box.date-pending{background:#33251b;border-color:#986d42}
-.gf-pickup-box.date-pending .pickup-date{color:#f4c38b}
-.gf-pickup-box .pickup-provisional{display:block;color:#ecd1b1;font-size:13px;line-height:1.45;margin-top:5px}
-.gf-pickup-box .date-review-button{border:1px solid #947043;background:#e6ad68;color:#211912;width:100%;font-size:14px;font-weight:800;min-height:42px;padding:8px 10px;margin-top:9px;white-space:normal}
-.gf-date-field{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#17191d}
-.gf-date-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:5px 0}
-.gf-date-choice label{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px 7px;border:1px solid #43464c;border-radius:9px;color:var(--ink);font-size:14px!important;font-weight:700;cursor:pointer;background:#202228;white-space:normal}
-.gf-date-choice label:has(input:checked){border-color:#e7ad70;background:#3a2a1e;color:#f4c38b}
-.gf-date-choice label.confirm-choice:has(input:checked){background:#203528;border-color:#689b79;color:#b1e6bf}
-.gf-date-choice label:has(input:disabled){opacity:.5;cursor:default}
-.gf-date-choice input[type=radio]{appearance:auto;accent-color:#e3b978;min-height:0;width:17px;height:17px;flex-shrink:0;margin:0;padding:0}
-.gf-date-field .muted{font-size:12px}
-.gf-date-flag{display:inline-block;background:#33251b;border:1px solid #92683f;color:#f3c48e;font-size:13px;font-weight:750;border-radius:7px;padding:5px 8px;line-height:1.25}
-.production-day.date-pending,.date-plan.date-pending{border-color:#8e613b}
-.production-day.date-pending .production-day-head,.date-plan.date-pending .production-day-head{background:#39291d;border-color:#8e613b}
-.gf-date-review-notice{margin:0 0 12px;padding:10px 12px;border:1px solid #8e613b;border-radius:9px;background:#30251a;color:#f4c38b;font-size:13px}
-.gf-review-error{margin:8px 0 0;color:#ffafaa;white-space:pre-wrap}
-@media(max-width:370px){.gf-date-choice label{font-size:12px!important}.gf-date-review-banner{padding:10px 11px}.gf-date-review-banner .date-review-main{font-size:13px}.gf-date-review-banner .date-review-action{font-size:12px}}
-@media print{.gf-pickup-box.date-pending,.date-plan.date-pending,.production-day.date-pending,.gf-date-flag{background:#fff!important;color:#111!important;border:1px solid #999!important}.gf-date-review-notice{background:#fff!important;color:#111!important}}
-</style>
-<style>
-.gf-review-editor{border:1px solid #44413a;border-radius:11px;background:#17191d;padding:11px 12px}
-.gf-review-editor summary{cursor:pointer;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:750;color:var(--ink);list-style:none}
-.gf-review-editor summary::-webkit-details-marker{display:none}
-.gf-review-editor summary::after{content:'＋';color:#e8c58a;font-size:19px}
-.gf-review-editor[open] summary::after{content:'−'}
-.gf-review-editor summary span{flex:1}
-.gf-review-editor .review-count{flex:0;display:inline-flex;font-size:12px;color:#f0d2a3;font-weight:750}
-.gf-review-editor[open] summary{margin-bottom:8px}
-.gf-review-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.gf-review-suggestion{min-height:42px;padding:8px 11px;background:#222429;color:var(--ink);border:1px solid #4b4d53;border-radius:9px;font-size:13px;font-weight:650}
-.gf-review-suggestion.active{background:#39291c;border-color:#c89a66;color:#f2cc98}
-.gf-review-custom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch}
-.gf-review-custom input{font-size:16px;min-width:0}
-.gf-review-custom button{min-height:44px;background:#30251a;border-color:#7a5735;color:#f0d2a3;padding:8px 11px}
-.gf-review-list{display:grid;gap:6px;margin-top:8px}
-.gf-review-tag{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 9px;border-radius:7px;border:1px solid #6f5131;background:#30251a;color:#f5d2a0;font-size:14px;min-width:0}
-.gf-review-tag span{overflow-wrap:anywhere;min-width:0}
-.gf-review-tag button{flex-shrink:0;border:0;background:transparent;color:#f3c48e;font-size:19px;min-width:35px;min-height:35px}
-.gf-open-checks{margin-top:10px;border:1px solid #8e613b;border-radius:9px;padding:9px 10px;background:#30251a;color:#f2cc98}
-.gf-open-checks h4{font-size:13px;margin:0 0 5px;color:#f0d2a3}
-.gf-open-checks-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:5px 0}
-.gf-open-checks-row+.gf-open-checks-row{border-top:1px solid #59422e}
-.gf-open-checks-row span{font-size:14px;font-weight:650;overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}
-.gf-open-checks-row button{flex-shrink:0;min-height:40px;padding:7px 10px;background:#3a3327;border:1px solid #a87d45;color:#f2d5a5;border-radius:8px;font-size:13px;font-weight:750}
-.gf-open-checks-row button:hover{background:#51412a}
-.gf-review-mini{font-size:12px;color:#f3c48e;background:#30251a;border:1px solid #795638;border-radius:7px;padding:6px 8px;line-height:1.4;margin:0 0 8px;overflow-wrap:anywhere}
-@media print{.gf-open-checks,.gf-review-mini{background:#fff!important;color:#111!important;border:1px solid #aaa!important}.gf-open-checks h4,.gf-open-checks-row span{color:#111!important}}
+.nav-short{display:none}
+@media(max-width:370px){.nav .nav-full{display:none}.nav .nav-short{display:inline}.nav button{font-size:11px}}
 </style>
 </head><body class="gf-locked">
 <section id="gfAuth" class="gf-auth"><div class="gf-auth-card"><div class="brand"><div class="mark">GF</div><div><div class="brandname">Gestione Feste</div><small>Archivio condiviso</small></div></div><h1>Accesso personale</h1><p class="muted">Accedi con il tuo account autorizzato per sincronizzare le prenotazioni su tutti i dispositivi.</p><form id="gfLogin"><div class="field"><label for="gfEmail">Email</label><input id="gfEmail" type="email" autocomplete="username" required placeholder="Email di accesso"></div><div class="field"><label for="gfPassword">Password</label><input id="gfPassword" type="password" autocomplete="current-password" required placeholder="Password"></div><button id="gfLoginBtn" class="btn primary" type="submit">Accedi</button><p id="gfAuthError" class="error" role="alert"></p></form></div></section>
-<header class="top"><div class="topin"><div class="brand"><div class="mark" aria-label="GF"><span>GF</span></div><div><div class="brandname">Gestione Feste</div><small>Gestionale ordini · Feste 2026/27</small></div></div><div class="top-actions"><span class="conn" id="conn"></span><button class="btn primary" id="newOrder">＋ Nuovo ordine</button></div></div></header>
-<main class="shell" id="app"><nav class="nav" aria-label="Sezioni"><button data-tab="orders" class="active">Ordini</button><button data-tab="products">Produzione</button><button data-tab="pickup">Ritiri</button><button data-tab="catalog">Impostazioni prodotti</button><button data-tab="settings">Dati e backup</button></nav><div id="content"></div></main>
+<header class="top"><div class="topin"><div class="brand"><div class="mark" aria-label="GF"><span>GF</span></div><div><div class="brandname">Gestione Feste</div><small>Feste 2026/27</small></div></div><div class="top-actions"><span class="conn" id="conn"></span><button class="btn primary" id="newOrder">＋ Nuovo ordine</button></div></div></header>
+<main class="shell" id="app"><nav class="nav" aria-label="Sezioni"><button type="button" data-tab="orders" class="active"><span class="nav-icon" aria-hidden="true">≡</span><span>Ordini</span></button><button type="button" data-tab="products" class=""><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-full">Produzione</span><span class="nav-short">Produz.</span></button><button type="button" data-tab="pickup" class=""><span class="nav-icon" aria-hidden="true">◷</span><span>Ritiri</span></button><button type="button" data-tab="catalog" class="nav-secondary"><span class="nav-icon" aria-hidden="true">▦</span><span>Prodotti</span></button><button type="button" data-tab="settings" class=""><span class="nav-icon" aria-hidden="true">⚙</span><span>Dati</span></button></nav><div id="content"></div></main>
 <div class="modalback" id="modalBack" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><div><h2 id="modalTitle">Nuovo ordine</h2><p class="muted" id="modalSub"></p></div><button class="btn small" id="closeModal" aria-label="Chiudi">✕</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"></div></section></div><div class="toast" id="toast" role="status" hidden></div><div class="printonly" id="printArea"></div><input id="importFile" type="file" accept=".json,application/json" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -365,8 +439,8 @@ function allowedUnit(p,u){return !!p&&Object.hasOwn(UNITS,u)&&(!p.fixedUnit||u==
 function validUnits(v){return Object.fromEntries(PRODUCTS.filter(p=>allowedUnit(p,v?.[p.id])).map(p=>[p.id,v[p.id]]));}
 function legacyUnits(){try{return validUnits(JSON.parse(localStorage.getItem(UNIT_KEY)||'{}'));}catch(e){return {};}}
 const defaultUnit=p=>p.fixedUnit?p.unit:readUnits()[p.id]||p.unit;
-const SHARED=true;const DB_URL='https://dooixwrdqpyguxeoepdx.supabase.co';const DB_KEY='sb_publishable_6lGMvokp91NcWS5dDmhi_Q_3t1MWwUy';const db=window.supabase?.createClient(DB_URL,DB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});let cloudUnits={},cloudRevision=-1,cloudUser=null,cloudOnline=false,cloudEpoch=0,refreshing=false;let orders=[],tab='orders',season='all',filters={q:'',status:'all',pay:'all',date:''},editing=null,busy=false,loaded=false,timer;
-const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));const qtyFormat=new Intl.NumberFormat('it-IT',{maximumFractionDigits:3});const fmt=n=>qtyFormat.format(n);const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n);const datefmt=d=>d?d.split('-').reverse().join('/'):'Da concordare';const today=()=>new Date().toLocaleDateString('sv-SE');const idgen=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);const orderCode=o=>Number.isSafeInteger(o.number)&&o.number>0?String(o.number).padStart(3,'0'):'SR-'+o.id.slice(0,7).toUpperCase();const prod=id=>PRODUCTS.find(p=>p.id===id);const qtyline=i=>fmt(i.qty)+' '+UNITS[i.unit];const sum=(list,fn)=>list.reduce((a,x)=>a+fn(x),0);const nonnegative=x=>Number.isFinite(Number(x))&&Number(x)>=0;const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const digits=s=>String(s??'').replace(/\D/g,'');const payStatus=o=>o.total===null?'Da definire':o.paid>=o.total?'Saldato':o.paid>0?'Acconto':'Da pagare';const paymentClass=o=>payStatus(o)==='Saldato'?'green':payStatus(o)==='Acconto'?'amber':'gray';const statusClass=s=>({new:'blue',finished:'green'}[s]||'gray');const badge=o=>`<span class="pill ${statusClass(o.status)}">${o.status==='cancelled'?'Archiviato':STATUS[o.status]}</span>`;
+const SHARED=true;const DB_URL='https://dooixwrdqpyguxeoepdx.supabase.co';const DB_KEY='sb_publishable_6lGMvokp91NcWS5dDmhi_Q_3t1MWwUy';const db=window.supabase?.createClient(DB_URL,DB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});let cloudUnits={},cloudRevision=-1,cloudUser=null,cloudOnline=false,cloudEpoch=0,refreshing=false;let orders=[],tab='orders',season='all',filters={q:'',status:'all',date:'',sort:'created',reviewOnly:false},orderPage=1,lastListTab='orders',editing=null,busy=false,loaded=false,timer;
+const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));const qtyFormat=new Intl.NumberFormat('it-IT',{maximumFractionDigits:3});const fmt=n=>qtyFormat.format(n);const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n);const datefmt=d=>d?d.split('-').reverse().join('/'):'Da concordare';const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});const idgen=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);const orderCode=o=>Number.isSafeInteger(o.number)&&o.number>0?String(o.number).padStart(3,'0'):'SR-'+o.id.slice(0,7).toUpperCase();const prod=id=>PRODUCTS.find(p=>p.id===id);const qtyline=i=>fmt(i.qty)+' '+UNITS[i.unit];const sum=(list,fn)=>list.reduce((a,x)=>a+fn(x),0);const nonnegative=x=>Number.isFinite(Number(x))&&Number(x)>=0;const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const digits=s=>String(s??'').replace(/\D/g,'');const payStatus=o=>o.total===null?'Da definire':o.paid>=o.total?'Saldato':o.paid>0?'Acconto':'Da pagare';const paymentClass=o=>payStatus(o)==='Saldato'?'green':payStatus(o)==='Acconto'?'amber':'gray';const statusClass=s=>({new:'blue',finished:'green'}[s]||'gray');const badge=o=>`<span class="pill ${statusClass(o.status)}">${o.status==='cancelled'?'Archiviato':STATUS[o.status]}</span>`;
 function validate(o){if(o&&typeof o==='object')o={...o,status:normalizeStatus(o.status)};if(!o||typeof o.id!=='string'||!o.id||typeof o.name!=='string'||!o.name.trim()||typeof o.phone!=='string'||(o.phone.trim()!==''&&digits(o.phone).length<5)||!HOL[o.holiday]||(!Object.hasOwn(STATUS,o.status)&&o.status!=='cancelled')||!Array.isArray(o.items)||!o.items.length||!o.items.every(i=>allowedUnit(prod(i.product),i.unit)&&Number.isFinite(i.qty)&&i.qty>0&&i.qty<=100000&&validItemLines(i))||new Set(o.items.map(i=>i.product)).size!==o.items.length||!(o.total===null||typeof o.total==='number'&&nonnegative(o.total))||typeof o.paid!=='number'||!nonnegative(o.paid)||o.total!==null&&o.paid>o.total||typeof o.pickupDate!=='string'||o.pickupDate&&!/^\d{4}-\d{2}-\d{2}$/.test(o.pickupDate)||typeof o.pickupTime!=='string'||o.pickupTime&&!/^\d{2}:\d{2}$/.test(o.pickupTime))throw Error('Ordine non valido: controlla dati e prodotti.');return {...o,name:o.name.trim(),phone:o.phone.trim(),notes:String(o.notes??''),items:o.items.map(i=>({...i,note:String(i.note??'')}))};}
 function assignOrderNumbers(arr){
   // Keep existing valid numbers. Allocate missing or duplicate numbers by original creation date.
@@ -382,7 +456,7 @@ function localWrite(arr){assignOrderNumbers(arr);localStorage.setItem(KEY,JSON.s
 function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4200);}
 function conn(){ const warning=$('orderSync');if(warning)warning.hidden=cloudOnline||!loaded; $('conn').innerHTML=`<i class="statusdot ${cloudOnline&&loaded?'online':''}"></i>${cloudOnline&&loaded?'Archivio sincronizzato':loaded?'Connessione assente':'Connessione…'}`;}
 function dbError(error){return new Error(error?.message||'Connessione al database non riuscita.');}
-async function fetchCloud(){if(!db||!cloudUser)throw Error('Accedi prima di continuare.');const epoch=cloudEpoch;const {data,error}=await db.from('gf_feste_state').select('revision,orders,units').eq('id',1).maybeSingle();if(epoch!==cloudEpoch)throw Error('Sessione cambiata.');if(error)throw dbError(error);if(!data)throw Error('Account non autorizzato o database non configurato.');if(!Number.isSafeInteger(data.revision)||!Array.isArray(data.orders))throw Error('Archivio online non valido.');return {...data,orders:data.orders.map(validate),units:validUnits(data.units)};}
+async function fetchCloud(){if(!db||!cloudUser)throw Error('Accedi prima di continuare.');const epoch=cloudEpoch;const {data,error}=await db.from('gf_feste_state').select('revision,orders,units').eq('id',1).maybeSingle();if(epoch!==cloudEpoch)throw Error('Sessione cambiata.');if(error)throw dbError(error);if(!data)throw Error('Account non autorizzato o database non configurato.');if(!Number.isSafeInteger(data.revision)||data.revision<0||!Array.isArray(data.orders)||new Set(data.orders.map(o=>o?.id)).size!==data.orders.length)throw Error('Archivio online non valido. Nessun dato è stato modificato.');return {...data,orders:data.orders.map(validate),units:validUnits(data.units)};}
 function applyCloud(state){if(state.revision<cloudRevision)return false;const changed=state.revision!==cloudRevision;orders=state.orders;cloudUnits=state.units;cloudRevision=state.revision;loaded=true;cloudOnline=true;conn();return changed;}
 function renderCloud(){
  const search=$('search'),focused=search&&document.activeElement===search;const cursor=focused?search.selectionStart:null,end=focused?search.selectionEnd:null;render();
@@ -441,9 +515,9 @@ async function call(name,o){
  }
  throw Error('Operazione non supportata.');
 }
-async function cloudImport(incoming,units){return mutateCloud(state=>{let ids=new Set(state.orders.map(o=>o.id)),fresh=incoming.filter(o=>!ids.has(o.id)).map(o=>({...o,updated:o.updated||freshStamp('')}));let used=new Set(state.orders.map(o=>o.number));for(const o of fresh){if(used.has(o.number))delete o.number;else if(Number.isSafeInteger(o.number)&&o.number>0)used.add(o.number);}state.orders.push(...fresh);assignOrderNumbers(state.orders);state.units={...validUnits(units),...state.units};return {value:fresh.length};});}
+async function cloudImport(incoming,units){if(new Set(incoming.map(o=>o.id)).size!==incoming.length)throw Error('ID duplicati: importazione annullata.');return mutateCloud(state=>{let ids=new Set(state.orders.map(o=>o.id)),fresh=incoming.filter(o=>!ids.has(o.id)).map(o=>({...o,updated:o.updated||freshStamp('')}));let used=new Set(state.orders.map(o=>o.number));for(const o of fresh){if(used.has(o.number))delete o.number;else if(Number.isSafeInteger(o.number)&&o.number>0)used.add(o.number);}state.orders.push(...fresh);assignOrderNumbers(state.orders);state.units={...validUnits(units),...state.units};return {value:fresh.length};});}
 async function setCloudUnits(units){if(busy)return;busy=true;try{await mutateCloud(state=>{state.units=validUnits(units);return {};});render();notify('Impostazioni sincronizzate');}catch(e){notify('Impostazioni non salvate: '+e.message);}finally{busy=false;}}
-function lockGF(message=''){cloudEpoch++;cloudUser=null;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;cloudOnline=false;hideModal();document.body.classList.add('gf-locked');$('gfAuth').hidden=false;$('gfAuthError').textContent=message;conn();render();}
+function lockGF(message=''){tab='orders';lastListTab='orders';resetList();productionDay='';cloudEpoch++;cloudUser=null;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;cloudOnline=false;hideModal();$('modalBody').replaceChildren();$('modalFoot').replaceChildren();$('printArea').replaceChildren();document.body.classList.add('gf-locked');$('gfAuth').hidden=false;$('gfAuthError').textContent=message;conn();render();}
 async function startGF(session){if(!session?.user){lockGF();return;}cloudEpoch++;cloudUser=session.user;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;let epoch=cloudEpoch;try{let state=await fetchCloud();if(epoch!==cloudEpoch)return;applyCloud(state);$('gfAuth').hidden=true;document.body.classList.remove('gf-locked');$('gfPassword').value='';render();restoreDraft();}catch(e){if(epoch===cloudEpoch)lockGF(e.message);}}
 async function signOutGF(){if(busy)return;if(dirty()&&!confirm('Uscire e perdere la bozza non salvata?'))return;clearDraft();lockGF();try{let {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}catch(e){$('gfAuthError').textContent='Sessione non chiusa correttamente: '+e.message;}}
 async function bootGF(){if(!db){lockGF('Libreria Supabase non disponibile. Controlla Internet e ricarica.');return;}$('gfLogin').addEventListener('submit',async e=>{e.preventDefault();$('gfLoginBtn').disabled=true;$('gfAuthError').textContent='';try{const {data,error}=await db.auth.signInWithPassword({email:$('gfEmail').value.trim(),password:$('gfPassword').value});if(error)throw error;await startGF(data.session);}catch(err){lockGF(err.message);}finally{$('gfPassword').value='';$('gfLoginBtn').disabled=false;}});db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')lockGF('Accedi per continuare.');});try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await startGF(data.session);else lockGF();}catch(e){lockGF(e.message);}}
@@ -464,7 +538,23 @@ function createdHTML(o){const label=createdLabel(o);return label?`<span class="o
 function homeOrders(){return orders.filter(o=>o.status!=='cancelled');}
 function homeDateKey(o){return productionDateKey(o)||'pending';}
 function ordersOnSelectedDay(){const a=homeOrders();return filters.date?a.filter(o=>homeDateKey(o)===filters.date):a;}
-function filtered(){const terms=norm(filters.q.trim()).split(/\s+/).filter(Boolean);return sortedByCreation(ordersOnSelectedDay().filter(o=>{const hay=norm([o.name,o.phone,digits(o.phone),orderCode(o),o.notes,...reviewTasksOf(o),...o.items.flatMap(i=>itemLines(i).map(l=>prod(i.product).name+' '+(l.variant||'')+' '+l.note+' '+qtyline(l)))].join(' '));return (!filters.reviewOnly||needsReview(o))&&terms.every(q=>hay.includes(q)||(digits(q).length>=3&&/^[+\d().-]+$/.test(q)&&digits(o.phone).includes(digits(q))))&&(filters.status==='all'?o.status!=='cancelled':o.status===filters.status);}));}
+const ORDER_PAGE_SIZE=35;
+const LIST_SORTS={created:'Inserimento · dal primo',recent:'Inserimento · dal più recente',pickup:'Data e ora di ritiro',customer:'Cliente · A–Z'};
+const searchCache=new WeakMap();
+function orderSearchText(o){
+ if(searchCache.has(o))return searchCache.get(o);
+ const text=norm([o.name,o.phone,digits(o.phone),orderCode(o),o.notes,HOL[o.holiday],...reviewTasksOf(o),...o.items.flatMap(i=>itemLines(i).map(l=>prod(i.product).name+' '+l.variant+' '+l.note+' '+qtyline(l)))].join(' '));
+ searchCache.set(o,text);return text;
+}
+function filtered(){
+ const terms=norm(filters.q.trim()).split(/\s+/).filter(Boolean);
+ const a=ordersOnSelectedDay().filter(o=>(!filters.reviewOnly||needsReview(o))&&(filters.status==='all'||o.status===filters.status)&&terms.every(q=>/^#\d+$/.test(q)?orderCode(o)===q.slice(1).padStart(3,'0'):orderSearchText(o).includes(q)||(digits(q).length>=3&&/^[+\d().-]+$/.test(q)&&digits(o.phone).includes(digits(q)))));
+ if(filters.sort==='pickup')return a.sort((a,b)=>(productionDateKey(a)||'9999').localeCompare(productionDateKey(b)||'9999')||(a.pickupTime||'99').localeCompare(b.pickupTime||'99')||(a.number||0)-(b.number||0));
+ if(filters.sort==='customer')return a.sort((a,b)=>a.name.localeCompare(b.name,'it')||(a.number||0)-(b.number||0));
+ const result=sortedByCreation(a);return filters.sort==='recent'?result.reverse():result;
+}
+function listTab(){return tab==='orders'||tab==='pickup';}
+function resetList(){filters={q:'',status:tab==='pickup'?'new':'all',date:'',sort:tab==='pickup'?'pickup':'created',reviewOnly:false};orderPage=1;}
 function hero(title,sub){return `<div class="hero"><div><div class="eyebrow">Campagna feste · 2026 / 2027</div><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}</div><div class="season noprint" aria-label="Festività">${[['all','Tutti'],['natale','🎄 Natale'],['capodanno','✨ Capodanno']].map(([k,v])=>`<button data-season="${k}" class="${season===k?'active':''}">${v}</button>`).join('')}</div></div><div class="printonly muted">${season==='all'?'Natale e Capodanno':HOL[season]}</div>`;}
 function stats(){let a=scoped();let cards=[['all','Totale ordini',a.filter(o=>o.status!=='cancelled').length,'Tutte le prenotazioni'],...Object.entries(STATUS).map(([k,v])=>[k,v,a.filter(o=>o.status===k).length,({new:'Da completare',finished:'Completati'})[k]])];return `<div class="stats workflow">${cards.map(([k,v,n,d])=>`<button type="button" class="stat stage ${k} ${tab==='orders'&&filters.status===k?'selected':''}" data-stage="${k}" aria-pressed="${tab==='orders'&&filters.status===k}"><label><i class="stage-dot"></i>${v}</label><strong>${n}</strong><small>${d}</small></button>`).join('')}</div>`;}
 function statusControl(o){return `<div class="statuscontrol"><span class="printonly">${STATUS[o.status]}</span><div class="state-switch noprint" role="group" aria-label="Stato di ${esc(o.name)}">${Object.entries(STATUS).map(([k,v])=>`<button type="button" class="state-option ${k} ${k===o.status?'chosen':''}" aria-pressed="${k===o.status}" data-action="setstate" data-id="${esc(o.id)}" data-next="${k}"><span class="state-symbol" aria-hidden="true">${k==='finished'?'✓':'○'}</span>${v}</button>`).join('')}</div></div>`;}
@@ -493,7 +583,7 @@ function homeDateOptions(){
 }
 function homeStats(){
  const a=ordersOnSelectedDay(),cards=[['all','Tutti',a.length],['new','Prenotati',a.filter(o=>o.status==='new').length],['finished','Finiti',a.filter(o=>o.status==='finished').length],['review','Da controllare',a.filter(needsReview).length]];
- return `<div class="gf-home-status noprint" role="group" aria-label="Filtra per stato">${cards.map(([k,label,n])=>{const active=k==='review'?!!filters.reviewOnly:!filters.reviewOnly&&filters.status===k;return `<button type="button" class="${k} ${active?'active':''}" ${k==='review'?'data-action="filterReview"':`data-stage="${k}"`} aria-pressed="${active}"><span>${label}</span><b>${n}</b></button>`;}).join('')}</div>`;
+ return `<div class="status-tabs noprint" role="group" aria-label="Stato ordine">${cards.map(([k,label,n])=>{const active=k==='review'?!!filters.reviewOnly:!filters.reviewOnly&&filters.status===k;return `<button type="button" class="status-tab ${k} ${active?'active':''}" ${k==='review'?'data-action="filterReview"':`data-stage="${k}"`} aria-pressed="${active}"><span>${label}</span><b>${fmt(n)}</b></button>`;}).join('')}</div>`;
 }
 function openChecksHTML(o){
  const tasks=reviewTasksOf(o);if(!tasks.length)return '';
@@ -502,27 +592,42 @@ function openChecksHTML(o){
 function checksMiniHTML(o){
  const tasks=reviewTasksOf(o);return tasks.length?`<div class="gf-review-mini">Da controllare: ${esc(tasks.join(' · '))}</div>`:'';
 }
+function shortDate(day){if(!validPickupDate(day))return 'Da confermare';return day.slice(8,10)+'/'+day.slice(5,7);}
+function pickupCell(o){
+ const pending=needsDateCheck(o);
+ if(pending)return `<div class="pickup-cell uncertain"><span class="sub-label mobile-label">Ritiro</span><strong>Da confermare</strong>${validPickupDate(o.pickupDate)?`<small>Indicativa: ${esc(shortDate(o.pickupDate))}</small>`:''}<button class="text-btn noprint" data-action="reviewDate" data-id="${esc(o.id)}">Conferma data</button></div>`;
+ return `<div class="pickup-cell"><span class="sub-label mobile-label">Ritiro</span><strong class="tabnum">${esc(shortDate(o.pickupDate))}</strong><small>${esc(pickupWeekdayFormatter.format(new Date(o.pickupDate+'T12:00:00Z')))}${o.pickupTime?' · '+esc(o.pickupTime):''}</small></div>`;
+}
 function homeCard(o){
  const finished=o.status==='finished',phone=o.phone.trim(),dial=phone.replace(/[^+\d]/g,'');
- const pending=needsDateCheck(o),date=pending?'Da controllare':pickupDayLabel(o.pickupDate);
- return `<article class="gf-order-card ${finished?'finished':'new'}" data-order-card="${esc(o.id)}"><div class="gf-order-person"><div class="gf-idline"><span class="gf-order-code">#${esc(orderCode(o))}</span><span class="gf-state ${finished?'finished':''}">${finished?'✓ Finito':'● Prenotato'}</span></div><h3 class="gf-client-name">${esc(o.name)}</h3>${phone?`<a class="gf-client-phone" href="tel:${esc(dial)}">${esc(phone)}</a>`:''}${createdHTML(o)}</div><div class="gf-pickup-box ${pending?'date-pending':''}"><span class="pickup-label">Ritiro</span><strong class="pickup-date">${esc(date)}</strong>${!pending&&o.pickupTime?`<span class="pickup-meta">${esc(o.pickupTime)}</span>`:''}${pending?`${validPickupDate(o.pickupDate)?`<span class="pickup-provisional">Data indicativa: ${esc(datefmt(o.pickupDate))}${o.pickupTime?' · '+esc(o.pickupTime):''}</span>`:''}<button type="button" class="btn date-review-button noprint" data-action="reviewDate" data-id="${esc(o.id)}">Conferma data</button>`:''}</div><div class="gf-order-products"><div class="products-label">Prodotti</div>${orderItems(o)}${openChecksHTML(o)}${o.notes.trim()?`<div class="gf-general-note"><strong>Note ordine</strong>${esc(o.notes)}</div>`:''}</div><div class="gf-order-actions noprint"><button type="button" class="btn" data-action="view" data-id="${esc(o.id)}">Dettagli</button><button type="button" class="btn" data-action="edit" data-id="${esc(o.id)}">Modifica</button><button type="button" class="btn ${finished?'gf-reopen':'gf-finish'}" data-action="setstate" data-next="${finished?'new':'finished'}" data-id="${esc(o.id)}">${finished?'↶ Riapri ordine':'✓ Segna finito'}</button></div></article>`;
+ const total=o.total!==null? `<div class="order-money">${money(o.total)}${o.paid>0?` <small>Pagato ${money(o.paid)}</small>`:''}</div>`:'';
+ return `<article class="order-row ${finished?'finished':''}" data-order-card="${esc(o.id)}"><div class="client-cell"><span class="order-code">#${esc(orderCode(o))}</span><button class="client-link" data-action="view" aria-label="Dettagli ordine #${esc(orderCode(o))} · ${esc(o.name)}" data-id="${esc(o.id)}">${esc(o.name)} <span class="client-arrow" aria-hidden="true">›</span></button>${phone?`<a class="phone-link" href="tel:${esc(dial)}">${esc(phone)}</a>`:''}${createdHTML(o)}</div>${pickupCell(o)}<div class="products-cell">${orderItems(o)}${o.notes.trim()?`<div class="order-note"><b>Nota:</b> ${esc(o.notes)}</div>`:''}${openChecksHTML(o)}</div><div class="action-cell"><span class="status-badge ${finished?'done':'booked'}">${finished?'Finito':'Prenotato'}</span>${total}<div class="row-actions noprint"><button type="button" class="btn subtle" data-action="edit" data-id="${esc(o.id)}">Modifica</button><button type="button" class="btn ${finished?'subtle':'complete'}" data-action="setstate" data-next="${finished?'new':'finished'}" data-id="${esc(o.id)}">${finished?'Riapri':'✓ Finito'}</button></div></div></article>`;
 }
-function homeDayLabel(){return filters.date==='pending'?'Data da controllare':filters.date?pickupDayLabel(filters.date):'Tutti gli ordini';}
+function homeDayLabel(){return filters.date==='pending'?'Data da confermare':filters.date?pickupDayLabel(filters.date):'Tutti i giorni';}
+function listHTML(a){
+ const showGroups=filters.sort==='pickup'&&!filters.date;
+ let last=null;
+ return a.map(o=>{const key=homeDateKey(o);let heading='';if(showGroups&&key!==last){last=key;heading=`<div class="list-day">${esc(key==='pending'?'Data da confermare':pickupDayLabel(key))}</div>`;}return heading+homeCard(o);}).join('');
+}
 function orderRows(){
  const a=filtered(),r=$('resultCount'),clear=$('searchClear');if(clear)clear.hidden=!filters.q;
- if(r)r.textContent=a.length+' '+(a.length===1?'ordine':'ordini');
- const reset=$('clearHomeFilters');if(reset)reset.hidden=!filters.q&&!filters.date&&filters.status==='all'&&!filters.reviewOnly;
+ if(r)r.textContent=fmt(a.length)+' '+(a.length===1?'ordine':'ordini');
+ const reset=$('clearHomeFilters');if(reset)reset.hidden=!filters.q&&!filters.date&&filters.status==='all'&&!filters.reviewOnly&&filters.sort==='created';
+ const pages=Math.max(1,Math.ceil(a.length/ORDER_PAGE_SIZE));orderPage=Math.min(Math.max(1,orderPage),pages);
  if(!a.length){
- const msg=!homeOrders().length?'Nessun ordine registrato':filters.reviewOnly&&!ordersOnSelectedDay().some(needsReview)?'Nessun ordine da controllare':!ordersOnSelectedDay().length?'Nessun ordine per questa data':'Nessun ordine corrisponde ai filtri';
- $('orderResults').innerHTML=`<div class="empty"><strong>${msg}</strong>${homeOrders().length?'<button class="btn small noprint" data-action="clear">Mostra tutti gli ordini</button>':'<button class="btn primary noprint" data-action="new">＋ Nuovo ordine</button>'}</div>`;return;
+ const msg=!homeOrders().length?'Nessun ordine registrato':filters.reviewOnly&&!ordersOnSelectedDay().some(needsReview)?'Nessun controllo aperto':!ordersOnSelectedDay().length?'Nessun ordine per questa data':'Nessun ordine corrisponde ai filtri';
+ $('orderResults').innerHTML=`<div class="empty"><strong>${msg}</strong>${homeOrders().length?(filters.q&&filters.date?'<button class="btn" data-action="allDates">Cerca in tutti i giorni</button>':'<button class="btn" data-action="clear">Mostra tutti gli ordini</button>'):'<button class="btn primary" data-action="new">＋ Nuovo ordine</button>'}</div>`;return;
  }
- $('orderResults').innerHTML=`<div class="gf-order-list">${a.map(homeCard).join('')}</div>`;
+ const start=(orderPage-1)*ORDER_PAGE_SIZE,page=a.slice(start,start+ORDER_PAGE_SIZE);
+ $('orderResults').innerHTML=`<div class="list-header"><span>Cliente / n. ordine</span><span>Ritiro</span><span>Prodotti e quantità</span><span>Stato</span></div><div class="order-list">${listHTML(page)}</div>${pages>1?`<div class="pagination noprint"><span>${fmt(start+1)}–${fmt(start+page.length)} di ${fmt(a.length)}</span><div><button class="btn small" data-action="page" data-page="${orderPage-1}" ${orderPage===1?'disabled':''}>‹ Prec.</button><strong>${orderPage}/${pages}</strong><button class="btn small" data-action="page" data-page="${orderPage+1}" ${orderPage===pages?'disabled':''}>Succ. ›</button></div></div>`:''}`;
 }
 function renderOrders(){
- return `<div class="gf-home-title"><h1>Ordini</h1></div><section class="panel gf-home-filters noprint"><div id="orderSync" class="gf-sync-warning" ${cloudOnline||!loaded?'hidden':''}><span>Connessione assente: l’archivio potrebbe non essere aggiornato.</span><button type="button" class="btn small" data-action="syncNow">Riprova</button></div><div class="gf-filter-fields"><div class="gf-day-field"><label for="orderDayFilter">Giorno di ritiro</label><select id="orderDayFilter" aria-label="Giorno di ritiro">${homeDateOptions()}</select></div><div class="gf-search-field"><label for="search">Cerca cliente</label><div class="gf-order-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input type="search" id="search" autocomplete="off" placeholder="Nome, telefono, n. ordine…" aria-label="Cerca ordini" value="${esc(filters.q)}"><button type="button" id="searchClear" class="gf-search-clear" data-action="clearSearch" aria-label="Cancella ricerca" ${filters.q?'':'hidden'}>×</button></div></div></div>${homeStats()}</section><div class="gf-results-heading"><div><h2>${esc(homeDayLabel())}</h2><span class="muted" id="resultCount" aria-live="polite"></span></div><button type="button" class="gf-clear-filters noprint" id="clearHomeFilters" data-action="clear">Azzera filtri</button></div><div id="orderResults"></div>`;
+ const isPickup=tab==='pickup';
+ return `<div class="page-head"><div><h1>${isPickup?'Ritiri':'Ordini'}</h1><p class="page-sub">${isPickup?'Organizzati per giorno e orario di ritiro.':'Tutte le prenotazioni di Natale e Capodanno.'}</p></div><div class="actions noprint"><button class="btn small" data-action="export">CSV</button><button class="btn small" data-action="printList">Stampa</button></div></div><div id="orderSync" class="sync-warning noprint" ${cloudOnline||!loaded?'hidden':''}><span>Connessione assente. I dati potrebbero non essere aggiornati.</span><button type="button" class="btn small" data-action="syncNow">Riprova</button></div><section class="filter-panel noprint"><div class="filters-row"><div class="field search-field"><label for="search">Cerca</label><div class="search-wrap"><input type="search" id="search" autocomplete="off" placeholder="Nome, telefono, n. ordine, prodotto…" aria-label="Cerca ordini" value="${esc(filters.q)}"><button type="button" id="searchClear" data-action="clearSearch" aria-label="Cancella ricerca" ${filters.q?'':'hidden'}>×</button></div></div><div class="field date-filter"><label for="orderDayFilter">Giorno di ritiro</label><select id="orderDayFilter">${homeDateOptions()}</select></div><div class="field sort-field"><label for="orderSort">Ordina</label><select id="orderSort">${Object.entries(LIST_SORTS).map(([v,label])=>`<option value="${v}" ${(filters.sort||'created')===v?'selected':''}>${esc(label)}</option>`).join('')}</select></div></div><div class="quick-dates"><button class="quick-btn ${!filters.date?'selected':''}" data-action="allDates">Tutti i giorni</button><button class="quick-btn ${filters.date===today()?'selected':''}" data-action="todayOrders">Oggi</button>${homeOrders().some(needsDateCheck)||filters.date==='pending'?`<button class="quick-btn warn ${filters.date==='pending'?'selected':''}" data-action="pendingDates">Data incerta · ${fmt(homeOrders().filter(needsDateCheck).length)}</button>`:''}</div>${homeStats()}</section><section class="orders-surface"><div class="results-heading" id="resultsHeading"><div><h2>${esc(homeDayLabel())}</h2><p id="resultCount" aria-live="polite"></p></div><button class="text-btn noprint" id="clearHomeFilters" data-action="clear">Azzera filtri</button></div><div id="orderResults"></div></section>`;
 }
 function revealOrder(id){
- if(tab!=='orders')return;
+ if(!listTab())return;
+ const ix=filtered().findIndex(o=>o.id===id);if(ix>=0){const wanted=Math.floor(ix/ORDER_PAGE_SIZE)+1;if(wanted!==orderPage){orderPage=wanted;orderRows();}}
  const card=[...document.querySelectorAll('[data-order-card]')].find(el=>el.dataset.orderCard===id);
  if(!card)return;
  card.classList.add('just-saved');card.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>card.classList.remove('just-saved'),2800);
@@ -580,52 +685,54 @@ function pickupDayLabel(day){
  const weekday=pickupWeekdayFormatter.format(d);
  return weekday.charAt(0).toUpperCase()+weekday.slice(1)+' '+datefmt(day);
 }
-let productionView='product';
-function qtyStatusHTML(label,values,cls=''){
- const units=Object.entries(values).filter(([,n])=>n>0).sort(([a],[b])=>a.localeCompare(b));
- return `<div class="qty-status ${cls}"><span>${esc(label)}</span><div class="qty-values">${units.length?units.map(([u,n])=>`<b>${fmt(n)} ${esc(UNITS[u])}</b>`).join(''):'<b>—</b>'}</div></div>`;
+let productionView='day',productionDay='';
+function productionScope(){
+ return scoped().filter(o=>o.status!=='cancelled'&&(!productionDay||homeDateKey(o)===productionDay));
 }
+function quantityValues(values){
+ const entries=Object.entries(values).filter(([,n])=>n>0).sort(([a],[b])=>a.localeCompare(b));
+ return entries.length?entries.map(([u,n])=>`<span class="quantity-value"><b>${fmt(n)}</b> <small>${esc(UNITS[u])}</small></span>`).join(''):'<span class="no-qty">—</span>';
+}
+function qtyStatusHTML(label,values,cls=''){return `<div class="qty-status ${cls}"><span class="sub-label">${esc(label)}</span><div class="qty-values">${quantityValues(values)}</div></div>`;}
 function productionQuantitiesHTML(p,t){
- const hasFinished=Object.keys(t.finished).length>0;
  const split=p.id==='cornulete'||t.breakdown.some(g=>g.variant);
- return (t.reviewCount?`<div class="gf-review-mini">${t.reviewCount} ${t.reviewCount===1?'ordine con controlli aperti':'ordini con controlli aperti'}</div>`:'')+qtyStatusHTML('Da preparare',t.todo,'pending')+(hasFinished?qtyStatusHTML('Finito',t.finished,'completed')+qtyStatusHTML('Totale',t.all):'')+(split?breakdownHTML(p,t):'');
-}
-function dailyProductHTML(p,a){
- const days=productDays(p,a);
- if(!days.length)return '';
- return `<section class="product-days" aria-label="Quantità per giorno di ritiro"><div class="production-dates">${days.map(t=>`<div class="production-day ${t.day?'':'date-pending'}"><div class="production-day-head"><strong>${esc(pickupDayLabel(t.day))}</strong><small>${t.count} ${t.count===1?'ordine':'ordini'}</small></div><div class="production-day-body">${productionQuantitiesHTML(p,t)}</div></div>`).join('')}</div></section>`;
-}
-function productPlanHTML(a){
- return `<div class="prodgrid">${PRODUCTS.map(p=>{const t=totalsFor(p,a);return `<article class="prodcard"><div class="prod-head"><h3>${esc(p.name)}</h3><small>${t.count} ${t.count===1?'ordine':'ordini'}</small></div>${t.count?`${dailyProductHTML(p,a)}<div class="prod-overall"><h4>Totale di tutti i giorni</h4><div class="prod-unit-totals">${totalsHTML(t)}</div>${breakdownHTML(p,t)}</div><button class="btn small noprint" style="margin-top:10px" data-action="productDetail" data-id="${p.id}">Vedi clienti</button>`:'<div class="muted">Nessuna prenotazione</div>'}</article>`}).join('')}</div>`;
+ return `<div class="prod-metrics">${qtyStatusHTML('Da preparare',t.todo,'pending')}${qtyStatusHTML('Finiti',t.finished,'completed')}${qtyStatusHTML('Totale',t.all)}</div>${t.reviewCount?`<p class="gf-review-mini">${t.reviewCount} ${t.reviewCount===1?'ordine da controllare':'ordini da controllare'}</p>`:''}${split?breakdownHTML(p,t):''}`;
 }
 function productionDateGroups(a){
  const groups=new Map();
- for(const o of a){
-  if(o.status==='cancelled')continue;
-  const day=productionDateKey(o);if(!groups.has(day))groups.set(day,[]);groups.get(day).push(o);
- }
+ for(const o of a){if(o.status==='cancelled')continue;const day=productionDateKey(o);if(!groups.has(day))groups.set(day,[]);groups.get(day).push(o);}
  return [...groups.entries()].sort(([a],[b])=>(a||'9999').localeCompare(b||'9999'));
+}
+function productionDayOptions(){
+ const groups=productionDateGroups(scoped()),opts=groups.map(([day,list])=>[day||'pending',pickupDayLabel(day),list.length]);
+ if(productionDay&&!opts.some(x=>x[0]===productionDay))opts.push([productionDay,productionDay==='pending'?'Data da controllare':pickupDayLabel(productionDay),0]);
+ return [['','Tutti i giorni',scoped().filter(o=>o.status!=='cancelled').length],...opts].map(([key,label,n])=>`<option value="${esc(key)}" ${productionDay===key?'selected':''}>${esc(label)} · ${fmt(n)}</option>`).join('');
+}
+function dailyProductHTML(p,a){
+ const days=productDays(p,a);return days.map(t=>`<div class="prod-date-block"><div class="prod-row-head"><strong>${esc(pickupDayLabel(t.day))}</strong><button class="text-btn noprint" data-action="productDetail" data-id="${p.id}" data-day="${esc(t.day||'pending')}">${t.count} ${t.count===1?'cliente':'clienti'} ›</button></div>${productionQuantitiesHTML(p,t)}</div>`).join('');
+}
+function productPlanHTML(a){
+ const populated=PRODUCTS.map(p=>[p,totalsFor(p,a)]).filter(([,t])=>t.count);
+ return populated.length?`<div class="product-grid">${populated.map(([p,t])=>`<section class="production-card"><div class="prod-row-head"><h2>${esc(p.name)}</h2><button class="text-btn noprint" data-action="productDetail" data-id="${p.id}">Clienti ›</button></div>${dailyProductHTML(p,a)}<div class="prod-overall"><span class="sub-label">Totale selezione</span><div class="qty-values">${quantityValues(t.all)}</div></div></section>`).join('')}</div>`:'<div class="empty"><strong>Nessuna prenotazione</strong></div>';
 }
 function productionDays(a){
  const groups=productionDateGroups(a);
- if(!groups.length)return '<p class="muted">Nessuna prenotazione registrata.</p>';
- return groups.map(([day,list])=>`<section class="date-plan ${day?'':'date-pending'}"><div class="production-day-head"><strong>${esc(pickupDayLabel(day))}</strong><small>${list.length} ${list.length===1?'ordine':'ordini'}</small></div><div class="date-plan-list">${PRODUCTS.map(p=>[p,totalsFor(p,list)]).filter(([,t])=>t.count).map(([p,t])=>`<article class="prodcard"><h3>${esc(p.name)}</h3>${productionQuantitiesHTML(p,t)}</article>`).join('')}</div></section>`).join('');
+ return groups.length?groups.map(([day,list])=>`<section class="production-card ${day?'':'uncertain-day'}"><div class="production-day-heading"><h2>${esc(pickupDayLabel(day))}</h2><span>${fmt(list.length)} ${list.length===1?'ordine':'ordini'}</span></div><div class="production-rows">${PRODUCTS.map(p=>[p,totalsFor(p,list)]).filter(([,t])=>t.count).map(([p,t])=>`<article class="production-row"><div class="prod-row-head"><h3>${esc(p.name)}</h3><button class="text-btn noprint" data-action="productDetail" data-id="${p.id}" data-day="${esc(day||'pending')}">Clienti (${t.count}) ›</button></div>${productionQuantitiesHTML(p,t)}</article>`).join('')}</div></section>`).join(''):'<div class="empty"><strong>Nessuna prenotazione per la selezione</strong></div>';
 }
 function renderProducts(){
- const a=scoped().filter(o=>o.status!=='cancelled');
- return hero('Produzione','Pianifica le quantità da preparare per ciascuna data di ritiro.')+`<section class="panel"><div class="panelhead"><div><h2>${productionView==='product'?'Prodotti divisi per data':'Produzione per giorno'}</h2><p class="muted">Kg e pezzi sono separati. "Da distinguere" indica il tipo non specificato.</p></div><div class="actions noprint"><button class="btn small" data-action="exportProd">CSV totali</button><button class="btn small" data-action="exportProdDays">CSV per giorno</button><button class="btn small" data-action="print">Stampa</button></div></div><div class="production-switch noprint" role="group" aria-label="Mostra produzione"><button type="button" class="${productionView==='product'?'active':''}" aria-pressed="${productionView==='product'}" data-action="productionView" data-mode="product">Per prodotto</button><button type="button" class="${productionView==='day'?'active':''}" aria-pressed="${productionView==='day'}" data-action="productionView" data-mode="day">Per giorno</button></div> ${a.some(needsDateCheck)?'<div class="gf-date-review-notice">Gli ordini con data incerta sono raggruppati in “Data da controllare”, senza attribuirli a un giorno.</div>':''}${a.some(o=>reviewTasksOf(o).length)?'<div class="gf-date-review-notice">Gli altri controlli non cambiano le quantità già registrate. Verifica gli ordini segnalati prima di produrre.</div>':''}${productionView==='product'?productPlanHTML(a):productionDays(a)}</section>`;
+ const a=productionScope();
+ return `<div class="page-head"><div><h1>Produzione</h1><p class="page-sub">Quantità da preparare e quantità finite, senza sommare unità diverse.</p></div><div class="actions noprint"><button class="btn small" data-action="exportProd">CSV totali</button><button class="btn small" data-action="exportProdDays">CSV per giorno</button><button class="btn small" data-action="print">Stampa</button></div></div><section class="filter-panel noprint"><div class="production-filters"><div class="field"><label for="productionDate">Giorno di ritiro</label><select id="productionDate">${productionDayOptions()}</select></div><div class="field"><label for="productionHoliday">Festività</label><select id="productionHoliday"><option value="all" ${season==='all'?'selected':''}>Tutte</option>${Object.entries(HOL).map(([k,v])=>`<option value="${k}" ${season===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>Raggruppa</label><div class="segmented" role="group" aria-label="Vista produzione"><button type="button" class="${productionView==='day'?'active':''}" data-action="productionView" data-mode="day" aria-pressed="${productionView==='day'}">Per giorno</button><button type="button" class="${productionView==='product'?'active':''}" data-action="productionView" data-mode="product" aria-pressed="${productionView==='product'}">Per prodotto</button></div></div></div></section>${a.some(needsDateCheck)?'<div class="notice warning">Gli ordini con data incerta sono separati dai giorni confermati.</div>':''}${a.some(o=>reviewTasksOf(o).length)?'<div class="notice warning">Le quantità segnalate da controllare sono incluse: verifica prima di produrre.</div>':''}<div class="production-content">${productionView==='day'?productionDays(a):productPlanHTML(a)}</div>`;
 }
-
-function renderPickup(){
- const a=sorted(scoped().filter(o=>o.status==='new')),groups=productionDateGroups(a);
- return hero('Calendario ritiri','Consulta le date di ritiro delle prenotazioni attive.')+stats()+`<section class="panel"><div class="panelhead"><div><h2>Prossimi ritiri</h2><p class="muted">${a.length} prenotazioni attive</p></div><button class="btn small noprint" data-action="print">Stampa ritiri</button></div>${groups.length?groups.map(([day,list])=>`<div class="daygroup"><div class="daytitle">${esc(pickupDayLabel(day))} · ${list.length} ordini</div>${list.map(o=>`<div class="pickuprow"><div><strong>${esc(!needsDateCheck(o)&&o.pickupTime?o.pickupTime:'—')} · #${esc(orderCode(o))} · ${esc(o.name)}</strong><br><small>${esc(o.phone)} · ${HOL[o.holiday]} · ${o.items.length} prodotti</small>${needsDateCheck(o)&&validPickupDate(o.pickupDate)?`<div class="gf-date-flag">Indicativa: ${esc(datefmt(o.pickupDate))}</div>`:''}${checksMiniHTML(o)}</div><div>${statusControl(o)} ${actions(o)}${needsDateCheck(o)?`<button class="btn small noprint" data-action="reviewDate" data-id="${esc(o.id)}">Conferma data</button>`:''}</div></div>`).join('')}</div>`).join(''):'<div class="empty"><strong>Nessuna prenotazione attiva</strong>Gli ordini registrati compariranno qui.</div>'}</section>`;
+function renderPickup(){return renderOrders();}
+function renderSettings(){
+ const archived=sortedByCreation(orders.filter(o=>o.status==='cancelled'));
+ return `<div class="page-head"><div><h1>Dati e backup</h1><p class="page-sub">Archivio condiviso e recupero delle prenotazioni.</p></div></div><div class="settings-grid"><section class="panel"><div class="panelhead"><h2>Account e sincronizzazione</h2><span class="pill ${cloudOnline?'green':'amber'}">${cloudOnline?'Online':'Offline'}</span></div><div class="settingsrow"><div><strong>Account</strong><p>${esc(cloudUser?.email||'')}</p></div><button class="btn small" data-action="logoutGF">Esci</button></div><div class="settingsrow"><div><strong>Archivio condiviso</strong><p>Aggiornamento automatico e sincronizzazione tra dispositivi.</p></div><button class="btn small" data-action="syncNow">Sincronizza</button></div></section><section class="panel"><h2>Backup</h2><div class="settingsrow"><div><strong>Backup completo</strong><p>Tutti gli ordini, anche archiviati, e le impostazioni.</p></div><button class="btn primary small" data-action="backup">Scarica JSON</button></div><div class="settingsrow"><div><strong>Ripristina da backup</strong><p>Aggiunge solo gli ordini mancanti.</p></div><button class="btn small" data-action="import">Importa JSON</button></div><div class="settingsrow"><div><strong>Esporta ordini attivi</strong><p>Tutte le feste, una riga per prodotto e variante.</p></div><button class="btn small" data-action="export">Scarica CSV</button></div><details class="legacy-tools"><summary>Archivio locale delle versioni precedenti</summary><p class="muted">Recupera gli ordini salvati in questo browser prima della sincronizzazione. I dati locali restano intatti.</p><div class="actions"><button class="btn small" data-action="backupLocalGF">Backup locale</button><button class="btn small" data-action="importLocalGF">Importa ordini locali</button></div></details><div class="note">I backup contengono dati dei clienti: conservali in un luogo protetto.</div></section></div><section class="panel"><div class="panelhead"><h2>Ordini archiviati</h2><span class="muted">${fmt(archived.length)} ordini</span></div>${archived.length?archived.map(o=>`<div class="settingsrow"><div><strong>#${esc(orderCode(o))} · ${esc(o.name)}</strong><p>${esc(HOL[o.holiday])} · ${esc(dateReviewText(o))} · ${o.items.length} prodotti</p></div><button class="btn small" data-action="restoreOrder" data-id="${esc(o.id)}">Ripristina</button></div>`).join(''):'<p class="muted">Nessun ordine archiviato.</p>'}</section>`;
 }
-
-function renderSettings(){return hero('Dati e backup','Conserva una copia delle tue prenotazioni.')+`<section class="panel"><h2>Archivio e sicurezza</h2><div class="settingsrow"><div><h3>Modalità di salvataggio</h3><p>${cloudOnline?'Database Supabase condiviso. Aggiornamento automatico ogni 12 secondi e al ritorno sul sito.':'Database online non raggiungibile. Le modifiche richiedono una connessione.'}</p></div><span class="pill ${cloudOnline?'green':'amber'}">${cloudOnline?'Online':'Offline'}</span></div><div class="settingsrow"><div><h3>Account</h3><p>${esc(cloudUser?.email||'')}</p></div><div class="actions"><button class="btn small" data-action="syncNow">Sincronizza ora</button><button class="btn small" data-action="logoutGF">Esci</button></div></div><div class="settingsrow"><div><h3>Importa archivio locale precedente</h3><p>Recupera gli ordini salvati in questo browser prima del passaggio a Supabase. Nessun dato locale viene cancellato.</p></div><div class="actions"><button class="btn small" data-action="backupLocalGF">Backup locale</button><button class="btn primary small" data-action="importLocalGF">Importa ordini locali</button></div></div><div class="settingsrow"><div><h3>Scarica backup completo</h3><p>File JSON con entrambe le feste, ordini archiviati e impostazioni delle unità di misura.</p></div><button class="btn" data-action="backup">Scarica backup</button></div><div class="settingsrow"><div><h3>Importa backup</h3><p>Aggiunge gli ordini mancanti senza sovrascrivere quelli esistenti. Recupera le unità di misura non ancora configurate.</p></div><button class="btn" data-action="import">Importa file</button></div><div class="settingsrow"><div><h3>Esporta ordini CSV</h3><p>Una riga per tipo e quantità; utilizza la festa selezionata.</p></div><button class="btn" data-action="export">Esporta CSV</button></div><div class="note">I file contengono numeri di telefono e altri dati dei clienti: conservali in un luogo protetto. ${SHARED?'Limita l’accesso alla web app al personale autorizzato.':'Non cancellare i dati del browser prima di aver scaricato un backup.'}</div></section><section class="panel"><div class="panelhead"><div><h2>Ordini archiviati</h2><p class="muted">Esclusi dai conteggi e dalla produzione. Puoi recuperarli senza perdere il numero originale.</p></div></div>${orders.filter(o=>o.status==='cancelled').length?sorted(orders.filter(o=>o.status==='cancelled')).map(o=>`<div class="settingsrow"><div><strong>#${orderCode(o)} · ${esc(o.name)}</strong><p>${HOL[o.holiday]} · ${datefmt(o.pickupDate)} · ${o.items.length} prodotti</p></div><button class="btn small" data-action="restoreOrder" data-id="${esc(o.id)}">Ripristina</button></div>`).join(''):'<p class="muted">Nessun ordine archiviato.</p>'}</section>`;}
-function renderCatalog(){return `<div class="hero"><div><div class="eyebrow">Configurazione</div><h1>Impostazioni prodotti</h1><p class="muted">Scegli l’unità predefinita per ciascun prodotto, modificabile in ogni prenotazione.</p></div></div><section class="panel"><div class="panelhead"><div><h2>Unità di misura</h2><p class="muted">L’unità predefinita è proposta nei nuovi ordini. Le quantità già registrate restano invariate.</p></div></div><form id="catalogForm">${PRODUCTS.map(p=>`<div class="settingsrow"><strong>${esc(p.name)}</strong><div class="field unit-setting"><select aria-label="Unità ${esc(p.name)}" data-catalog-unit="${p.id}">${Object.entries(UNITS).filter(([k])=>allowedUnit(p,k)).map(([k,v])=>`<option value="${k}" ${k===defaultUnit(p)?'selected':''}>${v}</option>`).join('')}</select></div></div>`).join('')}<div class="catalog-actions"><button class="btn" type="button" data-action="resetUnits">Ripristina unità iniziali</button><button class="btn primary" type="submit">Salva impostazioni</button></div></form></section>`;}
+function renderCatalog(){return `<div class="page-head"><div><h1>Prodotti</h1><p class="page-sub">Unità di misura predefinite per i nuovi ordini.</p></div></div><section class="panel"><div class="panelhead"><div><h2>Unità di misura</h2><p class="muted">L’unità predefinita è proposta nei nuovi ordini. Le quantità già registrate restano invariate.</p></div></div><form id="catalogForm">${PRODUCTS.map(p=>`<div class="settingsrow"><strong>${esc(p.name)}</strong><div class="field unit-setting"><select aria-label="Unità ${esc(p.name)}" data-catalog-unit="${p.id}">${Object.entries(UNITS).filter(([k])=>allowedUnit(p,k)).map(([k,v])=>`<option value="${k}" ${k===defaultUnit(p)?'selected':''}>${v}</option>`).join('')}</select></div></div>`).join('')}<div class="catalog-actions"><button class="btn" type="button" data-action="resetUnits">Ripristina unità iniziali</button><button class="btn primary" type="submit">Salva impostazioni</button></div></form></section>`;}
 function saveCatalog(e){e.preventDefault();let units=Object.fromEntries([...document.querySelectorAll('[data-catalog-unit]')].map(el=>[el.dataset.catalogUnit,el.value]));setCloudUnits(units);}
-function render(){document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);if(x.dataset.tab===tab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});$('content').innerHTML=tab==='orders'?renderOrders():tab==='products'?renderProducts():tab==='pickup'?renderPickup():tab==='catalog'?renderCatalog():renderSettings();if(tab==='orders')orderRows();}
-function openModal(title,sub,body,foot){$('modalTitle').textContent=title;$('modalSub').textContent=sub;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=foot;$('modalBack').hidden=false;document.body.style.overflow='hidden';$('modalBody').scrollTop=0;setTimeout(()=>{if(!$('modalBack').hidden)($('customerName')||$('closeModal')).focus()},30);}
+function render(){document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);if(x.dataset.tab===tab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});$('content').innerHTML=tab==='orders'?renderOrders():tab==='products'?renderProducts():tab==='pickup'?renderPickup():tab==='catalog'?renderCatalog():renderSettings();if(listTab())orderRows();}
+let modalReturnFocus=null;
+function openModal(title,sub,body,foot){if($('modalBack').hidden)modalReturnFocus=document.activeElement;$('modalTitle').textContent=title;$('modalSub').textContent=sub;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=foot;$('modalBack').hidden=false;document.body.style.overflow='hidden';$('modalBody').scrollTop=0;setTimeout(()=>{if(!$('modalBack').hidden)($('customerName')||$('closeModal')).focus()},30);}
 const DRAFT_KEY=KEY+'-draft-v1';let formBaseline=null,formEntry=false,returningFromForm=false,draftOrderId=null,draftCreated=null;
 const REVIEW_SUGGESTIONS=['Quantità','Prodotto / variante','Orario di ritiro','Recapito / telefono','Richiesta cliente'];
 let formReviewTasks=[];
@@ -659,7 +766,7 @@ function syncDateCheckForm(){
  confirmRadio.disabled=!hasDate;if(!hasDate)pendingRadio.checked=true;
  const pending=formNeedsDateCheck();
  $('dateReviewHint').textContent=pending?(hasDate?'La data è indicativa: l’ordine rimane da controllare.':'Puoi salvare l’ordine anche senza una data.'):'Data confermata: entra nella produzione del giorno selezionato.';
- const btn=$('saveBtn');if(btn&&!busy)btn.textContent=(pending||pendingFormReviews().length)?'Salva da controllare':(editing?'Salva modifiche':'Salva prenotazione');
+ const btn=$('saveBtn');if(btn&&!busy)btn.textContent=(pending||pendingFormReviews().length)?'Salva da controllare':(editing?'Salva modifiche':'Salva ordine');
 }
 function snapshot(){
  if(!$('orderForm')||$('modalBack').hidden)return null;
@@ -667,13 +774,13 @@ function snapshot(){
 }
 function dirty(){let a=snapshot();return !!a&&formBaseline!==null&&JSON.stringify(a)!==formBaseline;}
 function clearDraft(){try{sessionStorage.removeItem(DRAFT_KEY)}catch(e){}}
-function persistDraft(){try{if(dirty())sessionStorage.setItem(DRAFT_KEY,JSON.stringify({editing,baseline:formBaseline,data:snapshot(),draftOrderId,draftCreated}));else clearDraft();}catch(e){}}
+function persistDraft(){try{if(dirty())sessionStorage.setItem(DRAFT_KEY,JSON.stringify({owner:cloudUser?.id||null,editing,baseline:formBaseline,data:snapshot(),draftOrderId,draftCreated}));else clearDraft();}catch(e){}}
 function enterForm(){formBaseline=JSON.stringify(snapshot());formEntry=true;if(!history.state?.orderForm){try{history.pushState({...history.state,orderForm:true},'')}catch(e){}}}
-function hideModal(){ reviewingDateOrder=null; $('modalBack').hidden=true;document.body.style.overflow='';editing=null;formBaseline=null;formEntry=false;}
+function hideModal(){ reviewingDateOrder=null; $('modalBack').hidden=true;document.body.style.overflow='';editing=null;formBaseline=null;formEntry=false;if(modalReturnFocus?.isConnected)modalReturnFocus.focus({preventScroll:true});modalReturnFocus=null;}
 function closeModal(force=false,fromBack=false){if(busy)return false;if(force!==true&&dirty()&&!confirm('Prenotazione non salvata. Vuoi uscire e perdere le modifiche?'))return false;let wasForm=formEntry;hideModal();if(wasForm){clearDraft();if(!fromBack&&history.state?.orderForm){returningFromForm=true;history.back();}}return true;}
 function restoreDraft(){
  let saved;try{saved=JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'null')}catch(e){}
- if(!saved?.data){if(history.state?.orderForm)history.replaceState({...history.state,orderForm:false},'');return;}
+ if(saved?.owner&&saved.owner!==cloudUser?.id){clearDraft();saved=null;}if(!saved?.data){if(history.state?.orderForm)history.replaceState({...history.state,orderForm:false},'');return;}
  let d=saved.data;openForm(saved.editing||null);draftOrderId=saved.draftOrderId||draftOrderId;draftCreated=saved.draftCreated||draftCreated;formBaseline=saved.baseline||formBaseline;
  for(let [id,v] of Object.entries({customerName:d.name,phone:d.phone,holiday:d.holiday,pickupDate:d.pickupDate,pickupTime:d.pickupTime,notes:d.notes}))if($(id))$(id).value=v??'';
  $('datePending').checked=d.dateNeedsCheck!==false||!validPickupDate(d.pickupDate);$('dateConfirmed').checked=!$('datePending').checked;formReviewTasks=normalizeReviewTasks(d.reviewTasks);if($('reviewCustom'))$('reviewCustom').value=d.reviewCustom||'';if(pendingFormReviews().length&&$('reviewEditor'))$('reviewEditor').open=true;syncReviewEditor();syncDateCheckForm();
@@ -721,6 +828,7 @@ function packItem(p,rows,original){
  const lines=rows.map(l=>({variant:String(l.variant??'').trim(),qty:Number(l.qty),unit:l.unit,note:String(l.note??'').trim()}));
  if(lines.some(l=>!allowedUnit(p,l.unit)||!Number.isFinite(l.qty)||l.qty<=0||l.qty>100000))throw Error('Controlla le quantità di '+p.name+'.');
  if(original&&JSON.stringify(itemLines(original))===JSON.stringify(lines))return original;
+ for(const l of lines){const originalLine=original&&itemLines(original).some(x=>x.qty===l.qty&&x.unit===l.unit);if(!originalLine&&l.unit!=='kg'&&!Number.isInteger(l.qty))throw Error('Inserisci pezzi interi per '+p.name+'.');if(!originalLine&&l.unit==='kg'&&Math.abs(l.qty*1000-Math.round(l.qty*1000))>0.000001)throw Error('Usa al massimo tre decimali per '+p.name+'.');}
  if(lines.length===1&&!lines[0].variant){const {qty,unit,note}=lines[0];return {product:p.id,qty,unit,note};}
  // Keep the legacy parent fields readable by older versions. The detailed lines are authoritative.
  const unit=lines[0].unit,qty=lines.filter(l=>l.unit===unit).reduce((a,l)=>a+l.qty,0);
@@ -729,7 +837,7 @@ function packItem(p,rows,original){
  return {product:p.id,qty,unit,note,lines};
 }
 function unitSelect(p,unit,enabled){
- const keys=p.fixedUnit?[p.unit]:['kg','pz'];
+ const keys=p.fixedUnit?[p.unit]:['kg','pz',...Object.keys(UNITS).filter(k=>!['kg','pz'].includes(k)&&defaultUnit(p)===k)];
  if(!keys.includes(unit)&&allowedUnit(p,unit))keys.push(unit);
  return `<select data-unit aria-label="Unità di misura ${esc(p.name)}" ${enabled?'':'disabled'}>${keys.map(k=>`<option value="${k}" ${k===unit?'selected':''}>${esc(UNITS[k])}</option>`).join('')}</select>`;
 }
@@ -743,7 +851,8 @@ function variantInput(p,variant,enabled){
 function rowEditor(p,line={},enabled=true){
  const unit=allowedUnit(p,line.unit)?line.unit:defaultUnit(p);
  const qty=line.qty??'',fractional=unit==='kg'||qty!==''&&!Number.isInteger(Number(qty));
- return `<div class="line-editor"><div class="line-variant">${variantInput(p,line.variant||'',enabled)}<button type="button" class="line-remove" data-action="removeLine" aria-label="Rimuovi riga" hidden ${enabled?'':'disabled'}>×</button></div><div class="line-qty"><input type="number" inputmode="${fractional?'decimal':'numeric'}" min="${fractional?0.001:1}" max="100000" step="${fractional?0.001:1}" data-qty aria-label="Quantità ${esc(p.name)}" placeholder="Quantità" value="${esc(qty)}" ${enabled?'required':'disabled'}>${unitSelect(p,unit,enabled)}</div><span class="line-note">Note (facoltative)</span><textarea rows="2" class="pnote" data-note aria-label="Note ${esc(p.name)}" placeholder="Richieste particolari…" ${enabled?'':'disabled'}>${esc(line.note)}</textarea></div>`;
+ const special=p.id==='cornulete';
+ return `<div class="line-editor"><div class="line-qty"><div class="field"><label>Quantità</label><input type="number" inputmode="${fractional?'decimal':'numeric'}" min="${fractional?0.001:1}" max="100000" step="${fractional?0.001:1}" data-qty aria-label="Quantità ${esc(p.name)}" placeholder="0" value="${esc(qty)}" ${enabled?'required':'disabled'}></div><div class="field"><label>Unità</label>${unitSelect(p,unit,enabled)}</div><button type="button" class="line-remove" data-action="removeLine" aria-label="Rimuovi riga" hidden ${enabled?'':'disabled'}>×</button></div>${special?`<div class="field"><label>Tipo</label>${variantInput(p,line.variant||'',enabled)}</div>`:''}<details class="line-extras" ${line.note||!special&&line.variant?'open':''}><summary>${special?'Nota particolare':'Variante / nota particolare'}</summary>${special?'':variantInput(p,line.variant||'',enabled)}<textarea rows="2" class="pnote" data-note aria-label="Note ${esc(p.name)}" placeholder="Es. scatole separate…" ${enabled?'':'disabled'}>${esc(line.note)}</textarea></details></div>`;
 }
 function formRows(container){return [...container.querySelectorAll('.line-editor')].map(row=>({variant:row.querySelector('[data-variant]').value,qty:row.querySelector('[data-qty]').value,unit:row.querySelector('[data-unit]').value,note:row.querySelector('[data-note]').value}));}
 function productEditor(p,i){
@@ -762,25 +871,41 @@ function toggleProduct(c,focus=false){
  f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=!c.checked);
  f.querySelectorAll('[data-qty]').forEach(x=>x.required=c.checked);
  syncRemove(parent);
- if(c.checked&&focus){const q=f.querySelector('[data-qty]');if(!q.value)q.value=1;if(c.dataset.check==='cornulete'){f.querySelector('[data-variant]').focus();}else{q.focus();q.select();}}
+ updateProductCount();if(c.checked&&focus){const q=f.querySelector('[data-qty]');if(!q.value)q.value=1;if(c.dataset.check==='cornulete'){f.querySelector('[data-variant]').focus();}else{q.focus();q.select();}}
 }
 function addLine(button){
  if(busy)return;const parent=button.closest('.choose'),p=prod(parent.dataset.choice),rows=parent.querySelector('.product-lines');
  const last=rows.lastElementChild,unit=last?.querySelector('[data-unit]').value||defaultUnit(p);
  rows.insertAdjacentHTML('beforeend',rowEditor(p,{unit,qty:1},true));syncRemove(parent);
- rows.lastElementChild.querySelector('[data-variant]').focus();persistDraft();
+ rows.lastElementChild.querySelector(p.id==='cornulete'?'[data-variant]':'[data-qty]').focus();persistDraft();
 }
 function removeLine(button){
  if(busy)return;const parent=button.closest('.choose');if(parent.querySelectorAll('.line-editor').length<=1)return;
  button.closest('.line-editor').remove();syncRemove(parent);persistDraft();
 }
 
-function openForm(o){if(busy||returningFromForm)return;if(!loaded){notify('Archivio non disponibile: controlla Dati e backup.');return;}if(formEntry)return;editing=o||null;formReviewTasks=reviewTasksOf(o);draftOrderId=o?.id||idgen();draftCreated=o?.created||null;const dayHolidays=tab==='orders'&&filters.date&&filters.date!=='pending'?[...new Set(ordersOnSelectedDay().map(x=>x.holiday))]:[];const holiday=o?.holiday||(tab==='orders'?(dayHolidays.length===1?dayHolidays[0]:'natale'):(season==='capodanno'?'capodanno':'natale'));const date=o?.pickupDate||'',pending=!o||needsDateCheck(o);openModal(o?'Modifica ordine':'Nuovo ordine',o?orderCode(o):'Inserisci i dati e salva la prenotazione prima di uscire.',`<form id="orderForm"><div class="formgrid"><div class="field"><label for="customerName">Nome e cognome *</label><input id="customerName" required maxlength="120" autocomplete="name" placeholder="Nome cliente" value="${esc(o?.name)}"></div><div class="field"><label for="phone">Telefono (facoltativo)</label><input id="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+39…" value="${esc(o?.phone)}"></div><div class="field"><label for="holiday">Festività *</label><select id="holiday">${Object.entries(HOL).map(([k,v])=>`<option value="${k}" ${k===holiday?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label for="pickupDate">Data di ritiro (se nota)</label><input type="date" id="pickupDate" value="${esc(date)}"></div><div class="field"><label for="pickupTime">Orario (facoltativo)</label><input type="time" id="pickupTime" value="${esc(o?.pickupTime)}"></div><div class="field span2 gf-date-field"><label>Verifica data di ritiro</label><div class="gf-date-choice" role="group" aria-label="Verifica data di ritiro"><label><input id="datePending" type="radio" name="dateVerification" value="check" ${pending?'checked':''}>Da controllare</label><label class="confirm-choice"><input id="dateConfirmed" type="radio" name="dateVerification" value="confirmed" ${pending?'':'checked'} ${validPickupDate(date)?'':'disabled'}>Confermata</label></div><p class="muted" id="dateReviewHint"></p></div>${reviewEditorHTML()}</div><div class="sectiontitle">Prodotti da mettere da parte *</div><div class="productchoices">${PRODUCTS.map(p=>productEditor(p,o?.items.find(i=>i.product===p.id))).join('')}</div><div class="sectiontitle">Note (facoltative)</div><div class="formgrid"><div class="field span2"><label for="notes">Note generali</label><textarea id="notes" maxlength="2000" placeholder="Richieste particolari, informazioni sul ritiro…">${esc(o?.notes)}</textarea></div></div><p class="error" id="formError" role="alert"></p></form>`,`<button class="btn" data-action="close">Annulla</button><button class="btn primary" id="saveBtn" type="submit" form="orderForm">${o?'Salva modifiche':'Salva prenotazione'}</button>`);document.querySelectorAll('.choose').forEach(syncRemove);syncReviewEditor();syncDateCheckForm();enterForm();}
+function openForm(o){
+ if(busy||returningFromForm)return;if(!loaded){notify('Archivio non disponibile: controlla Dati e backup.');return;}if(formEntry)return;
+ editing=o||null;formReviewTasks=reviewTasksOf(o);draftOrderId=o?.id||idgen();draftCreated=o?.created||null;
+ const dayHolidays=listTab()&&filters.date&&filters.date!=='pending'?[...new Set(ordersOnSelectedDay().map(x=>x.holiday))]:[];
+ const holiday=o?.holiday||(listTab()?(dayHolidays.length===1?dayHolidays[0]:'natale'):(season==='capodanno'?'capodanno':'natale'));
+ const date=o?.pickupDate||'',pending=!o||needsDateCheck(o);
+ openModal(o?'Modifica ordine':'Nuovo ordine',o?'#'+orderCode(o):'',`<form id="orderForm"><section class="form-section"><h3>Cliente</h3><div class="formgrid"><div class="field"><label for="customerName">Nome e cognome *</label><input id="customerName" required maxlength="120" autocomplete="name" placeholder="Nome cliente" value="${esc(o?.name)}"></div><div class="field"><label for="phone">Telefono (facoltativo)</label><input id="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+39…" value="${esc(o?.phone)}"></div></div></section><section class="form-section"><h3>Ritiro</h3><div class="formgrid pickup-form"><div class="field"><label for="holiday">Festività</label><select id="holiday">${Object.entries(HOL).map(([k,v])=>`<option value="${k}" ${k===holiday?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label for="pickupDate">Data, se nota</label><input type="date" id="pickupDate" value="${esc(date)}"></div><div class="field"><label for="pickupTime">Orario (facoltativo)</label><input type="time" id="pickupTime" value="${esc(o?.pickupTime)}"></div><div class="field span2 gf-date-field"><div class="gf-date-choice" role="group" aria-label="Verifica data di ritiro"><label><input id="datePending" type="radio" name="dateVerification" value="check" ${pending?'checked':''}>Da controllare</label><label class="confirm-choice"><input id="dateConfirmed" type="radio" name="dateVerification" value="confirmed" ${pending?'':'checked'} ${validPickupDate(date)?'':'disabled'}>Confermata</label></div><p class="muted" id="dateReviewHint"></p></div></div></section><section class="form-section"><div class="section-head"><h3>Prodotti *</h3><span class="muted" id="selectedProducts"></span></div><div class="productchoices">${PRODUCTS.map(p=>productEditor(p,o?.items.find(i=>i.product===p.id))).join('')}</div></section><section class="form-section"><h3>Note e controlli</h3><div class="field"><label for="notes">Note generali (facoltative)</label><textarea id="notes" maxlength="2000" rows="2" placeholder="Richieste particolari…">${esc(o?.notes)}</textarea></div>${reviewEditorHTML()}</section><p class="error" id="formError" role="alert"></p></form>`,`<div class="save-summary" id="saveSummary"></div><button class="btn" data-action="close">Annulla</button><button class="btn primary" id="saveBtn" type="submit" form="orderForm">Salva ordine</button>`);
+ document.querySelectorAll('.choose').forEach(syncRemove);syncReviewEditor();syncDateCheckForm();updateProductCount();enterForm();
+}
+function updateProductCount(){
+ const count=[...document.querySelectorAll('[data-check]')].filter(c=>c.checked).length;
+ if($('selectedProducts'))$('selectedProducts').textContent=count+' '+(count===1?'selezionato':'selezionati');
+ if($('saveSummary'))$('saveSummary').textContent=count+' '+(count===1?'prodotto':'prodotti');
+}
 const withArchiveLock=fn=>navigator.locks?.request?navigator.locks.request(KEY+'-write',fn):Promise.resolve().then(fn);
 async function save(o){o=validate(o);if(!loaded)throw Error('Archivio non ancora disponibile.');if(SHARED){orders=(await call('saveOrder',o)).map(validate);}else{await withArchiveLock(()=>{let latest=localRead();let existing=latest.find(x=>x.id===o.id);if(existing&&existing.updated!==o.updated)throw Error('Ordine modificato in un’altra finestra: riapri e riprova.');if(!existing&&o.updated)throw Error('Ordine non più presente.');if(existing)o.number=existing.number;else delete o.number;o.updated=new Date().toISOString();let next=[...latest.filter(x=>x.id!==o.id),o];localWrite(next);orders=next;});}render();}
 function showFormError(msg){const el=$('formError');el.textContent=msg;try{el.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
-async function submitForm(e){e.preventDefault();if(busy)return;let isNew=!editing;let items;try{items=PRODUCTS.filter(p=>document.querySelector(`[data-check="${p.id}"]`).checked).map(p=>packItem(p,formRows(document.querySelector(`[data-choice="${p.id}"]`)),editing?.items.find(i=>i.product===p.id)));}catch(err){showFormError(err.message);return;}let o={id:editing?.id||draftOrderId||(draftOrderId=idgen()),created:editing?.created||draftCreated||(draftCreated=new Date().toISOString()),updated:editing?.updated||'',name:$('customerName').value,phone:$('phone').value,holiday:$('holiday').value,status:normalizeStatus(editing?.status)||'new',pickupDate:$('pickupDate').value,pickupTime:$('pickupTime').value,dateNeedsCheck:formNeedsDateCheck(),reviewTasks:pendingFormReviews(),items,total:editing?.total??null,paid:editing?.paid??0,notes:$('notes').value.trim()};if(!o.name.trim()){showFormError('Inserisci il nome del cliente.');return;}if(!items.length){showFormError('Seleziona almeno un prodotto.');return;}if(items.some(i=>!Number.isFinite(i.qty)||i.qty<=0)){showFormError('Inserisci una quantità maggiore di zero per ogni prodotto selezionato.');return;}if(o.phone.trim()&&digits(o.phone).length<5){showFormError('Controlla il telefono oppure lascialo vuoto.');return;}if(isNew&&orders.some(x=>x.id!==o.id&&x.status!=='cancelled'&&x.holiday===o.holiday&&norm(x.name.trim())===norm(o.name.trim())&&(!o.phone.trim()||!x.phone.trim()||digits(x.phone)===digits(o.phone)))&&!confirm('Esiste già una prenotazione con questo nome per '+HOL[o.holiday]+'. Vuoi aggiungerne un’altra?'))return;persistDraft();busy=true;const saveBtn=$('saveBtn'),oldText=saveBtn.textContent;saveBtn.disabled=true;saveBtn.textContent='Salvataggio…';try{await save(o);busy=false;closeModal(true);if(isNew)tab='orders';if(tab==='orders'){if(filters.date&&filters.date!==homeDateKey(o))filters.date=homeDateKey(o);if(filters.status!=='all'&&filters.status!==o.status)filters.status=o.status;if(filters.reviewOnly&&!needsReview(o))filters.reviewOnly=false;if(isNew||!filtered().some(x=>x.id===o.id))filters.q='';render();}notify('Prenotazione #'+orderCode(orders.find(x=>x.id===o.id)||o)+' salvata');if(tab==='orders')requestAnimationFrame(()=>revealOrder(o.id));}catch(err){busy=false;saveBtn.disabled=false;saveBtn.textContent=oldText;showFormError(err.message);persistDraft();}}
-function detailHTML(o){return `<div class="formgrid"><div><span class="muted">Cliente</span><h2>${esc(o.name)}</h2><a href="tel:${esc(o.phone.replace(/[^+\d]/g,''))}">${esc(o.phone)}</a></div><div><span class="muted">Festività e ritiro</span><h3> ${HOL[o.holiday]} · ${esc(dateReviewText(o))}</h3>${badge(o)}${needsDateCheck(o)?`<p class="gf-date-flag" style="margin-top:7px">Da controllare</p>`:''}</div></div><div class="viewlines">${orderItems(o)}</div>${openChecksHTML(o)}${o.notes?`<div class="sectiontitle">Note</div><p style="white-space:pre-wrap">${esc(o.notes)}</p>`:''}`;}
+async function submitForm(e){e.preventDefault();if(busy)return;let isNew=!editing;let items;try{items=PRODUCTS.filter(p=>document.querySelector(`[data-check="${p.id}"]`).checked).map(p=>packItem(p,formRows(document.querySelector(`[data-choice="${p.id}"]`)),editing?.items.find(i=>i.product===p.id)));}catch(err){showFormError(err.message);return;}let o={...(editing||{}),id:editing?.id||draftOrderId||(draftOrderId=idgen()),created:editing?.created||draftCreated||(draftCreated=new Date().toISOString()),updated:editing?.updated||'',name:$('customerName').value,phone:$('phone').value,holiday:$('holiday').value,status:normalizeStatus(editing?.status)||'new',pickupDate:$('pickupDate').value,pickupTime:$('pickupTime').value,dateNeedsCheck:formNeedsDateCheck(),reviewTasks:pendingFormReviews(),items,total:editing?.total??null,paid:editing?.paid??0,notes:$('notes').value.trim()};if(!o.name.trim()){showFormError('Inserisci il nome del cliente.');return;}if(!items.length){showFormError('Seleziona almeno un prodotto.');return;}if(items.some(i=>!Number.isFinite(i.qty)||i.qty<=0)){showFormError('Inserisci una quantità maggiore di zero per ogni prodotto selezionato.');return;}if(o.phone.trim()&&digits(o.phone).length<5){showFormError('Controlla il telefono oppure lascialo vuoto.');return;}if(isNew&&orders.some(x=>x.id!==o.id&&x.status!=='cancelled'&&x.holiday===o.holiday&&norm(x.name.trim())===norm(o.name.trim())&&(!o.phone.trim()||!x.phone.trim()||digits(x.phone)===digits(o.phone)))&&!confirm('Esiste già una prenotazione con questo nome per '+HOL[o.holiday]+'. Vuoi aggiungerne un’altra?'))return;persistDraft();busy=true;const saveBtn=$('saveBtn'),oldText=saveBtn.textContent;saveBtn.disabled=true;saveBtn.textContent='Salvataggio…';try{await save(o);busy=false;closeModal(true);if(isNew&&!listTab()){tab='orders';lastListTab='orders';resetList();}if(listTab()){if(filters.date&&filters.date!==homeDateKey(o))filters.date=homeDateKey(o);if(filters.status!=='all'&&filters.status!==o.status)filters.status=o.status;if(filters.reviewOnly&&!needsReview(o))filters.reviewOnly=false;if(isNew||!filtered().some(x=>x.id===o.id))filters.q='';render();}notify('Prenotazione #'+orderCode(orders.find(x=>x.id===o.id)||o)+' salvata');if(listTab())requestAnimationFrame(()=>revealOrder(o.id));}catch(err){busy=false;saveBtn.disabled=false;saveBtn.textContent=oldText;showFormError(err.message);persistDraft();}}
+function detailHTML(o){
+ const pending=needsDateCheck(o);
+ return `<div class="detail-head"><div><span class="sub-label">Cliente</span><h2>${esc(o.name)}</h2>${o.phone?`<a class="phone-link" href="tel:${esc(o.phone.replace(/[^+\d]/g,''))}">${esc(o.phone)}</a>`:''}${createdHTML(o)}</div><div><span class="status-badge ${o.status==='finished'?'done':'booked'}">${esc(STATUS[o.status]||'Archiviato')}</span><span class="detail-date ${pending?'uncertain':''}">${esc(dateReviewText(o))}</span><small>${esc(HOL[o.holiday])}</small></div></div><section class="detail-items"><h3>Prodotti</h3>${orderItems(o)}</section>${openChecksHTML(o)}${o.notes?`<div class="order-note"><b>Note ordine</b><div>${esc(o.notes)}</div></div>`:''}${o.total!==null?`<div class="detail-money"><span>Totale <b>${money(o.total)}</b></span><span>Pagato <b>${money(o.paid)}</b></span><span>Residuo <b>${money(o.total-o.paid)}</b></span></div>`:''}`;
+}
 function whatsapp(o){let phone=digits(o.phone);if(o.phone.trim().startsWith('00'))phone=phone.slice(2);else if(!o.phone.trim().startsWith('+')&&phone.length===10&&phone.startsWith('3'))phone='39'+phone;let message=`Bună ziua, ${o.name}! Vă confirmăm comanda la Sapori Rumeni pentru ${o.holiday==='natale'?'Crăciun':'Revelion'}:\n${o.items.flatMap(i=>itemLines(i).map(l=>'- '+prod(i.product).name+(l.variant?' · '+l.variant:'')+': '+qtyline(l)+(l.note?' ('+l.note+')':''))).join('\n')}\n${needsDateCheck(o)?'Data ridicării: de confirmat.':'Ridicare: '+datefmt(o.pickupDate)+(o.pickupTime?' la '+o.pickupTime:'')}\nVă mulțumim!`;return 'https://wa.me/'+phone+'?text='+encodeURIComponent(message);}
 let reviewingDateOrder=null;
 function openDateReview(o){
@@ -817,27 +942,57 @@ function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{t
 function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');}
 function exportOrders(){
  let rows=[['ID','Cliente','Telefono','Festività','Data ritiro','Ora','Verifica data','Altri controlli','Stato','Prodotto','Tipo / variante','Quantità','Unità','Note prodotto','Note ordine']];
- sorted(scoped().filter(o=>o.status!=='cancelled')).forEach(o=>o.items.forEach(i=>itemLines(i).forEach(l=>rows.push([orderCode(o),o.name,o.phone,HOL[o.holiday],o.pickupDate,o.pickupTime,needsDateCheck(o)?'Da controllare':'Confermata',reviewTasksOf(o).join(' | '),STATUS[o.status],prod(i.product).name,l.variant||(i.product==='cornulete'?'Da distinguere':''),fmt(l.qty),UNITS[l.unit],l.note,o.notes]))));
+ (listTab()?filtered():sorted(orders.filter(o=>o.status!=='cancelled'))).forEach(o=>o.items.forEach(i=>itemLines(i).forEach(l=>rows.push([orderCode(o),o.name,o.phone,HOL[o.holiday],o.pickupDate,o.pickupTime,needsDateCheck(o)?'Da controllare':'Confermata',reviewTasksOf(o).join(' | '),STATUS[o.status],prod(i.product).name,l.variant||(i.product==='cornulete'?'Da distinguere':''),fmt(l.qty),UNITS[l.unit],l.note,o.notes]))));
  download('feste-ordini-'+season+'.csv',csv(rows),'text/csv;charset=utf-8');
 }
 function exportProd(){
- let rows=[['Prodotto','Tipo / variante','Unità','Totale','Prenotato','Finito']],a=scoped().filter(o=>o.status!=='cancelled');
+ let rows=[['Prodotto','Tipo / variante','Unità','Totale','Prenotato','Finito']],a=tab==='products'?productionScope():scoped().filter(o=>o.status!=='cancelled');
  PRODUCTS.forEach(p=>totalsFor(p,a).breakdown.forEach(g=>rows.push([p.name,g.variant||(p.id==='cornulete'?'Da distinguere':''),UNITS[g.unit],fmt(g.all),fmt(g.todo),fmt(g.finished)])));
  download('feste-produzione-'+season+'.csv',csv(rows),'text/csv;charset=utf-8');
 }
 
 function exportProdDays(){
- const rows=[['Data ritiro','Prodotto','Tipo / variante','Unità','Da preparare','Finito','Totale']],a=scoped();
+ const rows=[['Data ritiro','Prodotto','Tipo / variante','Unità','Da preparare','Finito','Totale']],a=tab==='products'?productionScope():scoped();
  for(const [day,list] of productionDateGroups(a))for(const p of PRODUCTS)for(const g of totalsFor(p,list).breakdown)rows.push([day||'Da controllare',p.name,g.variant||(p.id==='cornulete'?'Da distinguere':''),UNITS[g.unit],fmt(g.todo),fmt(g.finished),fmt(g.all)]);
  download('feste-produzione-per-giorno-'+season+'.csv',csv(rows),'text/csv;charset=utf-8');
 }
 async function importBackup(file){if(!file||busy)return;try{let data=JSON.parse(await file.text());if(data.format!=='sapori-rumeni-orders-v1'||!Array.isArray(data.orders))throw Error('Formato backup non riconosciuto.');let incoming=data.orders.map(validate);if(new Set(incoming.map(o=>o.id)).size!==incoming.length)throw Error('ID duplicati nel backup.');if(!confirm('Importare '+incoming.length+' ordini nel database? Gli ID già presenti verranno ignorati.'))return;busy=true;let count=await cloudImport(incoming,data.units);render();notify(count+' ordini importati');}catch(e){notify('Importazione non riuscita: '+e.message);}finally{busy=false;$('importFile').value='';}}
-function productDetail(id){
- let p=prod(id),a=sorted(scoped().filter(o=>o.status!=='cancelled'&&o.items.some(i=>i.product===id))),t=totalsFor(p,a);
- openModal(p.name,'Clienti e quantità prenotate',`<div class="prod-unit-totals">${totalsHTML(t)}</div>${dailyProductHTML(p,a)}${breakdownHTML(p,t)}${a.length?a.map(o=>{let i=o.items.find(i=>i.product===id);return `<div class="viewline"><div><strong>#${orderCode(o)} · ${esc(o.name)}</strong><small>${o.phone?esc(o.phone)+' · ':''}${HOL[o.holiday]} · ${esc(dateReviewText(o))} · ${STATUS[o.status]}</small>${checksMiniHTML(o)}<div class="order-subline">${itemLines(i).map(l=>orderLineHTML(l,l.variant||(id==='cornulete'?'Da distinguere':'Quantità'))).join('')}</div><button class="btn small noprint" style="margin-top:7px" data-action="edit" data-id="${esc(o.id)}">Modifica ordine</button></div></div>`}).join(''):'<p class="muted">Nessun ordine per questo prodotto.</p>'}`,`<button class="btn" data-action="close">Chiudi</button>`);
+function productDetail(id,day){
+ const p=prod(id);if(!p)return;
+ const base=tab==='products'?productionScope():scoped().filter(o=>o.status!=='cancelled');
+ const a=sorted(base.filter(o=>(!day||homeDateKey(o)===day)&&o.items.some(i=>i.product===id))),t=totalsFor(p,a);
+ openModal(p.name,day?pickupDayLabel(day==='pending'?'':day):'Clienti e quantità prenotate',`<div class="prod-metrics">${qtyStatusHTML('Da preparare',t.todo,'pending')}${qtyStatusHTML('Finiti',t.finished,'completed')}${qtyStatusHTML('Totale',t.all)}</div>${breakdownHTML(p,t)}<div class="product-clients">${a.length?a.map(o=>{const i=o.items.find(i=>i.product===id);return `<div class="viewline"><div class="prod-row-head"><button class="client-link" data-action="view" data-id="${esc(o.id)}">#${esc(orderCode(o))} · ${esc(o.name)}</button><span class="status-badge ${o.status==='finished'?'done':'booked'}">${STATUS[o.status]}</span></div><small>${esc(dateReviewText(o))}${o.phone?' · '+esc(o.phone):''}</small>${checksMiniHTML(o)}${itemHTML(i)}<button class="btn small noprint" data-action="edit" data-id="${esc(o.id)}">Modifica ordine</button></div>`;}).join(''):'<p class="muted">Nessun ordine per questo prodotto.</p>'}</div>`,`<button class="btn" data-action="close">Chiudi</button>`);
 }
-
+function printList(){
+ const a=filtered();$('printArea').innerHTML=`<h1>Gestione Feste · ${tab==='pickup'?'Ritiri':'Ordini'}</h1><p>${esc(homeDayLabel())} · ${a.length} ordini</p><div class="order-list">${listHTML(a)}</div>`;document.body.classList.add('printsingle');window.print();document.body.classList.remove('printsingle');
+}
 function printOrder(o){$('printArea').innerHTML=`<h1>Gestione Feste</h1><p>Riepilogo ordine · ${orderCode(o)}</p><br>${detailHTML(o)}`;document.body.classList.add('printsingle');window.print();document.body.classList.remove('printsingle');}
-document.addEventListener('click',e=>{let el=e.target.closest('button[data-tab],button[data-season],button[data-stage],[data-action]');if(!el)return;if(busy){notify('Attendi il salvataggio in corso.');return;}if(el.dataset.stage){if(tab!=='orders')filters.date='';tab='orders';filters.status=el.dataset.stage;filters.reviewOnly=false;render();return;}if(el.dataset.tab){tab=el.dataset.tab;render();return;}if(el.dataset.season){season=el.dataset.season;render();return;}let act=el.dataset.action,o=orders.find(o=>o.id===el.dataset.id);switch(act){case'addLine':addLine(el);break;case'removeLine':removeLine(el);break;case'resetUnits':if(confirm('Ripristinare le unità di misura iniziali? Gli ordini esistenti non cambieranno.'))setCloudUnits({});break;case'syncNow':refresh(true);break;case'logoutGF':signOutGF();break;case'importLocalGF':importLocalGF();break;case'backupLocalGF':backupLocalGF();break;case'new':openForm();break;case'close':closeModal();break;case'clearSearch':filters.q='';if($('search'))$('search').value='';orderRows();$('search')?.focus();break;case'clear':filters={q:'',status:'all',pay:'all',date:''};render();break;case'toggleReviewTask':toggleReviewTask(el.dataset.reviewLabel);break;case'removeReviewTask':removeReviewTask(el.dataset.reviewLabel);break;case'addReviewTask':addReviewTask();break;case'resolveReviewTask':if(o)resolveReviewTask(o,el.dataset.reviewLabel,el);break;case'filterReview':filters.reviewOnly=!filters.reviewOnly;filters.status='all';render();break;case'reviewDate':if(o)openDateReview(o);break;case'view':if(o)view(o);break;case'edit':if(o)openForm(o);break;case'setstate':if(o&&STATUS[el.dataset.next])changeStatus(o,el.dataset.next,el);break;case'archive':if(o)archiveOrder(o);break;case'restoreOrder':if(o)archiveOrder(o,true);break;case'print':window.print();break;case'printOrder':if(o)printOrder(o);break;case'backup':try{let latest=SHARED?orders:localRead();download('feste-backup-'+today()+'.json',JSON.stringify({format:'sapori-rumeni-orders-v1',exported:new Date().toISOString(),orders:latest,units:readUnits()},null,2),'application/json');}catch(e){notify('Backup non riuscito: '+e.message);}break;case'import':$('importFile').click();break;case'export':exportOrders();break;case'exportProd':exportProd();break;case'exportProdDays':exportProdDays();break;case'productionView':if(['product','day'].includes(el.dataset.mode)){productionView=el.dataset.mode;render();}break;case'productDetail':productDetail(el.dataset.id);break;}});
-document.addEventListener('keydown',e=>{if(e.target.id==='reviewCustom'&&e.key==='Enter'){e.preventDefault();if(!busy)addReviewTask();}});document.addEventListener('input',e=>{if(e.target.id==='search'){filters.q=e.target.value;orderRows();}if(e.target.id==='reviewCustom'){syncReviewCount();syncDateCheckForm();}});document.addEventListener('change',e=>{let t=e.target;if(t.id==='orderDayFilter'){filters.date=t.value;render();return;}if(t.matches('[data-unit]'))syncRowUnit(t.closest('.line-editor'));if(t.dataset.stateId){let o=orders.find(o=>o.id===t.dataset.stateId);if(o&&STATUS[t.value])changeStatus(o,t.value);return;}if(t.id==='statusFilter'||t.id==='payFilter'||t.id==='dateFilter'){filters[{statusFilter:'status',payFilter:'pay',dateFilter:'date'}[t.id]]=t.value;if(t.id==='statusFilter'){render();}else orderRows();}if(t.dataset.check)toggleProduct(t,true);if(t.id==='holiday'&&$('orderForm')){$('datePending').checked=true;syncDateCheckForm();}if(['pickupDate','datePending','dateConfirmed'].includes(t.id))syncDateCheckForm();if(t.id==='importFile')importBackup(t.files[0]);});document.addEventListener('submit',e=>{if(e.target.id==='orderForm')submitForm(e);if(e.target.id==='dateReviewForm')submitDateReview(e);if(e.target.id==='catalogForm')saveCatalog(e);});$('newOrder').onclick=()=>openForm();$('closeModal').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='reviewCustom')return;if(e.key==='Escape'&&!$('modalBack').hidden)closeModal()});window.addEventListener('storage',e=>{if(e.key===KEY&&!SHARED&&!busy)refresh()});window.addEventListener('afterprint',()=>document.body.classList.remove('printsingle'));document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('focus',()=>refresh());setInterval(()=>{if(!document.hidden)refresh()},12000);for(const type of ['input','change'])document.addEventListener(type,e=>{if(e.target.closest('#orderForm'))persistDraft();});const topBar=document.querySelector('.top');function syncTopHeight(){if(topBar)document.documentElement.style.setProperty('--gf-top-height',topBar.offsetHeight+'px');}syncTopHeight();window.addEventListener('resize',syncTopHeight);if(typeof ResizeObserver==='function'&&topBar)new ResizeObserver(syncTopHeight).observe(topBar);conn();render();bootGF();
-</script></body></html>
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-tab],button[data-season],button[data-stage],[data-action]');if(!el||el.disabled)return;if(busy){notify('Attendi il salvataggio in corso.');return;}
+ if(el.dataset.tab){const next=el.dataset.tab;if(next!==tab){tab=next;if(listTab()&&lastListTab!==tab){filters.status=tab==='pickup'?'new':'all';filters.sort=tab==='pickup'?'pickup':'created';filters.reviewOnly=false;orderPage=1;lastListTab=tab;}}render();window.scrollTo(0,0);return;}
+ if(el.dataset.stage){if(!listTab()){tab='orders';resetList();}filters.status=el.dataset.stage;filters.reviewOnly=false;orderPage=1;render();return;}
+ if(el.dataset.season){season=el.dataset.season;productionDay='';render();return;}
+ const act=el.dataset.action,o=orders.find(o=>o.id===el.dataset.id);
+ switch(act){
+ case'addLine':addLine(el);break;case'removeLine':removeLine(el);break;
+ case'resetUnits':if(confirm('Ripristinare le unità di misura iniziali? Gli ordini esistenti non cambieranno.'))setCloudUnits({});break;
+ case'syncNow':refresh(true);break;case'logoutGF':signOutGF();break;case'importLocalGF':importLocalGF();break;case'backupLocalGF':backupLocalGF();break;
+ case'new':openForm();break;case'close':closeModal();break;
+ case'clearSearch':filters.q='';orderPage=1;if($('search'))$('search').value='';orderRows();$('search')?.focus();break;
+ case'clear':filters={q:'',status:'all',date:'',sort:tab==='pickup'?'pickup':'created',reviewOnly:false};orderPage=1;render();break;
+ case'allDates':case'todayOrders':case'pendingDates':filters.date=act==='allDates'?'':act==='todayOrders'?today():'pending';orderPage=1;render();break;
+ case'page':orderPage=Number(el.dataset.page)||1;orderRows();$('resultsHeading')?.scrollIntoView({block:'start'});break;
+ case'toggleReviewTask':toggleReviewTask(el.dataset.reviewLabel);break;case'removeReviewTask':removeReviewTask(el.dataset.reviewLabel);break;case'addReviewTask':addReviewTask();break;
+ case'resolveReviewTask':if(o)resolveReviewTask(o,el.dataset.reviewLabel,el);break;
+ case'filterReview':filters.reviewOnly=!filters.reviewOnly;filters.status='all';orderPage=1;render();break;
+ case'reviewDate':if(o)openDateReview(o);break;case'view':if(o)view(o);break;case'edit':if(o)openForm(o);break;
+ case'setstate':if(o&&STATUS[el.dataset.next])changeStatus(o,el.dataset.next,el);break;case'archive':if(o)archiveOrder(o);break;case'restoreOrder':if(o)archiveOrder(o,true);break;
+ case'print':window.print();break;case'printList':printList();break;case'printOrder':if(o)printOrder(o);break;
+ case'backup':try{let latest=SHARED?orders:localRead();download('feste-backup-'+today()+'.json',JSON.stringify({format:'sapori-rumeni-orders-v1',exported:new Date().toISOString(),orders:latest,units:readUnits()},null,2),'application/json');}catch(e){notify('Backup non riuscito: '+e.message);}break;
+ case'import':$('importFile').click();break;case'export':exportOrders();break;case'exportProd':exportProd();break;case'exportProdDays':exportProdDays();break;
+ case'productionView':if(['product','day'].includes(el.dataset.mode)){productionView=el.dataset.mode;render();}break;case'productDetail':productDetail(el.dataset.id,el.dataset.day);break;
+ }
+});
+document.addEventListener('keydown',e=>{if(e.target.id==='reviewCustom'&&e.key==='Enter'){e.preventDefault();if(!busy)addReviewTask();}});document.addEventListener('input',e=>{if(e.target.id==='search'){filters.q=e.target.value;orderPage=1;orderRows();}if(e.target.id==='reviewCustom'){syncReviewCount();syncDateCheckForm();}});document.addEventListener('change',e=>{let t=e.target;if(t.id==='orderDayFilter'){filters.date=t.value;orderPage=1;render();return;}if(t.id==='orderSort'){filters.sort=t.value;orderPage=1;render();return;}if(t.id==='productionDate'){productionDay=t.value;render();return;}if(t.id==='productionHoliday'){season=t.value;productionDay='';render();return;}if(t.matches('[data-unit]'))syncRowUnit(t.closest('.line-editor'));if(t.dataset.stateId){let o=orders.find(o=>o.id===t.dataset.stateId);if(o&&STATUS[t.value])changeStatus(o,t.value);return;}if(t.id==='statusFilter'||t.id==='payFilter'||t.id==='dateFilter'){filters[{statusFilter:'status',payFilter:'pay',dateFilter:'date'}[t.id]]=t.value;if(t.id==='statusFilter'){render();}else orderRows();}if(t.dataset.check)toggleProduct(t,true);if(t.id==='holiday'&&$('orderForm')){$('datePending').checked=true;syncDateCheckForm();}if(t.id==='pickupDate'&&$('orderForm')){$('datePending').checked=true;syncDateCheckForm();}if(['datePending','dateConfirmed'].includes(t.id))syncDateCheckForm();if(t.id==='importFile')importBackup(t.files[0]);});document.addEventListener('submit',e=>{if(e.target.id==='orderForm')submitForm(e);if(e.target.id==='dateReviewForm')submitDateReview(e);if(e.target.id==='catalogForm')saveCatalog(e);});$('newOrder').onclick=()=>openForm();$('closeModal').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='reviewCustom')return;if(e.key==='Escape'&&!$('modalBack').hidden)closeModal();if(e.key==='Tab'&&!$('modalBack').hidden){const focusable=[...$('modalBack').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary')].filter(el=>el.getClientRects().length);if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}});window.addEventListener('storage',e=>{if(e.key===KEY&&!SHARED&&!busy)refresh()});window.addEventListener('afterprint',()=>document.body.classList.remove('printsingle'));document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('focus',()=>refresh());setInterval(()=>{if(!document.hidden)refresh()},12000);for(const type of ['input','change'])document.addEventListener(type,e=>{if(e.target.closest('#orderForm'))persistDraft();});const topBar=document.querySelector('.top');function syncTopHeight(){if(topBar)document.documentElement.style.setProperty('--gf-top-height',topBar.offsetHeight+'px');}syncTopHeight();window.addEventListener('resize',syncTopHeight);if(typeof ResizeObserver==='function'&&topBar)new ResizeObserver(syncTopHeight).observe(topBar);conn();render();bootGF();
+</script>
+</body></html>
