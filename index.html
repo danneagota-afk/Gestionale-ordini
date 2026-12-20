@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171a1e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GF"><link rel="icon" type="image/png" sizes="192x192" href="./gf-icon-192.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><link rel="manifest" href="./manifest.webmanifest?v=3"><title>GF · Gestione Feste</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171a1e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="GF"><link rel="icon" type="image/png" sizes="192x192" href="./gf-icon-192.png?v=3"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><link rel="manifest" href="./manifest.webmanifest?v=3"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://dooixwrdqpyguxeoepdx.supabase.co" crossorigin><title>GF · Gestione Feste</title>
 <style>
 :root {
   color-scheme:dark; --bg:#101214; --surface:#171a1e; --surface-raised:#1e2227; --input:#101316;
@@ -423,11 +423,38 @@ textarea{resize:vertical;min-height:66px;display:block}
 }
 .nav-short{display:none}
 @media(max-width:370px){.nav .nav-full{display:none}.nav .nav-short{display:inline}.nav button{font-size:11px}}
+
+/* Fast finish workflow: the primary status action stays easily reachable on phones. */
+.fast-status-feedback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid #5b694b;background:#242c21;color:#d9e8c3;border-radius:8px;margin:0 0 10px;font-size:13px}
+.fast-status-feedback span:last-child{color:#c1d0bd}
+.fast-spinner{width:12px;height:12px;border:2px solid #7d9168;border-top-color:#e8f4d7;border-radius:50%;animation:gf-spin .8s linear infinite}
+@keyframes gf-spin{to{transform:rotate(360deg)}}
+.status-badge.saving{color:#f3d09f;border-color:#85704d;background:#31291c}
+.status-badge.saving:before{background:#f1ce91}
+.order-row.status-saving{border-left-color:#b69c66}
+.row-actions .quick-finish.complete{min-height:44px;font-size:14px;font-weight:800}
+#gfAuthRetry{display:grid;gap:9px;margin-top:16px}
+#gfAuthError:not(:empty){margin-top:12px}
+#gfAuth .muted{line-height:1.55}
+@media(max-width:720px){
+ .order-row,.order-row.finished{grid-template-areas:"client pickup" "actions actions" "products products"}
+ .action-cell{padding-top:7px;padding-bottom:1px;align-items:center}
+ .row-actions{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);justify-content:stretch;flex:1}
+ .row-actions .quick-finish.complete{min-height:45px;padding:8px 7px;font-size:14px}
+ .products-cell{padding-top:8px}
+ .status-badge{font-size:11px}
+}
+@media(max-width:370px){
+ .row-actions .quick-finish.complete{font-size:12px}
+ .nav .nav-full{display:inline}
+ .nav .nav-short{display:none}
+}
+@media(prefers-reduced-motion:reduce){.fast-spinner{animation:none}}
 </style>
 </head><body class="gf-locked">
-<section id="gfAuth" class="gf-auth"><div class="gf-auth-card"><div class="brand"><div class="mark">GF</div><div><div class="brandname">Gestione Feste</div><small>Archivio condiviso</small></div></div><h1>Accesso personale</h1><p class="muted">Accedi con il tuo account autorizzato per sincronizzare le prenotazioni su tutti i dispositivi.</p><form id="gfLogin"><div class="field"><label for="gfEmail">Email</label><input id="gfEmail" type="email" autocomplete="username" required placeholder="Email di accesso"></div><div class="field"><label for="gfPassword">Password</label><input id="gfPassword" type="password" autocomplete="current-password" required placeholder="Password"></div><button id="gfLoginBtn" class="btn primary" type="submit">Accedi</button><p id="gfAuthError" class="error" role="alert"></p></form></div></section>
+<section id="gfAuth" class="gf-auth"><div class="gf-auth-card"><div class="brand"><div class="mark">GF</div><div><div class="brandname">Gestione Feste</div><small>Archivio condiviso</small></div></div><h1 id="gfAuthHeadline">Apertura ordini…</h1><p class="muted" id="gfAuthHint">Controllo della sessione e caricamento dell’archivio.</p><form id="gfLogin" hidden><div class="field"><label for="gfEmail">Email</label><input id="gfEmail" type="email" autocomplete="username" required placeholder="Email di accesso"></div><div class="field"><label for="gfPassword">Password</label><input id="gfPassword" type="password" autocomplete="current-password" required placeholder="Password"></div><button id="gfLoginBtn" class="btn primary" type="submit">Accedi</button></form><div id="gfAuthRetry" hidden><button type="button" class="btn primary" data-action="retryAuth">Riprova connessione</button><button type="button" class="btn" data-action="switchAuth">Cambia account</button></div><p id="gfAuthError" class="error" role="alert"></p></div></section>
 <header class="top"><div class="topin"><div class="brand"><div class="mark" aria-label="GF"><span>GF</span></div><div><div class="brandname">Gestione Feste</div><small>Feste 2026/27</small></div></div><div class="top-actions"><span class="conn" id="conn"></span><button class="btn primary" id="newOrder">＋ Nuovo ordine</button></div></div></header>
-<main class="shell" id="app"><nav class="nav" aria-label="Sezioni"><button type="button" data-tab="orders" class="active"><span class="nav-icon" aria-hidden="true">≡</span><span>Ordini</span></button><button type="button" data-tab="products" class=""><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-full">Produzione</span><span class="nav-short">Produz.</span></button><button type="button" data-tab="pickup" class=""><span class="nav-icon" aria-hidden="true">◷</span><span>Ritiri</span></button><button type="button" data-tab="catalog" class="nav-secondary"><span class="nav-icon" aria-hidden="true">▦</span><span>Prodotti</span></button><button type="button" data-tab="settings" class=""><span class="nav-icon" aria-hidden="true">⚙</span><span>Dati</span></button></nav><div id="content"></div></main>
+<main class="shell" id="app"><nav class="nav" aria-label="Sezioni"><button type="button" data-tab="orders" class="active"><span class="nav-icon" aria-hidden="true">≡</span><span>Ordini</span></button><button type="button" data-tab="products" class=""><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-full">Produzione</span><span class="nav-short">Produz.</span></button><button type="button" data-tab="catalog" class="nav-secondary"><span class="nav-icon" aria-hidden="true">▦</span><span>Prodotti</span></button><button type="button" data-tab="settings" class=""><span class="nav-icon" aria-hidden="true">⚙</span><span>Dati</span></button></nav><div id="content"></div></main>
 <div class="modalback" id="modalBack" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><div><h2 id="modalTitle">Nuovo ordine</h2><p class="muted" id="modalSub"></p></div><button class="btn small" id="closeModal" aria-label="Chiudi">✕</button></div><div class="modalbody" id="modalBody"></div><div class="modalfoot" id="modalFoot"></div></section></div><div class="toast" id="toast" role="status" hidden></div><div class="printonly" id="printArea"></div><input id="importFile" type="file" accept=".json,application/json" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -439,7 +466,8 @@ function allowedUnit(p,u){return !!p&&Object.hasOwn(UNITS,u)&&(!p.fixedUnit||u==
 function validUnits(v){return Object.fromEntries(PRODUCTS.filter(p=>allowedUnit(p,v?.[p.id])).map(p=>[p.id,v[p.id]]));}
 function legacyUnits(){try{return validUnits(JSON.parse(localStorage.getItem(UNIT_KEY)||'{}'));}catch(e){return {};}}
 const defaultUnit=p=>p.fixedUnit?p.unit:readUnits()[p.id]||p.unit;
-const SHARED=true;const DB_URL='https://dooixwrdqpyguxeoepdx.supabase.co';const DB_KEY='sb_publishable_6lGMvokp91NcWS5dDmhi_Q_3t1MWwUy';const db=window.supabase?.createClient(DB_URL,DB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});let cloudUnits={},cloudRevision=-1,cloudUser=null,cloudOnline=false,cloudEpoch=0,refreshing=false;let orders=[],tab='orders',season='all',filters={q:'',status:'all',date:'',sort:'created',reviewOnly:false},orderPage=1,lastListTab='orders',editing=null,busy=false,loaded=false,timer;
+const SHARED=true;const DB_URL='https://dooixwrdqpyguxeoepdx.supabase.co';const DB_KEY='sb_publishable_6lGMvokp91NcWS5dDmhi_Q_3t1MWwUy';const db=window.supabase?.createClient(DB_URL,DB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});let cloudUnits={},cloudRevision=-1,cloudUser=null,cloudOnline=false,cloudEpoch=0,refreshing=false;let orders=[],tab='orders',season='all',filters={q:'',status:'new',date:'',sort:'created',reviewOnly:false},orderPage=1,editing=null,busy=false,loaded=false,timer;
+const statusPending=new Map();let statusFlushing=false,statusFailure='';
 const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));const qtyFormat=new Intl.NumberFormat('it-IT',{maximumFractionDigits:3});const fmt=n=>qtyFormat.format(n);const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n);const datefmt=d=>d?d.split('-').reverse().join('/'):'Da concordare';const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'});const idgen=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);const orderCode=o=>Number.isSafeInteger(o.number)&&o.number>0?String(o.number).padStart(3,'0'):'SR-'+o.id.slice(0,7).toUpperCase();const prod=id=>PRODUCTS.find(p=>p.id===id);const qtyline=i=>fmt(i.qty)+' '+UNITS[i.unit];const sum=(list,fn)=>list.reduce((a,x)=>a+fn(x),0);const nonnegative=x=>Number.isFinite(Number(x))&&Number(x)>=0;const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const digits=s=>String(s??'').replace(/\D/g,'');const payStatus=o=>o.total===null?'Da definire':o.paid>=o.total?'Saldato':o.paid>0?'Acconto':'Da pagare';const paymentClass=o=>payStatus(o)==='Saldato'?'green':payStatus(o)==='Acconto'?'amber':'gray';const statusClass=s=>({new:'blue',finished:'green'}[s]||'gray');const badge=o=>`<span class="pill ${statusClass(o.status)}">${o.status==='cancelled'?'Archiviato':STATUS[o.status]}</span>`;
 function validate(o){if(o&&typeof o==='object')o={...o,status:normalizeStatus(o.status)};if(!o||typeof o.id!=='string'||!o.id||typeof o.name!=='string'||!o.name.trim()||typeof o.phone!=='string'||(o.phone.trim()!==''&&digits(o.phone).length<5)||!HOL[o.holiday]||(!Object.hasOwn(STATUS,o.status)&&o.status!=='cancelled')||!Array.isArray(o.items)||!o.items.length||!o.items.every(i=>allowedUnit(prod(i.product),i.unit)&&Number.isFinite(i.qty)&&i.qty>0&&i.qty<=100000&&validItemLines(i))||new Set(o.items.map(i=>i.product)).size!==o.items.length||!(o.total===null||typeof o.total==='number'&&nonnegative(o.total))||typeof o.paid!=='number'||!nonnegative(o.paid)||o.total!==null&&o.paid>o.total||typeof o.pickupDate!=='string'||o.pickupDate&&!/^\d{4}-\d{2}-\d{2}$/.test(o.pickupDate)||typeof o.pickupTime!=='string'||o.pickupTime&&!/^\d{2}:\d{2}$/.test(o.pickupTime))throw Error('Ordine non valido: controlla dati e prodotti.');return {...o,name:o.name.trim(),phone:o.phone.trim(),notes:String(o.notes??''),items:o.items.map(i=>({...i,note:String(i.note??'')}))};}
 function assignOrderNumbers(arr){
@@ -454,7 +482,12 @@ function assignOrderNumbers(arr){
 function localRead(){const raw=localStorage.getItem(KEY);if(raw===null)return [];const data=JSON.parse(raw);if(!Array.isArray(data))throw Error('Archivio locale non valido');const arr=data.map(validate);if(assignOrderNumbers(arr))localStorage.setItem(KEY,JSON.stringify(arr));return arr;}
 function localWrite(arr){assignOrderNumbers(arr);localStorage.setItem(KEY,JSON.stringify(arr));}
 function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4200);}
-function conn(){ const warning=$('orderSync');if(warning)warning.hidden=cloudOnline||!loaded; $('conn').innerHTML=`<i class="statusdot ${cloudOnline&&loaded?'online':''}"></i>${cloudOnline&&loaded?'Archivio sincronizzato':loaded?'Connessione assente':'Connessione…'}`;}
+function conn(){
+ const warning=$('orderSync');if(warning)warning.hidden=cloudOnline||!loaded;
+ const el=$('conn');if(!el)return;
+ const text=statusPending.size?'Salvataggio '+statusPending.size:statusFailure?'Verifica archivio':cloudOnline&&loaded?'Archivio sincronizzato':loaded?'Connessione assente':'Connessione…';
+ el.innerHTML=`<i class="statusdot ${cloudOnline&&loaded&&!statusPending.size&&!statusFailure?'online':''}"></i>${esc(text)}`;el.title=text;el.setAttribute('aria-label',text);
+}
 function dbError(error){return new Error(error?.message||'Connessione al database non riuscita.');}
 async function fetchCloud(){if(!db||!cloudUser)throw Error('Accedi prima di continuare.');const epoch=cloudEpoch;const {data,error}=await db.from('gf_feste_state').select('revision,orders,units').eq('id',1).maybeSingle();if(epoch!==cloudEpoch)throw Error('Sessione cambiata.');if(error)throw dbError(error);if(!data)throw Error('Account non autorizzato o database non configurato.');if(!Number.isSafeInteger(data.revision)||data.revision<0||!Array.isArray(data.orders)||new Set(data.orders.map(o=>o?.id)).size!==data.orders.length)throw Error('Archivio online non valido. Nessun dato è stato modificato.');return {...data,orders:data.orders.map(validate),units:validUnits(data.units)};}
 function applyCloud(state){if(state.revision<cloudRevision)return false;const changed=state.revision!==cloudRevision;orders=state.orders;cloudUnits=state.units;cloudRevision=state.revision;loaded=true;cloudOnline=true;conn();return changed;}
@@ -462,14 +495,14 @@ function renderCloud(){
  const search=$('search'),focused=search&&document.activeElement===search;const cursor=focused?search.selectionStart:null,end=focused?search.selectionEnd:null;render();
  if(focused&&$('search')){try{$('search').focus({preventScroll:true});if(cursor!==null)$('search').setSelectionRange(cursor,end);}catch(e){}}
 }
-async function mutateCloud(fn){
+async function mutateCloud(fn,preferCache=false){
  if(!cloudUser||!loaded)throw Error('Archivio non ancora disponibile.');
  const epoch=cloudEpoch;
  for(let attempt=0;attempt<6;attempt++){
-  let state;try{state=await fetchCloud();}catch(e){if(epoch===cloudEpoch){cloudOnline=false;conn();}throw e;}
+  const cached=preferCache&&attempt===0&&cloudOnline&&cloudRevision>=0;let state;try{state=cached?{revision:cloudRevision,orders:[...orders],units:{...cloudUnits}}:await fetchCloud();}catch(e){if(epoch===cloudEpoch){cloudOnline=false;conn();}throw e;}
   if(epoch!==cloudEpoch)throw Error('Sessione cambiata.');
   let result;try{result=fn(state);}catch(e){applyCloud(state);renderCloud();throw e;}
-  if(result.noChange){applyCloud(state);return result.value;}
+  if(result.noChange){if(cached)continue;applyCloud(state);return result.value;}
   let res;try{res=await db.from('gf_feste_state').update({orders:state.orders,units:state.units,revision:state.revision+1}).eq('id',1).eq('revision',state.revision).select('revision,orders,units').maybeSingle();}catch(e){if(epoch===cloudEpoch){cloudOnline=false;conn();}throw e;}
   if(epoch!==cloudEpoch)throw Error('Sessione cambiata.');
   if(res.error){cloudOnline=false;conn();throw dbError(res.error);}
@@ -516,14 +549,44 @@ async function call(name,o){
  throw Error('Operazione non supportata.');
 }
 async function cloudImport(incoming,units){if(new Set(incoming.map(o=>o.id)).size!==incoming.length)throw Error('ID duplicati: importazione annullata.');return mutateCloud(state=>{let ids=new Set(state.orders.map(o=>o.id)),fresh=incoming.filter(o=>!ids.has(o.id)).map(o=>({...o,updated:o.updated||freshStamp('')}));let used=new Set(state.orders.map(o=>o.number));for(const o of fresh){if(used.has(o.number))delete o.number;else if(Number.isSafeInteger(o.number)&&o.number>0)used.add(o.number);}state.orders.push(...fresh);assignOrderNumbers(state.orders);state.units={...validUnits(units),...state.units};return {value:fresh.length};});}
-async function setCloudUnits(units){if(busy)return;busy=true;try{await mutateCloud(state=>{state.units=validUnits(units);return {};});render();notify('Impostazioni sincronizzate');}catch(e){notify('Impostazioni non salvate: '+e.message);}finally{busy=false;}}
-function lockGF(message=''){tab='orders';lastListTab='orders';resetList();productionDay='';cloudEpoch++;cloudUser=null;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;cloudOnline=false;hideModal();$('modalBody').replaceChildren();$('modalFoot').replaceChildren();$('printArea').replaceChildren();document.body.classList.add('gf-locked');$('gfAuth').hidden=false;$('gfAuthError').textContent=message;conn();render();}
-async function startGF(session){if(!session?.user){lockGF();return;}cloudEpoch++;cloudUser=session.user;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;let epoch=cloudEpoch;try{let state=await fetchCloud();if(epoch!==cloudEpoch)return;applyCloud(state);$('gfAuth').hidden=true;document.body.classList.remove('gf-locked');$('gfPassword').value='';render();restoreDraft();}catch(e){if(epoch===cloudEpoch)lockGF(e.message);}}
-async function signOutGF(){if(busy)return;if(dirty()&&!confirm('Uscire e perdere la bozza non salvata?'))return;clearDraft();lockGF();try{let {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}catch(e){$('gfAuthError').textContent='Sessione non chiusa correttamente: '+e.message;}}
-async function bootGF(){if(!db){lockGF('Libreria Supabase non disponibile. Controlla Internet e ricarica.');return;}$('gfLogin').addEventListener('submit',async e=>{e.preventDefault();$('gfLoginBtn').disabled=true;$('gfAuthError').textContent='';try{const {data,error}=await db.auth.signInWithPassword({email:$('gfEmail').value.trim(),password:$('gfPassword').value});if(error)throw error;await startGF(data.session);}catch(err){lockGF(err.message);}finally{$('gfPassword').value='';$('gfLoginBtn').disabled=false;}});db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')lockGF('Accedi per continuare.');});try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await startGF(data.session);else lockGF();}catch(e){lockGF(e.message);}}
+async function setCloudUnits(units){if(busy||statusPending.size){notify('Attendi il salvataggio degli stati.');return;}busy=true;try{await mutateCloud(state=>{state.units=validUnits(units);return {};});render();notify('Impostazioni sincronizzate');}catch(e){notify('Impostazioni non salvate: '+e.message);}finally{busy=false;}}
+function authMode(mode,message=''){
+ const headline=$('gfAuthHeadline'),hint=$('gfAuthHint'),login=$('gfLogin'),retry=$('gfAuthRetry'),error=$('gfAuthError');
+ if(headline)headline.textContent=mode==='loading'?'Apertura ordini…':mode==='retry'?'Connessione non riuscita':'Accesso personale';
+ if(hint)hint.textContent=mode==='loading'?'Controllo della sessione e caricamento dell’archivio.':mode==='retry'?'La sessione è ancora memorizzata. Riprova senza inserire la password.':'Accedi una volta: la sessione resta memorizzata su questo dispositivo finché è valida.';
+ if(login)login.hidden=mode!=='login';if(retry)retry.hidden=mode!=='retry';if(error)error.textContent=message;
+}
+function clearStatusQueue(){for(const task of statusPending.values())task.resolve?.(false);statusPending.clear();statusFlushing=false;statusFailure='';}
+function lockGF(message=''){
+ tab='orders';resetList();productionDay='';cloudEpoch++;clearStatusQueue();cloudUser=null;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;cloudOnline=false;
+ hideModal();$('modalBody').replaceChildren();$('modalFoot').replaceChildren();$('printArea').replaceChildren();document.body.classList.add('gf-locked');$('gfAuth').hidden=false;authMode('login',message);conn();render();
+}
+async function startGF(session){
+ if(!session?.user){lockGF();return;}
+ cloudEpoch++;cloudUser=session.user;cloudRevision=-1;cloudUnits={};orders=[];loaded=false;authMode('loading');let epoch=cloudEpoch;
+ try{const state=await fetchCloud();if(epoch!==cloudEpoch)return;applyCloud(state);$('gfAuth').hidden=true;document.body.classList.remove('gf-locked');$('gfPassword').value='';render();restoreDraft();}
+ catch(e){if(epoch!==cloudEpoch)return;cloudOnline=false;authMode('retry',e.message);conn();}
+}
+async function retryAuth(){
+ authMode('loading');try{const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await startGF(data.session);else lockGF();}
+ catch(e){authMode('retry',e.message);}
+}
+async function signOutGF(){if(busy||statusPending.size){notify('Attendi il completamento dei salvataggi.');return;}if(dirty()&&!confirm('Uscire e perdere la bozza non salvata?'))return;clearDraft();lockGF();try{let {error}=await db.auth.signOut({scope:'local'});if(error)throw error;}catch(e){authMode('login','Sessione non chiusa correttamente: '+e.message);}}
+async function bootGF(){
+ if(!db){lockGF('Libreria Supabase non disponibile. Controlla Internet e ricarica.');return;}
+ $('gfLogin').addEventListener('submit',async e=>{e.preventDefault();$('gfLoginBtn').disabled=true;authMode('loading');try{const {data,error}=await db.auth.signInWithPassword({email:$('gfEmail').value.trim(),password:$('gfPassword').value});if(error)throw error;await startGF(data.session);}catch(err){lockGF(err.message);}finally{$('gfPassword').value='';$('gfLoginBtn').disabled=false;}});
+ db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')lockGF('Accedi per continuare.');});
+ await retryAuth();
+}
 async function importLocalGF(){if(busy)return;try{const incoming=localRead();if(!incoming.length){notify('Nessuna prenotazione locale da importare.');return;}if(!confirm('Importare '+incoming.length+' ordini da questo browser? Gli ID già presenti nel database verranno ignorati. I dati locali resteranno intatti.'))return;busy=true;let count=await cloudImport(incoming,legacyUnits());render();notify(count+' ordini locali importati nel database');}catch(e){notify('Importazione non riuscita: '+e.message);}finally{busy=false;}}
 function backupLocalGF(){try{download('feste-backup-locale-'+today()+'.json',JSON.stringify({format:'sapori-rumeni-orders-v1',exported:new Date().toISOString(),orders:localRead(),units:legacyUnits()},null,2),'application/json');}catch(e){notify('Backup locale non riuscito: '+e.message);}}
-async function refresh(force=false){if(!cloudUser||refreshing||busy||(!force&&(! $('modalBack').hidden||tab==='catalog')))return;refreshing=true;let epoch=cloudEpoch;try{const state=await fetchCloud();if(epoch!==cloudEpoch||busy)return;let changed=applyCloud(state);if(changed)renderCloud();}catch(e){if(epoch===cloudEpoch){cloudOnline=false;conn();if(force)notify('Sincronizzazione non riuscita: '+e.message);}}finally{refreshing=false;}}
+async function refresh(force=false){
+ if(!cloudUser||refreshing||busy||statusPending.size||statusFlushing||(!force&&(!$('modalBack').hidden||tab==='catalog')))return;
+ refreshing=true;const epoch=cloudEpoch;
+ try{const state=await fetchCloud();if(epoch!==cloudEpoch||busy||statusPending.size||statusFlushing)return;const changed=applyCloud(state);const hadFailure=!!statusFailure;if(force)statusFailure='';if(changed||force&&hadFailure)renderCloud();if(force)notify('Archivio aggiornato');}
+ catch(e){if(epoch===cloudEpoch){cloudOnline=false;conn();if(force)notify('Sincronizzazione non riuscita: '+e.message);}}
+ finally{refreshing=false;}
+}
 function scoped(){return orders.filter(o=>season==='all'||o.holiday===season)}function sorted(a){return [...a].sort((a,b)=>(a.pickupDate||'9999').localeCompare(b.pickupDate||'9999')||(a.pickupTime||'99').localeCompare(b.pickupTime||'99')||((a.number||0)-(b.number||0))||a.name.localeCompare(b.name,'it'));}
 function creationStamp(o){const n=Date.parse(o.created||'');return Number.isFinite(n)?n:Infinity;}
 function sortedByCreation(a){return [...a].sort((a,b)=>{const ta=creationStamp(a),tb=creationStamp(b);if(ta!==tb)return ta<tb?-1:1;return ((a.number||0)-(b.number||0))||String(a.id).localeCompare(String(b.id));});}
@@ -553,8 +616,8 @@ function filtered(){
  if(filters.sort==='customer')return a.sort((a,b)=>a.name.localeCompare(b.name,'it')||(a.number||0)-(b.number||0));
  const result=sortedByCreation(a);return filters.sort==='recent'?result.reverse():result;
 }
-function listTab(){return tab==='orders'||tab==='pickup';}
-function resetList(){filters={q:'',status:tab==='pickup'?'new':'all',date:'',sort:tab==='pickup'?'pickup':'created',reviewOnly:false};orderPage=1;}
+function listTab(){return tab==='orders';}
+function resetList(){filters={q:'',status:'new',date:'',sort:'created',reviewOnly:false};orderPage=1;}
 function hero(title,sub){return `<div class="hero"><div><div class="eyebrow">Campagna feste · 2026 / 2027</div><h1>${title}</h1>${sub?`<p class="muted">${sub}</p>`:''}</div><div class="season noprint" aria-label="Festività">${[['all','Tutti'],['natale','🎄 Natale'],['capodanno','✨ Capodanno']].map(([k,v])=>`<button data-season="${k}" class="${season===k?'active':''}">${v}</button>`).join('')}</div></div><div class="printonly muted">${season==='all'?'Natale e Capodanno':HOL[season]}</div>`;}
 function stats(){let a=scoped();let cards=[['all','Totale ordini',a.filter(o=>o.status!=='cancelled').length,'Tutte le prenotazioni'],...Object.entries(STATUS).map(([k,v])=>[k,v,a.filter(o=>o.status===k).length,({new:'Da completare',finished:'Completati'})[k]])];return `<div class="stats workflow">${cards.map(([k,v,n,d])=>`<button type="button" class="stat stage ${k} ${tab==='orders'&&filters.status===k?'selected':''}" data-stage="${k}" aria-pressed="${tab==='orders'&&filters.status===k}"><label><i class="stage-dot"></i>${v}</label><strong>${n}</strong><small>${d}</small></button>`).join('')}</div>`;}
 function statusControl(o){return `<div class="statuscontrol"><span class="printonly">${STATUS[o.status]}</span><div class="state-switch noprint" role="group" aria-label="Stato di ${esc(o.name)}">${Object.entries(STATUS).map(([k,v])=>`<button type="button" class="state-option ${k} ${k===o.status?'chosen':''}" aria-pressed="${k===o.status}" data-action="setstate" data-id="${esc(o.id)}" data-next="${k}"><span class="state-symbol" aria-hidden="true">${k==='finished'?'✓':'○'}</span>${v}</button>`).join('')}</div></div>`;}
@@ -599,9 +662,9 @@ function pickupCell(o){
  return `<div class="pickup-cell"><span class="sub-label mobile-label">Ritiro</span><strong class="tabnum">${esc(shortDate(o.pickupDate))}</strong><small>${esc(pickupWeekdayFormatter.format(new Date(o.pickupDate+'T12:00:00Z')))}${o.pickupTime?' · '+esc(o.pickupTime):''}</small></div>`;
 }
 function homeCard(o){
- const finished=o.status==='finished',phone=o.phone.trim(),dial=phone.replace(/[^+\d]/g,'');
+ const finished=o.status==='finished',task=statusPending.get(o.id),phone=o.phone.trim(),dial=phone.replace(/[^+\d]/g,'');
  const total=o.total!==null? `<div class="order-money">${money(o.total)}${o.paid>0?` <small>Pagato ${money(o.paid)}</small>`:''}</div>`:'';
- return `<article class="order-row ${finished?'finished':''}" data-order-card="${esc(o.id)}"><div class="client-cell"><span class="order-code">#${esc(orderCode(o))}</span><button class="client-link" data-action="view" aria-label="Dettagli ordine #${esc(orderCode(o))} · ${esc(o.name)}" data-id="${esc(o.id)}">${esc(o.name)} <span class="client-arrow" aria-hidden="true">›</span></button>${phone?`<a class="phone-link" href="tel:${esc(dial)}">${esc(phone)}</a>`:''}${createdHTML(o)}</div>${pickupCell(o)}<div class="products-cell">${orderItems(o)}${o.notes.trim()?`<div class="order-note"><b>Nota:</b> ${esc(o.notes)}</div>`:''}${openChecksHTML(o)}</div><div class="action-cell"><span class="status-badge ${finished?'done':'booked'}">${finished?'Finito':'Prenotato'}</span>${total}<div class="row-actions noprint"><button type="button" class="btn subtle" data-action="edit" data-id="${esc(o.id)}">Modifica</button><button type="button" class="btn ${finished?'subtle':'complete'}" data-action="setstate" data-next="${finished?'new':'finished'}" data-id="${esc(o.id)}">${finished?'Riapri':'✓ Finito'}</button></div></div></article>`;
+ return `<article class="order-row ${finished?'finished':''} ${task?'status-saving':''}" data-order-card="${esc(o.id)}" ${task?'aria-busy="true"':''}><div class="client-cell"><span class="order-code">#${esc(orderCode(o))}</span><button class="client-link" data-action="view" aria-label="Dettagli ordine #${esc(orderCode(o))} · ${esc(o.name)}" data-id="${esc(o.id)}">${esc(o.name)} <span class="client-arrow" aria-hidden="true">›</span></button>${phone?`<a class="phone-link" href="tel:${esc(dial)}">${esc(phone)}</a>`:''}${createdHTML(o)}</div>${pickupCell(o)}<div class="products-cell">${orderItems(o)}${o.notes.trim()?`<div class="order-note"><b>Nota:</b> ${esc(o.notes)}</div>`:''}${openChecksHTML(o)}</div><div class="action-cell"><span class="status-badge ${task?'saving':finished?'done':'booked'}">${task?'Salvataggio…':finished?'Finito':'Prenotato'}</span>${total}<div class="row-actions noprint"><button type="button" class="btn quick-finish ${finished?'subtle':'complete'}" data-action="setstate" data-next="${finished?'new':'finished'}" data-id="${esc(o.id)}" ${task?'disabled':''}>${task?'Attendi…':finished?'Riapri':'✓ Segna finito'}</button><button type="button" class="btn subtle" data-action="edit" data-id="${esc(o.id)}" ${task?'disabled':''}>Modifica</button></div></div></article>`;
 }
 function homeDayLabel(){return filters.date==='pending'?'Data da confermare':filters.date?pickupDayLabel(filters.date):'Tutti i giorni';}
 function listHTML(a){
@@ -622,8 +685,7 @@ function orderRows(){
  $('orderResults').innerHTML=`<div class="list-header"><span>Cliente / n. ordine</span><span>Ritiro</span><span>Prodotti e quantità</span><span>Stato</span></div><div class="order-list">${listHTML(page)}</div>${pages>1?`<div class="pagination noprint"><span>${fmt(start+1)}–${fmt(start+page.length)} di ${fmt(a.length)}</span><div><button class="btn small" data-action="page" data-page="${orderPage-1}" ${orderPage===1?'disabled':''}>‹ Prec.</button><strong>${orderPage}/${pages}</strong><button class="btn small" data-action="page" data-page="${orderPage+1}" ${orderPage===pages?'disabled':''}>Succ. ›</button></div></div>`:''}`;
 }
 function renderOrders(){
- const isPickup=tab==='pickup';
- return `<div class="page-head"><div><h1>${isPickup?'Ritiri':'Ordini'}</h1><p class="page-sub">${isPickup?'Organizzati per giorno e orario di ritiro.':'Tutte le prenotazioni di Natale e Capodanno.'}</p></div><div class="actions noprint"><button class="btn small" data-action="export">CSV</button><button class="btn small" data-action="printList">Stampa</button></div></div><div id="orderSync" class="sync-warning noprint" ${cloudOnline||!loaded?'hidden':''}><span>Connessione assente. I dati potrebbero non essere aggiornati.</span><button type="button" class="btn small" data-action="syncNow">Riprova</button></div><section class="filter-panel noprint"><div class="filters-row"><div class="field search-field"><label for="search">Cerca</label><div class="search-wrap"><input type="search" id="search" autocomplete="off" placeholder="Nome, telefono, n. ordine, prodotto…" aria-label="Cerca ordini" value="${esc(filters.q)}"><button type="button" id="searchClear" data-action="clearSearch" aria-label="Cancella ricerca" ${filters.q?'':'hidden'}>×</button></div></div><div class="field date-filter"><label for="orderDayFilter">Giorno di ritiro</label><select id="orderDayFilter">${homeDateOptions()}</select></div><div class="field sort-field"><label for="orderSort">Ordina</label><select id="orderSort">${Object.entries(LIST_SORTS).map(([v,label])=>`<option value="${v}" ${(filters.sort||'created')===v?'selected':''}>${esc(label)}</option>`).join('')}</select></div></div><div class="quick-dates"><button class="quick-btn ${!filters.date?'selected':''}" data-action="allDates">Tutti i giorni</button><button class="quick-btn ${filters.date===today()?'selected':''}" data-action="todayOrders">Oggi</button>${homeOrders().some(needsDateCheck)||filters.date==='pending'?`<button class="quick-btn warn ${filters.date==='pending'?'selected':''}" data-action="pendingDates">Data incerta · ${fmt(homeOrders().filter(needsDateCheck).length)}</button>`:''}</div>${homeStats()}</section><section class="orders-surface"><div class="results-heading" id="resultsHeading"><div><h2>${esc(homeDayLabel())}</h2><p id="resultCount" aria-live="polite"></p></div><button class="text-btn noprint" id="clearHomeFilters" data-action="clear">Azzera filtri</button></div><div id="orderResults"></div></section>`;
+ return `<div class="page-head"><div><h1>Ordini</h1><p class="page-sub" role="status">${statusPending.size?statusPending.size+' in salvataggio · continua pure':'Segna Finito direttamente dalla lista.'}</p></div><div class="actions noprint"><button class="btn small" data-action="export">CSV</button><button class="btn small" data-action="printList">Stampa</button></div></div><div id="orderSync" class="sync-warning noprint" ${cloudOnline||!loaded?'hidden':''}><span>Connessione assente. I dati potrebbero non essere aggiornati.</span><button type="button" class="btn small" data-action="syncNow">Riprova</button></div><section class="filter-panel noprint"><div class="filters-row"><div class="field search-field"><label for="search">Cerca</label><div class="search-wrap"><input type="search" id="search" autocomplete="off" placeholder="Nome, telefono, n. ordine, prodotto…" aria-label="Cerca ordini" value="${esc(filters.q)}"><button type="button" id="searchClear" data-action="clearSearch" aria-label="Cancella ricerca" ${filters.q?'':'hidden'}>×</button></div></div><div class="field date-filter"><label for="orderDayFilter">Giorno di ritiro</label><select id="orderDayFilter">${homeDateOptions()}</select></div><div class="field sort-field"><label for="orderSort">Ordina</label><select id="orderSort">${Object.entries(LIST_SORTS).map(([v,label])=>`<option value="${v}" ${(filters.sort||'created')===v?'selected':''}>${esc(label)}</option>`).join('')}</select></div></div><div class="quick-dates"><button class="quick-btn ${!filters.date?'selected':''}" data-action="allDates">Tutti i giorni</button><button class="quick-btn ${filters.date===today()?'selected':''}" data-action="todayOrders">Oggi</button>${homeOrders().some(needsDateCheck)||filters.date==='pending'?`<button class="quick-btn warn ${filters.date==='pending'?'selected':''}" data-action="pendingDates">Data incerta · ${fmt(homeOrders().filter(needsDateCheck).length)}</button>`:''}</div>${homeStats()}</section>${statusQueueHTML()}<section class="orders-surface"><div class="results-heading" id="resultsHeading"><div><h2>${esc(homeDayLabel())}</h2><p id="resultCount" aria-live="polite"></p></div><button class="text-btn noprint" id="clearHomeFilters" data-action="clear">Azzera filtri</button></div><div id="orderResults"></div></section>`;
 }
 function revealOrder(id){
  if(!listTab())return;
@@ -723,14 +785,13 @@ function renderProducts(){
  const a=productionScope();
  return `<div class="page-head"><div><h1>Produzione</h1><p class="page-sub">Quantità da preparare e quantità finite, senza sommare unità diverse.</p></div><div class="actions noprint"><button class="btn small" data-action="exportProd">CSV totali</button><button class="btn small" data-action="exportProdDays">CSV per giorno</button><button class="btn small" data-action="print">Stampa</button></div></div><section class="filter-panel noprint"><div class="production-filters"><div class="field"><label for="productionDate">Giorno di ritiro</label><select id="productionDate">${productionDayOptions()}</select></div><div class="field"><label for="productionHoliday">Festività</label><select id="productionHoliday"><option value="all" ${season==='all'?'selected':''}>Tutte</option>${Object.entries(HOL).map(([k,v])=>`<option value="${k}" ${season===k?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label>Raggruppa</label><div class="segmented" role="group" aria-label="Vista produzione"><button type="button" class="${productionView==='day'?'active':''}" data-action="productionView" data-mode="day" aria-pressed="${productionView==='day'}">Per giorno</button><button type="button" class="${productionView==='product'?'active':''}" data-action="productionView" data-mode="product" aria-pressed="${productionView==='product'}">Per prodotto</button></div></div></div></section>${a.some(needsDateCheck)?'<div class="notice warning">Gli ordini con data incerta sono separati dai giorni confermati.</div>':''}${a.some(o=>reviewTasksOf(o).length)?'<div class="notice warning">Le quantità segnalate da controllare sono incluse: verifica prima di produrre.</div>':''}<div class="production-content">${productionView==='day'?productionDays(a):productPlanHTML(a)}</div>`;
 }
-function renderPickup(){return renderOrders();}
 function renderSettings(){
  const archived=sortedByCreation(orders.filter(o=>o.status==='cancelled'));
  return `<div class="page-head"><div><h1>Dati e backup</h1><p class="page-sub">Archivio condiviso e recupero delle prenotazioni.</p></div></div><div class="settings-grid"><section class="panel"><div class="panelhead"><h2>Account e sincronizzazione</h2><span class="pill ${cloudOnline?'green':'amber'}">${cloudOnline?'Online':'Offline'}</span></div><div class="settingsrow"><div><strong>Account</strong><p>${esc(cloudUser?.email||'')}</p></div><button class="btn small" data-action="logoutGF">Esci</button></div><div class="settingsrow"><div><strong>Archivio condiviso</strong><p>Aggiornamento automatico e sincronizzazione tra dispositivi.</p></div><button class="btn small" data-action="syncNow">Sincronizza</button></div></section><section class="panel"><h2>Backup</h2><div class="settingsrow"><div><strong>Backup completo</strong><p>Tutti gli ordini, anche archiviati, e le impostazioni.</p></div><button class="btn primary small" data-action="backup">Scarica JSON</button></div><div class="settingsrow"><div><strong>Ripristina da backup</strong><p>Aggiunge solo gli ordini mancanti.</p></div><button class="btn small" data-action="import">Importa JSON</button></div><div class="settingsrow"><div><strong>Esporta ordini attivi</strong><p>Tutte le feste, una riga per prodotto e variante.</p></div><button class="btn small" data-action="export">Scarica CSV</button></div><details class="legacy-tools"><summary>Archivio locale delle versioni precedenti</summary><p class="muted">Recupera gli ordini salvati in questo browser prima della sincronizzazione. I dati locali restano intatti.</p><div class="actions"><button class="btn small" data-action="backupLocalGF">Backup locale</button><button class="btn small" data-action="importLocalGF">Importa ordini locali</button></div></details><div class="note">I backup contengono dati dei clienti: conservali in un luogo protetto.</div></section></div><section class="panel"><div class="panelhead"><h2>Ordini archiviati</h2><span class="muted">${fmt(archived.length)} ordini</span></div>${archived.length?archived.map(o=>`<div class="settingsrow"><div><strong>#${esc(orderCode(o))} · ${esc(o.name)}</strong><p>${esc(HOL[o.holiday])} · ${esc(dateReviewText(o))} · ${o.items.length} prodotti</p></div><button class="btn small" data-action="restoreOrder" data-id="${esc(o.id)}">Ripristina</button></div>`).join(''):'<p class="muted">Nessun ordine archiviato.</p>'}</section>`;
 }
 function renderCatalog(){return `<div class="page-head"><div><h1>Prodotti</h1><p class="page-sub">Unità di misura predefinite per i nuovi ordini.</p></div></div><section class="panel"><div class="panelhead"><div><h2>Unità di misura</h2><p class="muted">L’unità predefinita è proposta nei nuovi ordini. Le quantità già registrate restano invariate.</p></div></div><form id="catalogForm">${PRODUCTS.map(p=>`<div class="settingsrow"><strong>${esc(p.name)}</strong><div class="field unit-setting"><select aria-label="Unità ${esc(p.name)}" data-catalog-unit="${p.id}">${Object.entries(UNITS).filter(([k])=>allowedUnit(p,k)).map(([k,v])=>`<option value="${k}" ${k===defaultUnit(p)?'selected':''}>${v}</option>`).join('')}</select></div></div>`).join('')}<div class="catalog-actions"><button class="btn" type="button" data-action="resetUnits">Ripristina unità iniziali</button><button class="btn primary" type="submit">Salva impostazioni</button></div></form></section>`;}
 function saveCatalog(e){e.preventDefault();let units=Object.fromEntries([...document.querySelectorAll('[data-catalog-unit]')].map(el=>[el.dataset.catalogUnit,el.value]));setCloudUnits(units);}
-function render(){document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);if(x.dataset.tab===tab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});$('content').innerHTML=tab==='orders'?renderOrders():tab==='products'?renderProducts():tab==='pickup'?renderPickup():tab==='catalog'?renderCatalog():renderSettings();if(listTab())orderRows();}
+function render(){document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x.dataset.tab===tab);if(x.dataset.tab===tab)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});$('content').innerHTML=tab==='orders'?renderOrders():tab==='products'?renderProducts():tab==='catalog'?renderCatalog():renderSettings();if(listTab())orderRows();}
 let modalReturnFocus=null;
 function openModal(title,sub,body,foot){if($('modalBack').hidden)modalReturnFocus=document.activeElement;$('modalTitle').textContent=title;$('modalSub').textContent=sub;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=foot;$('modalBack').hidden=false;document.body.style.overflow='hidden';$('modalBody').scrollTop=0;setTimeout(()=>{if(!$('modalBack').hidden)($('customerName')||$('closeModal')).focus()},30);}
 const DRAFT_KEY=KEY+'-draft-v1';let formBaseline=null,formEntry=false,returningFromForm=false,draftOrderId=null,draftCreated=null;
@@ -796,7 +857,7 @@ function restoreDraft(){
  persistDraft();notify('Bozza non salvata recuperata');
 }
 
-window.addEventListener('beforeunload',e=>{if(dirty()||busy&&formEntry){persistDraft();e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(dirty()||busy&&formEntry||statusPending.size){if(formEntry)persistDraft();e.preventDefault();e.returnValue='';}});
 window.addEventListener('popstate',()=>{if(returningFromForm){returningFromForm=false;return;}if(formEntry){if(!closeModal(false,true)){try{history.pushState({...history.state,orderForm:true},'')}catch(e){}}}else if(history.state?.orderForm){history.replaceState({...history.state,orderForm:false},'');}});
 
 window.addEventListener('pagehide',()=>{if(formEntry)persistDraft();});
@@ -885,7 +946,7 @@ function removeLine(button){
 }
 
 function openForm(o){
- if(busy||returningFromForm)return;if(!loaded){notify('Archivio non disponibile: controlla Dati e backup.');return;}if(formEntry)return;
+ if(statusPending.size){notify('Attendi il salvataggio degli stati.');return;}if(busy||returningFromForm)return;if(!loaded){notify('Archivio non disponibile: controlla Dati e backup.');return;}if(formEntry)return;
  editing=o||null;formReviewTasks=reviewTasksOf(o);draftOrderId=o?.id||idgen();draftCreated=o?.created||null;
  const dayHolidays=listTab()&&filters.date&&filters.date!=='pending'?[...new Set(ordersOnSelectedDay().map(x=>x.holiday))]:[];
  const holiday=o?.holiday||(listTab()?(dayHolidays.length===1?dayHolidays[0]:'natale'):(season==='capodanno'?'capodanno':'natale'));
@@ -901,7 +962,7 @@ function updateProductCount(){
 const withArchiveLock=fn=>navigator.locks?.request?navigator.locks.request(KEY+'-write',fn):Promise.resolve().then(fn);
 async function save(o){o=validate(o);if(!loaded)throw Error('Archivio non ancora disponibile.');if(SHARED){orders=(await call('saveOrder',o)).map(validate);}else{await withArchiveLock(()=>{let latest=localRead();let existing=latest.find(x=>x.id===o.id);if(existing&&existing.updated!==o.updated)throw Error('Ordine modificato in un’altra finestra: riapri e riprova.');if(!existing&&o.updated)throw Error('Ordine non più presente.');if(existing)o.number=existing.number;else delete o.number;o.updated=new Date().toISOString();let next=[...latest.filter(x=>x.id!==o.id),o];localWrite(next);orders=next;});}render();}
 function showFormError(msg){const el=$('formError');el.textContent=msg;try{el.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){}}
-async function submitForm(e){e.preventDefault();if(busy)return;let isNew=!editing;let items;try{items=PRODUCTS.filter(p=>document.querySelector(`[data-check="${p.id}"]`).checked).map(p=>packItem(p,formRows(document.querySelector(`[data-choice="${p.id}"]`)),editing?.items.find(i=>i.product===p.id)));}catch(err){showFormError(err.message);return;}let o={...(editing||{}),id:editing?.id||draftOrderId||(draftOrderId=idgen()),created:editing?.created||draftCreated||(draftCreated=new Date().toISOString()),updated:editing?.updated||'',name:$('customerName').value,phone:$('phone').value,holiday:$('holiday').value,status:normalizeStatus(editing?.status)||'new',pickupDate:$('pickupDate').value,pickupTime:$('pickupTime').value,dateNeedsCheck:formNeedsDateCheck(),reviewTasks:pendingFormReviews(),items,total:editing?.total??null,paid:editing?.paid??0,notes:$('notes').value.trim()};if(!o.name.trim()){showFormError('Inserisci il nome del cliente.');return;}if(!items.length){showFormError('Seleziona almeno un prodotto.');return;}if(items.some(i=>!Number.isFinite(i.qty)||i.qty<=0)){showFormError('Inserisci una quantità maggiore di zero per ogni prodotto selezionato.');return;}if(o.phone.trim()&&digits(o.phone).length<5){showFormError('Controlla il telefono oppure lascialo vuoto.');return;}if(isNew&&orders.some(x=>x.id!==o.id&&x.status!=='cancelled'&&x.holiday===o.holiday&&norm(x.name.trim())===norm(o.name.trim())&&(!o.phone.trim()||!x.phone.trim()||digits(x.phone)===digits(o.phone)))&&!confirm('Esiste già una prenotazione con questo nome per '+HOL[o.holiday]+'. Vuoi aggiungerne un’altra?'))return;persistDraft();busy=true;const saveBtn=$('saveBtn'),oldText=saveBtn.textContent;saveBtn.disabled=true;saveBtn.textContent='Salvataggio…';try{await save(o);busy=false;closeModal(true);if(isNew&&!listTab()){tab='orders';lastListTab='orders';resetList();}if(listTab()){if(filters.date&&filters.date!==homeDateKey(o))filters.date=homeDateKey(o);if(filters.status!=='all'&&filters.status!==o.status)filters.status=o.status;if(filters.reviewOnly&&!needsReview(o))filters.reviewOnly=false;if(isNew||!filtered().some(x=>x.id===o.id))filters.q='';render();}notify('Prenotazione #'+orderCode(orders.find(x=>x.id===o.id)||o)+' salvata');if(listTab())requestAnimationFrame(()=>revealOrder(o.id));}catch(err){busy=false;saveBtn.disabled=false;saveBtn.textContent=oldText;showFormError(err.message);persistDraft();}}
+async function submitForm(e){e.preventDefault();if(busy)return;let isNew=!editing;let items;try{items=PRODUCTS.filter(p=>document.querySelector(`[data-check="${p.id}"]`).checked).map(p=>packItem(p,formRows(document.querySelector(`[data-choice="${p.id}"]`)),editing?.items.find(i=>i.product===p.id)));}catch(err){showFormError(err.message);return;}let o={...(editing||{}),id:editing?.id||draftOrderId||(draftOrderId=idgen()),created:editing?.created||draftCreated||(draftCreated=new Date().toISOString()),updated:editing?.updated||'',name:$('customerName').value,phone:$('phone').value,holiday:$('holiday').value,status:normalizeStatus(editing?.status)||'new',pickupDate:$('pickupDate').value,pickupTime:$('pickupTime').value,dateNeedsCheck:formNeedsDateCheck(),reviewTasks:pendingFormReviews(),items,total:editing?.total??null,paid:editing?.paid??0,notes:$('notes').value.trim()};if(!o.name.trim()){showFormError('Inserisci il nome del cliente.');return;}if(!items.length){showFormError('Seleziona almeno un prodotto.');return;}if(items.some(i=>!Number.isFinite(i.qty)||i.qty<=0)){showFormError('Inserisci una quantità maggiore di zero per ogni prodotto selezionato.');return;}if(o.phone.trim()&&digits(o.phone).length<5){showFormError('Controlla il telefono oppure lascialo vuoto.');return;}if(isNew&&orders.some(x=>x.id!==o.id&&x.status!=='cancelled'&&x.holiday===o.holiday&&norm(x.name.trim())===norm(o.name.trim())&&(!o.phone.trim()||!x.phone.trim()||digits(x.phone)===digits(o.phone)))&&!confirm('Esiste già una prenotazione con questo nome per '+HOL[o.holiday]+'. Vuoi aggiungerne un’altra?'))return;persistDraft();busy=true;const saveBtn=$('saveBtn'),oldText=saveBtn.textContent;saveBtn.disabled=true;saveBtn.textContent='Salvataggio…';try{await save(o);busy=false;closeModal(true);if(isNew&&!listTab()){tab='orders';resetList();}if(listTab()){if(filters.date&&filters.date!==homeDateKey(o))filters.date=homeDateKey(o);if(filters.status!=='all'&&filters.status!==o.status)filters.status=o.status;if(filters.reviewOnly&&!needsReview(o))filters.reviewOnly=false;if(isNew||!filtered().some(x=>x.id===o.id))filters.q='';render();}notify('Prenotazione #'+orderCode(orders.find(x=>x.id===o.id)||o)+' salvata');if(listTab())requestAnimationFrame(()=>revealOrder(o.id));}catch(err){busy=false;saveBtn.disabled=false;saveBtn.textContent=oldText;showFormError(err.message);persistDraft();}}
 function detailHTML(o){
  const pending=needsDateCheck(o);
  return `<div class="detail-head"><div><span class="sub-label">Cliente</span><h2>${esc(o.name)}</h2>${o.phone?`<a class="phone-link" href="tel:${esc(o.phone.replace(/[^+\d]/g,''))}">${esc(o.phone)}</a>`:''}${createdHTML(o)}</div><div><span class="status-badge ${o.status==='finished'?'done':'booked'}">${esc(STATUS[o.status]||'Archiviato')}</span><span class="detail-date ${pending?'uncertain':''}">${esc(dateReviewText(o))}</span><small>${esc(HOL[o.holiday])}</small></div></div><section class="detail-items"><h3>Prodotti</h3>${orderItems(o)}</section>${openChecksHTML(o)}${o.notes?`<div class="order-note"><b>Note ordine</b><div>${esc(o.notes)}</div></div>`:''}${o.total!==null?`<div class="detail-money"><span>Totale <b>${money(o.total)}</b></span><span>Pagato <b>${money(o.paid)}</b></span><span>Residuo <b>${money(o.total-o.paid)}</b></span></div>`:''}`;
@@ -929,13 +990,55 @@ async function resolveReviewTask(o,label,trigger){
  try{await save({...o,reviewTasks:tasks.filter(x=>x!==label)});busy=false;if(fromDetail){const updated=orders.find(x=>x.id===o.id);if(updated)view(updated);}notify('Controllo completato · #'+orderCode(o));}
  catch(e){busy=false;if(trigger){trigger.disabled=false;trigger.textContent='✓ Fatto';}render();notify(e.message);}
 }
+function statusQueueHTML(){
+ return `<div id="fastStatusFeedback" class="noprint">${statusFailure?`<div class="sync-warning" role="alert"><span>${esc(statusFailure)}</span><button class="btn small" data-action="syncNow">Verifica archivio</button></div>`:''}</div>`;
+}
+function updateFastStatusUI(){
+ conn();if(listTab()||tab==='products'||tab==='settings')renderCloud();
+}
+function applyStatusBatch(state,batch){
+ const ok=[],failed=[];let changed=false;
+ for(const t of batch){
+  const i=state.orders.findIndex(o=>o.id===t.id),current=state.orders[i];
+  if(!current||current.status==='cancelled'){failed.push(t.code+' (archiviato o assente)');continue;}
+  if(current.status===t.status){ok.push(t.id);continue;}
+  if(String(current.updated||'')!==t.expected){failed.push(t.code+' (modificato da un altro dispositivo)');continue;}
+  state.orders[i]={...current,status:t.status,updated:freshStamp(current.updated)};changed=true;ok.push(t.id);
+ }
+ return {noChange:!changed,value:{ok,failed}};
+}
+async function flushStatusQueue(){
+ if(statusFlushing||busy||!statusPending.size)return;
+ statusFlushing=true;const epoch=cloudEpoch;
+ try{
+  while(statusPending.size&&epoch===cloudEpoch){
+   const batch=[...statusPending.values()];let result;
+   try{result=await mutateCloud(state=>applyStatusBatch(state,batch),true);}
+   catch(e){
+    if(epoch!==cloudEpoch)return;
+    const pending=[...statusPending.values()];
+    statusFailure='Salvataggio non confermato per '+pending.map(t=>'#'+t.code).join(', ')+'. Verifica l’archivio e riprova.';
+    for(const t of pending){statusPending.delete(t.id);t.resolve(false);}
+    notify(statusFailure);break;
+   }
+   if(epoch!==cloudEpoch)return;
+   for(const t of batch){statusPending.delete(t.id);t.resolve(result.ok.includes(t.id));}
+   if(result.failed.length){statusFailure='Stato non modificato: '+result.failed.map(x=>'#'+x).join(', ')+'. Controlla e riprova.';notify(statusFailure);}
+   else if(result.ok.length===1){const t=batch[0];notify('Ordine #'+t.code+' · '+STATUS[t.status]);}
+   else if(result.ok.length)notify(result.ok.length+' stati salvati');
+   updateFastStatusUI();
+  }
+ }finally{if(epoch===cloudEpoch){statusFlushing=false;updateFastStatusUI();}}
+}
 async function changeStatus(o,status,trigger){
- if(busy){notify('Attendi il salvataggio in corso.');return;}
- if(o.status===status||!Object.hasOwn(STATUS,status)||o.status==='cancelled')return;
- if(status==='finished'&&needsReview(o)&&!confirm('Ci sono ancora controlli aperti per questo ordine. Vuoi segnarlo Finito lo stesso?'))return;
- busy=true;const card=trigger?.closest('[data-order-card]');if(card)card.setAttribute('aria-busy','true');if(trigger){trigger.disabled=true;trigger.textContent='Salvataggio…';}
- try{await save({...o,status});busy=false;if(!$('modalBack').hidden)closeModal();notify('Ordine #'+orderCode(o)+' · '+STATUS[status]);}
- catch(e){busy=false;render();notify(e.message);}
+ if(busy){notify('Attendi il salvataggio in corso.');return false;}
+ if(!loaded||!cloudUser){notify('Archivio non ancora disponibile.');return false;}
+ if(statusPending.has(o.id)||o.status===status||!Object.hasOwn(STATUS,status)||o.status==='cancelled')return false;
+ if(status==='finished'&&needsReview(o)&&!confirm('Ci sono controlli aperti per questo ordine. Vuoi segnarlo Finito lo stesso?'))return false;
+ let resolve;const result=new Promise(r=>resolve=r);
+ statusPending.set(o.id,{id:o.id,status,code:orderCode(o),expected:String(o.updated||''),resolve});
+ if(trigger?.closest('#modalBack'))closeModal(true);
+ updateFastStatusUI();void flushStatusQueue();return result;
 }
 async function archiveOrder(o,restore=false){if(busy)return;if(!confirm(restore?'Ripristinare l’ordine #'+orderCode(o)+'?':'Archiviare l’ordine #'+orderCode(o)+' di '+o.name+'? Verrà escluso dai conteggi, ma potrai recuperarlo da Dati e backup.'))return;busy=true;try{await save({...o,status:restore?(o.previousStatus==='finished'?'finished':'new'):'cancelled',previousStatus:restore?undefined:o.status});busy=false;closeModal(true);notify(restore?'Ordine ripristinato':'Ordine archiviato');}catch(e){busy=false;notify(e.message);}}
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
@@ -956,7 +1059,7 @@ function exportProdDays(){
  for(const [day,list] of productionDateGroups(a))for(const p of PRODUCTS)for(const g of totalsFor(p,list).breakdown)rows.push([day||'Da controllare',p.name,g.variant||(p.id==='cornulete'?'Da distinguere':''),UNITS[g.unit],fmt(g.todo),fmt(g.finished),fmt(g.all)]);
  download('feste-produzione-per-giorno-'+season+'.csv',csv(rows),'text/csv;charset=utf-8');
 }
-async function importBackup(file){if(!file||busy)return;try{let data=JSON.parse(await file.text());if(data.format!=='sapori-rumeni-orders-v1'||!Array.isArray(data.orders))throw Error('Formato backup non riconosciuto.');let incoming=data.orders.map(validate);if(new Set(incoming.map(o=>o.id)).size!==incoming.length)throw Error('ID duplicati nel backup.');if(!confirm('Importare '+incoming.length+' ordini nel database? Gli ID già presenti verranno ignorati.'))return;busy=true;let count=await cloudImport(incoming,data.units);render();notify(count+' ordini importati');}catch(e){notify('Importazione non riuscita: '+e.message);}finally{busy=false;$('importFile').value='';}}
+async function importBackup(file){if(!file||busy||statusPending.size)return;try{let data=JSON.parse(await file.text());if(data.format!=='sapori-rumeni-orders-v1'||!Array.isArray(data.orders))throw Error('Formato backup non riconosciuto.');let incoming=data.orders.map(validate);if(new Set(incoming.map(o=>o.id)).size!==incoming.length)throw Error('ID duplicati nel backup.');if(!confirm('Importare '+incoming.length+' ordini nel database? Gli ID già presenti verranno ignorati.'))return;busy=true;let count=await cloudImport(incoming,data.units);render();notify(count+' ordini importati');}catch(e){notify('Importazione non riuscita: '+e.message);}finally{busy=false;$('importFile').value='';}}
 function productDetail(id,day){
  const p=prod(id);if(!p)return;
  const base=tab==='products'?productionScope():scoped().filter(o=>o.status!=='cancelled');
@@ -964,22 +1067,24 @@ function productDetail(id,day){
  openModal(p.name,day?pickupDayLabel(day==='pending'?'':day):'Clienti e quantità prenotate',`<div class="prod-metrics">${qtyStatusHTML('Da preparare',t.todo,'pending')}${qtyStatusHTML('Finiti',t.finished,'completed')}${qtyStatusHTML('Totale',t.all)}</div>${breakdownHTML(p,t)}<div class="product-clients">${a.length?a.map(o=>{const i=o.items.find(i=>i.product===id);return `<div class="viewline"><div class="prod-row-head"><button class="client-link" data-action="view" data-id="${esc(o.id)}">#${esc(orderCode(o))} · ${esc(o.name)}</button><span class="status-badge ${o.status==='finished'?'done':'booked'}">${STATUS[o.status]}</span></div><small>${esc(dateReviewText(o))}${o.phone?' · '+esc(o.phone):''}</small>${checksMiniHTML(o)}${itemHTML(i)}<button class="btn small noprint" data-action="edit" data-id="${esc(o.id)}">Modifica ordine</button></div>`;}).join(''):'<p class="muted">Nessun ordine per questo prodotto.</p>'}</div>`,`<button class="btn" data-action="close">Chiudi</button>`);
 }
 function printList(){
- const a=filtered();$('printArea').innerHTML=`<h1>Gestione Feste · ${tab==='pickup'?'Ritiri':'Ordini'}</h1><p>${esc(homeDayLabel())} · ${a.length} ordini</p><div class="order-list">${listHTML(a)}</div>`;document.body.classList.add('printsingle');window.print();document.body.classList.remove('printsingle');
+ const a=filtered();$('printArea').innerHTML=`<h1>Gestione Feste · Ordini</h1><p>${esc(homeDayLabel())} · ${a.length} ordini</p><div class="order-list">${listHTML(a)}</div>`;document.body.classList.add('printsingle');window.print();document.body.classList.remove('printsingle');
 }
 function printOrder(o){$('printArea').innerHTML=`<h1>Gestione Feste</h1><p>Riepilogo ordine · ${orderCode(o)}</p><br>${detailHTML(o)}`;document.body.classList.add('printsingle');window.print();document.body.classList.remove('printsingle');}
 document.addEventListener('click',e=>{
  const el=e.target.closest('button[data-tab],button[data-season],button[data-stage],[data-action]');if(!el||el.disabled)return;if(busy){notify('Attendi il salvataggio in corso.');return;}
- if(el.dataset.tab){const next=el.dataset.tab;if(next!==tab){tab=next;if(listTab()&&lastListTab!==tab){filters.status=tab==='pickup'?'new':'all';filters.sort=tab==='pickup'?'pickup':'created';filters.reviewOnly=false;orderPage=1;lastListTab=tab;}}render();window.scrollTo(0,0);return;}
+ if(el.dataset.tab){const next=el.dataset.tab;if(['orders','products','catalog','settings'].includes(next)){tab=next;render();window.scrollTo(0,0);}return;}
  if(el.dataset.stage){if(!listTab()){tab='orders';resetList();}filters.status=el.dataset.stage;filters.reviewOnly=false;orderPage=1;render();return;}
  if(el.dataset.season){season=el.dataset.season;productionDay='';render();return;}
  const act=el.dataset.action,o=orders.find(o=>o.id===el.dataset.id);
+ if(statusPending.size&&['new','edit','reviewDate','resolveReviewTask','archive','restoreOrder','importLocalGF','resetUnits','logoutGF','import','backup','export','exportProd','exportProdDays','print','printList','printOrder','syncNow'].includes(act)){notify('Attendi il salvataggio degli stati.');return;}
  switch(act){
+ case'retryAuth':retryAuth();break;case'switchAuth':signOutGF();break;
  case'addLine':addLine(el);break;case'removeLine':removeLine(el);break;
  case'resetUnits':if(confirm('Ripristinare le unità di misura iniziali? Gli ordini esistenti non cambieranno.'))setCloudUnits({});break;
  case'syncNow':refresh(true);break;case'logoutGF':signOutGF();break;case'importLocalGF':importLocalGF();break;case'backupLocalGF':backupLocalGF();break;
  case'new':openForm();break;case'close':closeModal();break;
  case'clearSearch':filters.q='';orderPage=1;if($('search'))$('search').value='';orderRows();$('search')?.focus();break;
- case'clear':filters={q:'',status:'all',date:'',sort:tab==='pickup'?'pickup':'created',reviewOnly:false};orderPage=1;render();break;
+ case'clear':filters={q:'',status:'all',date:'',sort:'created',reviewOnly:false};orderPage=1;render();break;
  case'allDates':case'todayOrders':case'pendingDates':filters.date=act==='allDates'?'':act==='todayOrders'?today():'pending';orderPage=1;render();break;
  case'page':orderPage=Number(el.dataset.page)||1;orderRows();$('resultsHeading')?.scrollIntoView({block:'start'});break;
  case'toggleReviewTask':toggleReviewTask(el.dataset.reviewLabel);break;case'removeReviewTask':removeReviewTask(el.dataset.reviewLabel);break;case'addReviewTask':addReviewTask();break;
